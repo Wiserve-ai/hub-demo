@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiserve Hub × 麥味登｜示範</title>
+<style>
+
+:root{
+  --bg:#F7F6F2;
+  --card:#FFFFFF;
+  --line:#E4E3DC;
+  --line-soft:#F0EFEA;
+  --ink:#2C2C2C;
+  --ink-2:#3D3D3D;
+  --mut:#737373;
+  --brand:#E74700;
+  --brand-2:#FF7A33;
+  --brand-deep:#C23C00;
+  --brand-soft:#FFF1E8;
+  --brand-line:#FFD3BC;
+  --blue:#3370FF;  --blue-bg:#EDF3FF;
+  --green:#29911D; --green-bg:#EDFCEB;
+  --red:#F54A45;   --red-bg:#FFE6E5;
+  --amber:#A06310; --amber-bg:#FFF3E5;
+  --cyan:#1886AD;  --cyan-bg:#EBFAFF;
+  --purple:#58577F;--purple-bg:#F0F0F0;
+  --shadow:0 1px 2px rgba(44,44,44,.04),0 4px 16px rgba(44,44,44,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,sans-serif;
+  color:var(--ink);
+  font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ================= 側邊欄 ================= */
+.sidebar{
+  width:248px;flex:none;background:var(--card);
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;padding:14px 12px 16px;
+  overflow-y:auto;
+}
+.logo{display:flex;align-items:center;gap:9px;padding:2px 6px 14px}
+.logo-mark{
+  width:30px;height:30px;border-radius:9px;flex:none;
+  background:linear-gradient(180deg,var(--brand-2),var(--brand));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:15px;
+}
+.logo-name{font-size:16px;font-weight:600;letter-spacing:.5px}
+
+.store{
+  display:flex;align-items:center;gap:9px;
+  background:var(--bg);border:1px solid var(--line-soft);
+  border-radius:10px;padding:9px 12px;margin-bottom:14px;cursor:pointer;
+}
+.store svg{color:var(--mut);flex:none}
+.store-logo{width:30px;height:30px;border-radius:8px;object-fit:contain;flex:none;background:#fff;padding:3px}
+.store-bd{flex:1;min-width:0}
+.store-nm{font-size:13.5px;font-weight:600;line-height:1.3}
+.store-tag{font-size:11px;color:var(--mut);font-weight:500;margin-left:2px}
+.store-sub{font-size:11px;color:var(--mut);margin-top:1px;line-height:1.45;word-break:break-word}
+.store .arr{margin-left:auto;color:var(--mut);font-size:11px;flex:none}
+
+.cta{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  background:var(--brand-deep);
+  color:#fff;border-radius:12px;padding:12px;font-size:14px;font-weight:600;
+  cursor:pointer;margin-bottom:6px;box-shadow:0 4px 12px rgba(194,60,0,.28);
+  transition:transform .08s;
+}
+.cta:hover{transform:translateY(-1px)}
+
+.seg{margin-top:12px}
+.seg-label{
+  font-size:11px;color:var(--mut);padding:0 8px 7px;
+  display:flex;align-items:center;gap:6px;letter-spacing:.5px;
+}
+.nav{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:10px;font-size:13.5px;
+  cursor:pointer;color:var(--ink-2);transition:background .12s;
+}
+.nav svg{color:var(--mut);flex:none}
+.nav:hover{background:var(--bg)}
+.nav.active{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.nav.active svg{color:var(--brand)}
+.nav .bdg{
+  margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;
+  background:var(--brand-deep);color:#fff;font-size:11px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+}
+.nav .sub{margin-left:auto;font-size:11px;color:var(--mut)}
+
+/* ================= 主區 ================= */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.view{display:none;flex-direction:column;flex:1;min-height:0;overflow-y:auto}
+.view.show{display:flex}
+
+/* ============ Dora 對話 ============ */
+.dora-wrap{max-width:900px;width:100%;margin:0 auto;padding:28px 32px 20px;display:flex;flex-direction:column;min-height:100%}
+.dora-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.dora-ava{
+  width:44px;height:44px;border-radius:50%;flex:none;
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 14px rgba(194,60,0,.25);
+}
+.dora-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.dora-ava .dot{
+  position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;
+  background:#34C724;border:2px solid #fff;
+}
+.dora-head .nm{font-size:16px;font-weight:600}
+.dora-head .st{font-size:12px;color:var(--mut)}
+.dora-head .head-act{margin-left:auto;display:flex;align-items:center;gap:8px}
+
+.hello{font-size:24px;font-weight:600;line-height:1.3;margin-bottom:18px}
+.hello em{font-style:normal;color:var(--brand)}
+
+/* 分類標籤 */
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cat{
+  display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;
+  padding:8px 15px;border-radius:100px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  transition:all .12s;
+}
+.cat .c-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.cat:hover{border-color:var(--brand-line)}
+.cat.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+
+/* 預設 prompt 網格 */
+.prompts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prompt{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:15px 16px;cursor:pointer;
+  transition:border-color .12s, box-shadow .12s, transform .08s;
+}
+.prompt:hover{border-color:var(--brand);box-shadow:var(--shadow);transform:translateY(-1px)}
+.p-ico{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.p-body{flex:1;min-width:0}
+.p-t{font-size:14px;font-weight:600;line-height:1.35}
+.p-d{font-size:12px;color:var(--mut);margin-top:3px}
+.p-arrow{color:#C9C9C9;flex:none;transition:color .12s}
+.prompt:hover .p-arrow{color:var(--brand)}
+
+/* ============ 對話流 ============ */
+.dora-chat{flex:1;min-height:0;overflow-y:auto;padding-bottom:8px;scroll-behavior:smooth}
+.chat-body{display:flex;flex-direction:column;gap:16px}
+
+.msg{display:flex;gap:10px;max-width:82%}
+.msg .ava{width:32px;height:32px;border-radius:50%;flex:none;overflow:hidden;margin-top:2px}
+.msg .ava img{width:100%;height:100%;object-fit:cover;display:block}
+.msg .bubble{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:12px 15px;font-size:14px;line-height:1.6;color:var(--ink-2);
+}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg.user .bubble{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+
+/* 執行塊 */
+.exec{display:flex;gap:10px;max-width:82%}
+.exec .ava{width:32px;height:32px;border-radius:50%;flex:none;overflow:hidden;margin-top:2px}
+.exec .ava img{width:100%;height:100%;object-fit:cover;display:block}
+.exec-card{
+  flex:1;background:var(--brand-soft);border:1px solid var(--brand-line);
+  border-radius:14px;padding:12px 15px;
+}
+.exec-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.exec-agent{font-size:13px;font-weight:600;color:var(--brand-deep)}
+.exec-status{font-size:12px;color:var(--mut)}
+.exec-step{
+  display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);
+  padding:4px 0;transition:color .2s;
+}
+.exec-step .dot{
+  width:16px;height:16px;border-radius:50%;flex:none;border:1.5px solid var(--brand-line);
+  display:flex;align-items:center;justify-content:center;background:#fff;
+}
+.exec-step.done{color:var(--ink-2)}
+.exec-step.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.exec-step.done .dot svg{display:block}
+.exec-step .dot svg{display:none}
+
+/* 結果卡 */
+.result{
+  margin-top:12px;border-top:1px solid var(--line-soft);padding-top:11px;
+}
+.res-title{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.4px;margin-bottom:8px}
+.res-row{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;
+  background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:7px;
+}
+.res-row:last-child{margin-bottom:0}
+.res-bd{flex:1;min-width:0}
+.res-t{font-size:13.5px;font-weight:600}
+.res-d{font-size:12px;color:var(--mut);margin-top:1px}
+
+.tag{flex:none;font-size:11.5px;font-weight:600;padding:4px 11px;border-radius:100px}
+.tag.warn{background:var(--amber-bg);color:var(--amber)}
+.tag.ok{background:var(--green-bg);color:var(--green)}
+.tag.blue{background:var(--blue-bg);color:var(--blue)}
+.tag.plain{background:var(--purple-bg);color:var(--purple)}
+.tag.brand{background:var(--brand-soft);color:var(--brand-deep)}
+
+/* ============ 輸入框 ============ */
+.composer-zone{position:relative;margin-top:auto}
+.mascot{
+  position:absolute;right:36px;bottom:calc(100% - 2px);
+  width:82px;height:auto;z-index:2;pointer-events:none;
+  filter:drop-shadow(0 2px 6px rgba(44,44,44,.12));
+}
+.composer{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);
+}
+.composer .row1{display:flex;align-items:center;gap:10px;min-height:40px}
+.at-btn{
+  display:flex;align-items:center;gap:5px;flex:none;
+  font-size:13px;font-weight:600;color:var(--brand-deep);
+  background:var(--brand-soft);border-radius:9px;padding:6px 11px;cursor:pointer;
+  position:relative;
+}
+.model-btn{position:relative}
+.placeholder{flex:1;color:#A0A0A0;font-size:14px;cursor:text;padding:0 4px}
+.mic{
+  width:40px;height:40px;border-radius:50%;flex:none;border:none;cursor:pointer;
+  background:var(--brand-deep);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(194,60,0,.3);
+}
+.mic.listening{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,74,69,.4)}50%{box-shadow:0 0 0 8px rgba(245,74,69,0)}}
+.send{
+  width:40px;height:40px;border-radius:50%;flex:none;border:none;cursor:pointer;
+  background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;
+}
+.composer .row2{display:flex;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.model-btn{
+  display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut);
+  cursor:pointer;padding:4px 10px;border-radius:8px;position:relative;
+}
+.model-btn:hover{background:var(--bg)}
+.model-btn b{color:var(--ink-2);font-weight:600}
+.key-hint{font-size:11.5px;color:#A0A0A0;display:flex;align-items:center;gap:5px}
+
+/* 下拉菜單 */
+.menu{
+  position:absolute;left:0;bottom:calc(100% + 8px);
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 8px 28px rgba(44,44,44,.14);padding:6px;z-index:50;min-width:210px;
+  display:none;
+}
+.menu.show{display:block}
+.menu-item{
+  display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;
+  font-size:13px;color:var(--ink-2);cursor:pointer;
+}
+.menu-item:hover{background:var(--bg)}
+.menu-item .mi-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.menu-item .mi-sub{font-size:11px;color:var(--mut);margin-left:auto}
+.menu-item.on{background:var(--brand-soft);color:var(--brand-deep);font-weight:600}
+
+/* @ 已選 token */
+.at-token{
+  display:inline-flex;align-items:center;gap:4px;flex:none;
+  background:var(--brand-soft);color:var(--brand-deep);
+  border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:600;margin-right:2px;
+}
+.at-token .x{cursor:pointer;color:var(--brand);font-size:13px;line-height:1}
+
+/* ============ 功能區工作台 ============ */
+.wb{padding:28px 36px;width:100%}
+.wb-crumb{font-size:12px;color:var(--mut);margin-bottom:8px}
+.wb-title{font-size:22px;font-weight:600;margin-bottom:6px}
+.wb-sub{font-size:13px;color:var(--mut);margin-bottom:20px}
+.ctx{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--brand-soft);border:1px solid var(--brand-line);
+  border-left:3px solid var(--brand);border-radius:12px;
+  padding:13px 15px;margin-bottom:22px;
+}
+.ctx .c-ava{width:30px;height:30px;border-radius:50%;flex:none;flex-shrink:0;overflow:hidden}
+.ctx .c-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.ctx .c-body{font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.ctx .c-lbl{color:var(--brand);font-weight:600}
+
+.sec-title{font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.5px;margin:22px 0 10px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.step{
+  display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:100px;
+  border:1px solid var(--line);font-size:13px;color:var(--ink-2);cursor:pointer;background:#fff;
+}
+.step .num{width:20px;height:20px;border-radius:50%;background:var(--bg);color:var(--mut);font-size:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.step.on{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff;font-weight:600}
+.step.on .num{background:rgba(255,255,255,.25);color:#fff}
+.step.done{border-color:var(--green);color:var(--green)}
+.step.done .num{background:var(--green-bg);color:var(--green)}
+
+.list-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:9px}
+.list-row .l-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.list-row .l-body{flex:1;min-width:0}
+.list-row .l-t{font-size:14px;font-weight:600}
+.list-row .l-d{font-size:12px;color:var(--mut);margin-top:2px}
+.btn{flex:none;font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:9px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.btn.primary{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:6px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi .k-l{font-size:12px;color:var(--mut)}
+.kpi .k-v{font-size:22px;font-weight:600;margin:6px 0 2px}
+.kpi .k-d{font-size:11.5px}
+.kpi .up{color:var(--green)} .kpi .down{color:var(--red)}
+
+/* ============ 報表：AI 原生數據看板 ============ */
+.kpis.w3{grid-template-columns:repeat(3,1fr)}
+.insight{
+  background:linear-gradient(135deg,#FFF8F3 0%,#FFEDE2 100%);
+  border:1px solid var(--brand-line);border-radius:16px;
+  padding:18px 20px;margin-bottom:20px;
+}
+.ins-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.ins-ava{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 3px 10px rgba(194,60,0,.22)}
+.ins-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.ins-head .ih-t{font-size:15.5px;font-weight:700}
+.ins-head .ih-sub{font-size:12px;color:var(--mut);margin-top:1px}
+.ins-head .ins-gen{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--mut)}
+.ins-items{display:flex;flex-direction:column;gap:9px}
+.ins-item{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.74);border:1px solid #FFE1CF;border-radius:12px;padding:11px 13px;cursor:pointer;transition:border-color .12s,background .12s}
+.ins-item:hover{border-color:var(--brand-line);background:#fff}
+.ins-ico{width:30px;height:30px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.ins-bd{flex:1;min-width:0}
+.ins-t{font-size:13.5px;font-weight:600;line-height:1.45}
+.ins-d{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.55}
+.ins-acts{display:flex;gap:10px;margin-top:14px}
+
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.rcard .rc-title{font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.rcard .rc-title .rc-tag{font-size:11px;color:var(--mut);font-weight:500}
+.rcard .rc-ai{font-size:12px;color:var(--mut);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-soft);display:flex;gap:6px;align-items:flex-start;line-height:1.5}
+.rcard .rc-ai b{color:var(--brand);font-weight:600;flex:none}
+
+/* AI 電話接單（解放人力）指標 */
+.phone-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:4px}
+.pm{background:var(--bg);border:1px solid var(--line-soft);border-radius:12px;padding:16px 12px;text-align:center}
+.pm .pm-v{font-size:24px;font-weight:700;color:var(--brand-deep);font-variant-numeric:tabular-nums}
+.pm .pm-l{font-size:12px;color:var(--mut);margin-top:5px}
+.pm .pm-d{font-size:11px;margin-top:4px}
+.pm .pm-d.up{color:var(--green)} .pm .pm-d.down{color:var(--red)}
+
+/* 通話記錄抽屜 */
+.tt-meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin-bottom:2px}
+.tt-meta .tt-dot{color:#C0C0C0}
+.tt-meta .tt-dur{font-variant-numeric:tabular-nums;font-weight:600;color:var(--brand-deep)}
+.tt-log{display:flex;flex-direction:column;gap:11px}
+.tl-row{display:flex;flex-direction:column;gap:4px}
+.tl-row.cust{align-items:flex-end}
+.tl-row.dora{align-items:flex-start}
+.tl-who{font-size:10.5px;color:var(--mut);padding:0 2px}
+.tl-bubble{max-width:86%;padding:9px 13px;border-radius:12px;font-size:13px;line-height:1.55}
+.tl-row.cust .tl-bubble{background:var(--bg);color:var(--ink-2);border:1px solid var(--line-soft);border-top-right-radius:4px}
+.tl-row.dora .tl-bubble{background:var(--brand-soft);color:var(--brand-deep);border-top-left-radius:4px}
+/* 下單結果（已派單） */
+.od-tag{display:inline-block;vertical-align:middle;font-size:11px;font-weight:600;color:var(--green);background:var(--green-bg);border-radius:100px;padding:2px 9px;margin-left:8px}
+.od-box{border:1px solid var(--line-soft);border-radius:10px;padding:4px 14px;background:#fff}
+.od-line{display:flex;align-items:flex-start;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line-soft)}
+.od-line:last-child{border-bottom:none}
+.od-l{width:64px;flex:none;font-size:12px;color:var(--mut);padding-top:1px}
+.od-v{flex:1;font-size:13px;color:var(--ink-2);line-height:1.5}
+
+/* 横向条形图 */
+.barrow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.barrow .br-name{width:82px;flex:none;font-size:12.5px;color:var(--ink-2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barrow .br-track{flex:1;height:14px;background:var(--bg);border-radius:7px;overflow:hidden}
+.barrow .br-fill{height:100%;border-radius:7px;transition:width .4s}
+.barrow .br-val{width:52px;flex:none;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+
+/* 环形图 */
+.donut-wrap{display:flex;align-items:center;gap:18px}
+.donut-legend{flex:1;display:flex;flex-direction:column;gap:9px;min-width:0}
+.dl-item{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.dl-dot{width:9px;height:9px;border-radius:3px;flex:none}
+.dl-name{color:var(--ink-2);flex:1}
+.dl-val{color:var(--mut);font-variant-numeric:tabular-nums}
+
+/* 时段热力条 */
+.hr-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.hr-label{width:38px;flex:none;font-size:11.5px;color:var(--mut);text-align:right}
+.hr-track{flex:1;height:18px;background:var(--bg);border-radius:5px;overflow:hidden}
+.hr-fill{height:100%;border-radius:5px}
+.hr-val{width:44px;flex:none;font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+
+/* 排行榜 */
+.rank-row{display:flex;align-items:center;gap:11px;padding:9px 4px;border-bottom:1px solid var(--line-soft)}
+.rank-row:last-child{border-bottom:none}
+.rank-no{width:22px;height:22px;border-radius:7px;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--bg);color:var(--mut)}
+.rank-no.top{background:var(--brand);color:#fff}
+.rank-img{width:34px;height:34px;border-radius:9px;flex:none;object-fit:cover;background:#FBFAF7;border:1px solid var(--line-soft)}
+.rank-bd{flex:1;min-width:0}
+.rank-t{font-size:13px;font-weight:600;line-height:1.35}
+.rank-s{font-size:11px;color:var(--mut);margin-top:1px}
+.rank-v{flex:none;text-align:right}
+.rank-v .rv{font-size:13px;font-weight:600}
+.rank-v .rp{font-size:11px;color:var(--mut);margin-top:1px}
+
+/* ============ 任務 / 消息 ============ */
+.feed-head{display:flex;align-items:center;justify-content:space-between;padding:26px 36px 18px}
+.feed-head .t{font-size:22px;font-weight:600}
+.date-sec{max-width:820px;width:100%;margin:0 auto;padding:0 36px 26px}
+.date-label{display:flex;align-items:center;gap:9px;margin:14px 0 12px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.date-label .dline{flex:1;height:1px;background:var(--line-soft)}
+.date-label .ddate{color:var(--mut);font-weight:400;font-size:12px}
+.msg-card{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:10px;cursor:pointer}
+.msg-card:hover{box-shadow:var(--shadow)}
+.m-type{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px}
+.m-body{flex:1;min-width:0}
+.m-top{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.m-cat{font-size:11.5px;font-weight:600}
+.m-time{font-size:11.5px;color:var(--mut)}
+.m-title{font-size:14px;font-weight:600;line-height:1.4}
+.m-desc{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.55}
+.m-acts{display:flex;gap:8px;margin-top:10px}
+.m-auto{font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:5px;margin-top:10px}
+
+/* 任務：側邊欄展開的 Dora 對話記錄 */
+.task-nav{position:relative}
+.task-nav .arr{margin-left:auto;font-size:11px;color:var(--mut);transition:transform .16s;flex:none}
+.task-nav.open .arr{transform:rotate(180deg)}
+.task-subnav{display:none;flex-direction:column;margin:2px 0 8px;padding:0 0 4px 10px;border-left:1px solid var(--line-soft);margin-left:14px}
+.task-subnav.open{display:flex}
+.ts-list{display:flex;flex-direction:column;max-height:300px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#FFD3BC transparent}
+.ts-list::-webkit-scrollbar{width:5px}
+.ts-list::-webkit-scrollbar-thumb{background:#FFD3BC;border-radius:4px}
+.ts-day{font-size:11px;font-weight:600;color:var(--mut);margin:8px 0 3px;letter-spacing:.3px}
+.ts-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:8px;cursor:pointer;transition:background .12s}
+.ts-item:hover{background:var(--bg)}
+.ts-item .tq{flex:1;min-width:0;font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.ts-item:hover .tq{color:var(--brand)}
+.ts-item .tt{flex:none;font-size:10.5px;color:#B4B4B4;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 36px;max-width:820px;margin:0 auto;width:100%}
+.chip{font-size:12.5px;padding:6px 14px;border-radius:100px;border:1px solid var(--line);cursor:pointer;color:var(--ink-2);background:#fff}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.empty{max-width:820px;margin:40px auto;text-align:center;color:var(--mut);font-size:13px}
+
+/* ============ 打字中 / 生成態 ============ */
+.typing{display:flex;gap:6px;align-items:center;padding:4px 2px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.4;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+
+/* ============ 確認項目 ============ */
+.confirm{margin-top:12px;border-top:1px solid var(--line-soft);padding-top:11px}
+.confirm-title{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.4px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.confirm-title .c-badge{font-size:11px;color:var(--brand-deep);font-weight:600;background:var(--brand-soft);border-radius:100px;padding:2px 10px}
+.conf-item{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;
+  background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:7px;
+  cursor:pointer;transition:border-color .12s, background .12s;
+}
+.conf-item:last-of-type{margin-bottom:0}
+.conf-item:hover{border-color:var(--brand-line)}
+.conf-item.checked{background:var(--brand-soft);border-color:var(--brand-line)}
+.ck{
+  width:20px;height:20px;border-radius:6px;flex:none;border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;background:#fff;transition:all .12s;
+}
+.ck svg{opacity:0;transition:opacity .12s}
+.conf-item.checked .ck{background:var(--brand);border-color:var(--brand)}
+.conf-item.checked .ck svg{opacity:1}
+.ci-bd{flex:1;min-width:0}
+.ci-t{font-size:13.5px;font-weight:600}
+.ci-d{font-size:12px;color:var(--mut);margin-top:1px}
+.conf-acts{display:flex;gap:8px;margin-top:11px}
+.conf-acts .btn.primary{flex:1;padding:9px;justify-content:center}
+.conf-acts .btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px}
+
+/* ============ 信息對象卡（查詢類可點開詳情） ============ */
+.obj-card{
+  display:flex;align-items:center;gap:11px;margin-top:12px;
+  background:var(--bg);border:1px solid var(--line-soft);border-radius:12px;
+  padding:11px 13px;cursor:pointer;transition:border-color .12s, background .12s;
+}
+.obj-card:hover{border-color:var(--brand-line);background:var(--brand-soft)}
+.oc-ico{width:34px;height:34px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--brand-soft);color:var(--brand-deep)}
+.oc-ico svg{width:17px;height:17px}
+.oc-bd{flex:1;min-width:0}
+.oc-t{font-size:13px;font-weight:600;color:var(--ink)}
+.oc-d{font-size:11.5px;color:var(--mut);margin-top:1px}
+.oc-arrow{flex:none;color:var(--mut);font-size:18px;line-height:1}
+
+/* ============ 詳情抽屜 ============ */
+.drawer-overlay{
+  position:fixed;inset:0;background:rgba(44,44,44,.28);z-index:60;opacity:0;pointer-events:none;transition:opacity .22s;
+}
+.drawer-overlay.show{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;height:100vh;width:430px;max-width:90vw;z-index:61;
+  background:var(--card);box-shadow:-8px 0 32px rgba(44,44,44,.18);
+  transform:translateX(102%);transition:transform .26s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.drawer.show{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line-soft)}
+.drawer-head .dh-title{font-size:16px;font-weight:600;flex:1}
+.drawer-close{width:30px;height:30px;border-radius:9px;border:none;background:var(--bg);color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.drawer-close:hover{background:var(--line-soft)}
+.drawer-body{flex:1;overflow-y:auto;padding:20px}
+.drawer-val{font-size:30px;font-weight:600;letter-spacing:.3px}
+.drawer-trend{font-size:13px;margin:6px 0 18px}
+.drawer-trend .up{color:var(--green)} .drawer-trend .down{color:var(--red)}
+.chart-card{background:var(--bg);border:1px solid var(--line-soft);border-radius:14px;padding:16px;margin-bottom:8px}
+.chart-card .cc-title{font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.chart-card .cc-legend{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:5px}
+.chart-card .cc-legend i{width:8px;height:8px;border-radius:2px;background:var(--brand);display:inline-block}
+.chart-svg{width:100%;height:auto;display:block}
+.drawer-sec{font-size:12.5px;font-weight:600;color:var(--mut);letter-spacing:.4px;margin:18px 0 10px}
+.detail-row{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid var(--line-soft)}
+.detail-row:last-child{border-bottom:none}
+.detail-row .dr-ico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;font-size:13px;font-weight:700}
+.detail-row .dr-bd{flex:1;min-width:0}
+.detail-row .dr-t{font-size:13.5px;font-weight:600}
+.detail-row .dr-v{font-size:14px;font-weight:600;flex:none}
+
+/* ============ 店員 IM 群聊 ============ */
+#view-im{overflow:hidden}
+.im-wrap{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.im-head{display:flex;align-items:center;gap:12px;padding:15px 22px;border-bottom:1px solid var(--line);background:var(--card);flex:none}
+.im-head .ih-title{font-size:15.5px;font-weight:600}
+.im-head .ih-sub{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.im-head .ih-sub .on-dot{width:7px;height:7px;border-radius:50%;background:#34C724;display:inline-block}
+.im-head .ih-acts{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.icon-btn:hover{background:var(--bg)}
+.icon-btn.listening{background:var(--red);color:#fff;border-color:var(--red);animation:pulse 1s infinite}
+.im-main{flex:1;min-height:0;display:flex}
+.im-chat{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
+.im-msgs{flex:1;min-height:0;overflow-y:auto;padding:20px 22px}
+.im-day{text-align:center;font-size:11.5px;color:var(--mut);margin:6px 0 16px}
+.im-msg{display:flex;gap:10px;margin-bottom:16px}
+.im-msg .im-ava{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;position:relative}
+.im-msg .im-ava .on,.im-msg .im-ava .off{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;border:2px solid #fff}
+.im-msg .im-ava .on{background:#34C724}
+.im-msg .im-ava .off{background:#C0C0C0}
+.im-msg .im-bd{flex:1;min-width:0}
+.im-msg .im-nm{font-size:11.5px;color:var(--mut);margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.im-msg .im-nm .voice{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;color:var(--brand-deep);background:var(--brand-soft);border-radius:6px;padding:1px 7px;font-weight:600}
+.im-msg .im-bubble{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13.5px;line-height:1.55;color:var(--ink-2);display:inline-block;max-width:100%}
+.im-msg .im-bubble .mention{color:var(--blue);font-weight:600}
+.im-msg.me{flex-direction:row-reverse}
+.im-msg.me .im-bd{display:flex;flex-direction:column;align-items:flex-end}
+.im-msg.me .im-nm{flex-direction:row-reverse}
+.im-msg.me .im-bubble{background:var(--brand-soft);border-color:var(--brand-line);color:var(--ink)}
+.im-sys{text-align:center;font-size:11.5px;color:var(--mut);margin:4px 0 16px;display:flex;align-items:center;gap:8px;justify-content:center}
+.im-sys .line{height:1px;width:46px;background:var(--line-soft)}
+.im-composer{flex:none;background:var(--card);border-top:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.im-composer .im-input{flex:1;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:13.5px;outline:none;background:var(--bg);color:var(--ink);font-family:inherit}
+.im-composer .im-input:focus{border-color:var(--brand-line)}
+.im-side{width:232px;flex:none;border-left:1px solid var(--line);background:var(--card);overflow-y:auto;padding:16px 14px}
+.im-side .is-title{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.4px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.im-side .is-title b{color:var(--ink-2)}
+.im-member{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:9px;cursor:pointer}
+.im-member:hover{background:var(--bg)}
+.im-member .mm-ava{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;position:relative}
+.im-member .mm-ava .on,.im-member .mm-ava .off{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;border:2px solid #fff}
+.im-member .mm-ava .on{background:#34C724}
+.im-member .mm-ava .off{background:#C0C0C0}
+.im-member .mm-bd{flex:1;min-width:0}
+.im-member .mm-nm{font-size:12.5px;font-weight:500}
+.im-member .mm-st{font-size:10.5px;color:var(--mut)}
+.im-member .mm-st.on{color:#29911D}
+.im-member .headset{width:15px;height:15px;color:var(--brand-2);flex:none}
+
+.kpi{cursor:pointer;transition:border-color .12s, box-shadow .12s}
+.kpi:hover{border-color:var(--brand-line);box-shadow:var(--shadow)}
+
+/* ============ 功能區：tab 切換 ============ */
+.ztabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ztab{
+  font-size:13px;font-weight:500;color:var(--mut);cursor:pointer;
+  padding:9px 13px;border-radius:10px 10px 0 0;border-bottom:2px solid transparent;
+  display:inline-flex;align-items:center;gap:7px;transition:color .12s,border-color .12s;white-space:nowrap;
+}
+.ztab:hover{color:var(--ink)}
+.ztab.on{color:var(--brand);font-weight:600;border-bottom-color:var(--brand)}
+.ztab .z-num{
+  width:18px;height:18px;border-radius:50%;background:var(--line-soft);color:var(--mut);
+  font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;
+}
+.ztab.on .z-num{background:var(--brand);color:#fff}
+.ztab.done .z-num{background:var(--green-bg);color:var(--green)}
+.zpanel{display:none}
+.zpanel.on{display:block}
+
+/* AI 分析提示（粉底 + Dora） */
+.ztip{
+  display:flex;gap:12px;background:var(--brand-soft);border:1px solid var(--brand-line);border-left:3px solid var(--brand);
+  border-radius:12px;padding:13px 16px;margin-bottom:16px;
+}
+.ztip .c-ava{width:34px;height:34px;border-radius:50%;flex:none;overflow:hidden;flex-shrink:0}
+.ztip .c-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.ztip .zt-bd{flex:1;min-width:0;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.ztip .zt-bd b{color:var(--brand-deep)}
+
+/* 進度條頭（CheckList） */
+.zprog{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#FFF9E9;border:1px solid #F0E2B6;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;
+}
+.zprog .zp-t{color:#A06310;font-weight:600}
+.zprog .zp-r{display:flex;align-items:center;gap:10px}
+.zprog .zp-c{color:var(--mut)}
+
+/* CheckList 項 */
+.chk-group{font-size:12px;font-weight:600;color:var(--mut);margin:14px 0 8px;letter-spacing:.4px}
+.chk-item{
+  display:flex;gap:11px;align-items:flex-start;padding:12px 14px;
+  border:1px solid var(--line-soft);border-radius:10px;margin-bottom:8px;background:#fff;cursor:pointer;
+}
+.chk-item .ck{
+  width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line);flex:none;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;color:#fff;transition:all .12s;
+}
+.chk-item.on .ck{background:var(--brand);border-color:var(--brand)}
+.chk-item.on .ck svg{opacity:1}
+.chk-item .ck svg{opacity:0}
+.chk-item .ch-bd{flex:1;min-width:0}
+.chk-item .ch-t{font-size:13.5px;font-weight:600}
+.chk-item .ch-d{font-size:12px;color:var(--mut);margin-top:2px;line-height:1.6}
+
+/* 員工排班看板（卡片式，可拖動調崗） */
+.staff-board{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;padding-bottom:4px}
+.sb-col{flex:1;min-width:140px;background:var(--bg);border:1px solid var(--line-soft);border-radius:12px;display:flex;flex-direction:column}
+.sb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line-soft)}
+.sb-name{font-size:13px;font-weight:600;color:var(--ink)}
+.sb-cnt{font-size:11px;font-weight:600;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:100px;padding:1px 8px;min-width:20px;text-align:center}
+.sb-body{display:flex;flex-direction:column;gap:8px;padding:10px;min-height:64px;border-radius:0 0 12px 12px;transition:background .12s}
+.sb-body.drag-over{background:var(--brand-soft);outline:2px dashed var(--brand-line);outline-offset:-2px}
+.sb-card{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;cursor:grab;transition:opacity .12s, box-shadow .12s, border-color .12s}
+.sb-card:hover{border-color:var(--brand-line);box-shadow:var(--shadow)}
+.sb-card:active{cursor:grabbing}
+.sb-card.dragging{opacity:.45}
+.sb-card .rm-ava{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex:none}
+.sb-card .sb-info{flex:1;min-width:0}
+.sb-card .sb-nm{font-size:13px;font-weight:600;color:var(--ink);line-height:1.3}
+.sb-card .sb-tag{font-size:10.5px;color:var(--mut);margin-top:1px}
+.sb-card .rm-drag{color:var(--mut);opacity:.55;display:flex;align-items:center;flex:none}
+
+/* 庫存監控表 */
+.inv-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.inv-table th{font-size:12px;font-weight:600;color:var(--mut);text-align:left;padding:11px 14px;background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+.inv-table td{font-size:13px;padding:11px 14px;border-bottom:1px solid var(--line-soft);color:var(--ink-2)}
+.inv-table tr:last-child td{border-bottom:none}
+.inv-table .it-name{font-weight:600;color:var(--ink)}
+.inv-table .it-type{font-size:11.5px;color:var(--mut);background:var(--line-soft);padding:2px 8px;border-radius:6px;white-space:nowrap}
+.inv-bar{height:7px;background:var(--line-soft);border-radius:4px;overflow:hidden;min-width:96px}
+.inv-bar i{display:block;height:100%;border-radius:4px}
+.inv-pct{font-size:12px;font-weight:600;white-space:nowrap}
+.pct-low{color:var(--red)} .pct-mid{color:var(--amber)} .pct-ok{color:var(--green)}
+
+/* 菜單管理表 */
+.mtable{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mtable th{font-size:12px;font-weight:600;color:var(--mut);text-align:left;padding:11px 14px;background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+.mtable td{font-size:13px;padding:11px 14px;border-bottom:1px solid var(--line-soft);color:var(--ink-2)}
+.mtable tr:last-child td{border-bottom:none}
+.mtable .mt-name{font-weight:600;color:var(--ink)}
+.mtable .mt-code{font-size:10.5px;color:var(--mut);font-family:"SF Mono",Menlo,monospace;letter-spacing:.2px}
+.mt-arrow{color:var(--mut);font-size:12px;padding:0 4px}
+.mt-act{font-size:12px;font-weight:600;font-family:inherit;color:var(--brand-deep);cursor:pointer;padding:4px 11px;border:1px solid var(--brand-line);border-radius:7px;background:#fff;white-space:nowrap}
+.mt-act:hover{background:var(--brand-soft)}
+.mt-act.got{color:var(--green);border-color:var(--green-bg);background:var(--green-bg)}
+
+/* 營運目標卡 */
+.goal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.goal-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.goal-card .g-l{font-size:12px;color:var(--mut)}
+.goal-card .g-v{font-size:20px;font-weight:600;margin:5px 0 2px}
+.goal-card .g-d{font-size:11.5px;color:var(--mut)}
+
+/* ============ 門店狀態標籤 ============ */
+.store-status{flex:none;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:100px;display:inline-flex;align-items:center;gap:4px;margin-left:7px;vertical-align:1px}
+.store-status .s-dot{width:6px;height:6px;border-radius:50%}
+.store-status.open{background:var(--green-bg);color:var(--green)}
+.store-status.open .s-dot{background:var(--green)}
+.store-status.closed{background:var(--line-soft);color:var(--mut)}
+.store-status.closed .s-dot{background:#B8B8B8}
+
+/* ctx 引導按鈕（帶 Dora 提示去問 Dora） */
+.ctx-act{flex:none;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#fff;background:var(--brand-deep);border-radius:8px;padding:6px 12px;cursor:pointer;margin-left:8px;white-space:nowrap;transition:background .12s;align-self:center}
+.ctx-act:hover{background:var(--brand)}
+
+/* Dora 上下文引用條（帶到喚起 Dora 頁） */
+.dora-ctx{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--brand-soft);border:1px solid var(--brand-line);border-left:3px solid var(--brand);
+  border-radius:12px;padding:11px 13px;margin-bottom:14px;
+}
+.dora-ctx .dc-ava{width:28px;height:28px;border-radius:50%;flex:none;overflow:hidden;flex-shrink:0}
+.dora-ctx .dc-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.dora-ctx .dc-bd{flex:1;min-width:0}
+.dora-ctx .dc-lbl{font-size:11px;font-weight:600;color:var(--brand-deep);letter-spacing:.3px}
+.dora-ctx .dc-txt{font-size:13px;color:var(--ink-2);line-height:1.55;margin-top:2px}
+.dora-ctx .dc-x{width:24px;height:24px;border-radius:7px;border:none;background:transparent;color:var(--mut);cursor:pointer;font-size:15px;line-height:1;flex:none}
+.dora-ctx .dc-x:hover{background:var(--brand-line)}
+
+/* 開關店完成按鈕 */
+.oc-finish{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line-soft);align-items:center}
+.oc-finish .oc-hint{font-size:12.5px;color:var(--mut)}
+.oc-finish .btn.primary{padding:10px 22px;font-size:13.5px}
+
+/* 開店流程：步驟導航 */
+.oc-stepnav{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.oc-stepnav .btn{padding:10px 18px;font-size:13.5px}
+.oc-stepnav .btn.primary{padding:10px 22px;font-size:13.5px}
+.oc-step-hint{flex:1;text-align:center;font-size:12.5px;color:var(--mut)}
+
+/* 庫存盤點 */
+.pd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.pd-prog{flex:none;font-size:12.5px;font-weight:600;color:var(--brand-deep);background:var(--brand-soft);padding:4px 12px;border-radius:100px}
+.pd-table td{vertical-align:middle}
+.pd-name{font-weight:600;color:var(--ink)}
+.pd-sys,.pd-safe{color:var(--mut);font-variant-numeric:tabular-nums}
+.pd-cell{white-space:nowrap}
+.pd-enter{font-size:12px;font-weight:600;font-family:inherit;color:var(--brand-deep);background:#fff;border:1px solid var(--brand-line);border-radius:7px;padding:5px 14px;cursor:pointer;transition:background .12s}
+.pd-enter:hover{background:var(--brand-soft)}
+.pd-inp{width:70px;height:32px;border:1px solid var(--brand-line);border-radius:7px;padding:0 8px;font-size:13px;text-align:center;font-family:inherit;color:var(--ink);outline:none}
+.pd-inp:focus{border-color:var(--brand)}
+.pd-ok{font-size:12px;font-weight:600;font-family:inherit;color:#fff;background:var(--brand-deep);border:none;border-radius:7px;padding:7px 13px;cursor:pointer;margin-left:6px}
+.pd-ok:hover{background:var(--brand)}
+.pd-val{font-weight:600;color:var(--green)}
+.pd-st{font-weight:600;color:var(--mut)}
+.pd-st.done{color:var(--green)}
+.pd-row.done .pd-sys{color:var(--green)}
+
+/* ============ 商品 / 庫存 卡片式（仿專家技能） ============ */
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:14px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .12s, box-shadow .12s, transform .08s;display:flex;flex-direction:column}
+.gcard:hover{border-color:var(--brand-line);box-shadow:var(--shadow);transform:translateY(-1px)}
+.gcard .gc-img{width:100%;aspect-ratio:1/1;background:#FBFAF7;display:flex;align-items:center;justify-content:center;padding:14px;flex:none;border-bottom:1px solid var(--line-soft)}
+.gcard .gc-img img{width:100%;height:100%;object-fit:contain;display:block}
+.gcard .gc-bd{padding:11px 12px 12px;flex:1;display:flex;flex-direction:column;gap:7px}
+.gcard .gc-name{font-size:13px;font-weight:600;line-height:1.35;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.gcard .gc-name .gc-n{flex:1;min-width:0}
+.gcard .gc-price{flex:none;font-size:12px;font-weight:700;color:var(--brand-deep);font-variant-numeric:tabular-nums}
+.gcard .gc-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gcard .gc-tag{font-size:10.5px;font-weight:500;color:var(--mut);background:var(--line-soft);border-radius:6px;padding:2px 7px}
+.gcard .gc-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.gcard .gc-st{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:6px}
+.gcard .gc-ai{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px}
+.gcard .gc-act{width:100%;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:600;padding:7px 0;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2);transition:all .12s;margin-top:2px}
+.gcard .gc-act:hover{background:var(--bg)}
+.gcard .gc-act.off{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.gcard .gc-act.off:hover{background:var(--brand)}
+.gcard .gc-act.done{background:var(--green-bg);border-color:var(--green);color:var(--green);cursor:default}
+
+/* 庫存卡片 */
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.icard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;display:flex;flex-direction:column;gap:9px;transition:border-color .12s, box-shadow .12s}
+.icard:hover{border-color:var(--brand-line);box-shadow:var(--shadow)}
+.icard.low{border-color:#F0C9C7;background:#FFFCFC}
+.icard .ic-top{display:flex;align-items:center;gap:10px}
+.icard .ic-ico{width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center}
+.icard .ic-bd{flex:1;min-width:0}
+.icard .ic-name{font-size:13.5px;font-weight:600;line-height:1.3}
+.icard .ic-type{font-size:10.5px;color:var(--mut);background:var(--line-soft);border-radius:6px;padding:2px 7px;display:inline-block;margin-top:4px}
+.icard .ic-qty{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.icard .ic-cur{font-size:18px;font-weight:600}
+.icard .ic-cur.low{color:var(--red)}
+.icard .ic-unit{font-size:11px;color:var(--mut)}
+.icard .ic-safe{font-size:11px;color:var(--mut);margin-left:auto}
+.icard .ic-bar{display:flex;align-items:center;gap:8px}
+.icard .ic-bar .inv-bar{flex:1}
+.icard .ic-bar .inv-pct{font-size:11.5px;font-weight:600}
+.icard .ic-act{width:100%;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:600;padding:7px 0;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2);transition:all .12s;margin-top:auto}
+.icard .ic-act:hover{background:var(--bg)}
+.icard.low .ic-act{background:var(--red);border-color:var(--red);color:#fff}
+.icard.low .ic-act:hover{background:#E23A35}
+.icard .ic-act.done{background:var(--green-bg);border-color:var(--green);color:var(--green);cursor:default}
+
+/* ============ 訂單票卡（參考餐飲 KDS） ============ */
+.otickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.oticket{background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .12s}
+.oticket:hover{box-shadow:var(--shadow)}
+.oticket.urgent{border-color:#F0C9C7}
+.oticket .ot-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--line-soft)}
+.oticket .ot-id{font-size:17px;font-weight:700;letter-spacing:.3px;line-height:1.2}
+.oticket .ot-meta{display:flex;align-items:center;gap:7px;margin-top:4px}
+.oticket .ot-chn{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px}
+.oticket .ot-ai{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--brand);color:#fff}
+.oticket .ot-time{font-size:11.5px;color:var(--mut)}
+.oticket .ot-wait{flex:none;text-align:right}
+.oticket .ot-wait .w-lbl{font-size:10.5px;color:var(--mut);letter-spacing:.3px}
+.oticket .ot-wait .w-num{font-size:22px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.oticket .ot-wait.ok .w-num{color:var(--green)}
+.oticket .ot-wait.mid .w-num{color:var(--amber)}
+.oticket .ot-wait.over .w-num{color:var(--red)}
+.oticket .ot-wait .w-unit{font-size:11px;color:var(--mut);font-weight:500}
+.oticket .ot-items{padding:12px 16px;flex:1;display:flex;flex-direction:column;gap:10px}
+.oticket .ot-item{border-left:3px solid var(--brand-line);padding-left:10px}
+.oticket .ot-item .oi-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.oticket .ot-item .oi-name{font-size:13.5px;font-weight:600;line-height:1.35}
+.oticket .ot-item .oi-qty{font-size:12.5px;font-weight:700;color:var(--brand-deep);flex:none}
+.oticket .ot-item .oi-opts{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.oticket .ot-item .oi-opt{font-size:11px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line-soft);border-radius:6px;padding:2px 7px}
+.oticket .ot-item .oi-opt.hot{color:#B84A2F;background:#FFF2EC;border-color:#F3D9CE}
+.oticket .ot-item .oi-opt.cold{color:var(--cyan);background:var(--cyan-bg);border-color:#C9E6EF}
+.oticket .ot-foot{padding:12px 16px;border-top:1px solid var(--line-soft);display:flex;gap:10px}
+.oticket .btn-lg{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14.5px;font-weight:700;padding:12px 0;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2);transition:all .12s}
+.oticket .btn-lg:hover{background:var(--bg)}
+.oticket .btn-lg.primary{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.oticket .btn-lg.primary:hover{background:var(--brand)}
+.oticket .btn-lg.done{background:var(--green-bg);border-color:var(--green);color:var(--green);cursor:default}
+.oticket .btn-lg.ghost{flex:none;padding:12px 14px;font-size:13px;font-weight:600}
+
+/* 輕量提示 */
+#toast{
+  position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;font-size:13px;font-weight:500;
+  padding:11px 20px;border-radius:100px;z-index:80;opacity:0;pointer-events:none;
+  transition:opacity .22s, transform .22s;box-shadow:0 6px 20px rgba(0,0,0,.22);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:980px){
+  .prompts{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpis.w3{grid-template-columns:1fr 1fr}
+  .rgrid{grid-template-columns:1fr}
+  .im-side{display:none}
+  .drawer{width:92vw}
+  .gcards{grid-template-columns:repeat(2,1fr)}
+  .icards{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ===== 新增 ===== */
+.logo{gap:8px;padding:4px 6px 16px}
+.logo svg{height:22px;width:auto;display:block}
+.logo-tag{font-size:11px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:2px 7px;letter-spacing:.5px}
+.store{cursor:default}
+.store-logo{width:34px;height:34px;flex:none;display:block}
+.store-logo svg{width:100%;height:100%;display:block}
+.cta.on{box-shadow:0 0 0 3px var(--brand-line)}
+.me-card{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line-soft)}
+.me-ava{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.me-nm{font-size:13px;font-weight:600}.me-rl{font-size:11px;color:var(--mut)}
+.dora-input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:14px;font-family:inherit;color:var(--ink);padding:0 4px;height:40px}
+.dora-input::placeholder{color:#A0A0A0}
+.composer:focus-within{border-color:var(--brand-line)}
+.p-mode{flex:none;font-size:11px;font-weight:600;color:var(--amber);background:var(--amber-bg);border-radius:100px;padding:2px 9px}
+.conf-done{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--green);background:var(--green-bg);border-radius:9px;padding:9px 12px;width:100%}
+.conf-done.later{color:var(--mut);background:var(--bg)}
+.msg-card.done{opacity:.72}
+.pd-st.warn{color:var(--red)}
+.mt-why{font-size:12px;color:var(--mut)}
+.oi-opt.add{color:var(--brand-deep);background:var(--brand-soft);border-color:var(--brand-line);font-weight:600}
+.rcard + .sec-title{margin-top:22px}
+.mascot{width:96px}
+.l-ico{font-weight:700;font-size:14px}
+.ctx-act{gap:0}
+.gc-img{background:#FFF8F3 !important}
+.ts-list{max-height:200px}
+/* ===== 指揮中心 ===== */
+.dora-wrap{max-width:1220px;padding:22px 32px 16px}
+.dora-head{margin-bottom:14px}
+.cta{justify-content:flex-start;padding:9px 12px}
+.cta-ava{width:26px;height:26px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.7);flex:none}
+.cta-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.dora-chat{max-width:900px;width:100%;margin:0 auto}
+.hq-hero{background:linear-gradient(120deg,#FFF3EA 0%,#FFE7D9 100%);border:1px solid var(--brand-line);border-radius:16px;padding:18px 22px;margin-bottom:18px}
+.hq-greet{font-size:13px;color:var(--brand-deep);font-weight:600}
+.hq-sum{font-size:20px;font-weight:600;line-height:1.45;margin:4px 0 14px}
+.hq-sum b{color:var(--brand-deep)}
+.hq-stats{display:flex;gap:10px;flex-wrap:wrap}
+.hq-stat{background:#fff;border:1px solid var(--brand-line);border-radius:12px;padding:9px 14px;display:flex;align-items:baseline;gap:7px}
+.hq-stat b{font-size:20px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.hq-stat span{font-size:12px;color:var(--mut)}
+.hq-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.hq-sec{margin-bottom:20px}
+.hq-sec-t{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hq-sec-sub{font-size:12px;font-weight:400;color:var(--mut)}
+.hq-cnt{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--brand-deep);color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.ag-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:7px;padding:3px 8px;white-space:nowrap}
+.ag-tag svg{width:13px;height:13px;flex:none}
+.ag-tag.sm{font-size:11px;padding:2px 7px}
+.ap-card{background:#fff;border:1px solid var(--brand-line);border-left:3px solid var(--brand);border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.ap-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ap-title{font-size:15px;font-weight:700}
+.ap-why-tag{margin-left:auto;font-size:11px;font-weight:600;color:var(--amber);background:var(--amber-bg);border-radius:100px;padding:3px 10px}
+.ap-why{font-size:13px;color:var(--ink-2);line-height:1.6;margin:8px 0 10px}
+.ap-prep{background:var(--bg);border-radius:10px;padding:9px 12px}
+.ap-prep-l{font-size:11.5px;font-weight:600;color:var(--mut);margin-bottom:5px}
+.ap-prep-i{display:flex;gap:7px;font-size:12.5px;color:var(--ink-2);line-height:1.55;padding:2px 0}
+.ap-prep-i svg{color:var(--green);flex:none;margin-top:4px}
+.ap-foot{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.ap-impact{font-size:12.5px;color:var(--mut)}.ap-impact b{color:var(--ink)}
+.ap-acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.ap-acts .btn{padding:7px 14px}
+.btn.ghost{border-color:transparent;color:var(--mut);background:transparent}
+.ap-card.decided{border-left-color:var(--green);border-color:var(--line);box-shadow:none;opacity:.85}
+.ap-done{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;color:var(--green);font-weight:600}
+.ap-empty{font-size:13px;color:var(--mut);background:#fff;border:1px dashed var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.chat-ap{margin-top:12px}.chat-ap .ap-card{box-shadow:none;margin-bottom:0}
+.act-list{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.act-row{display:flex;align-items:flex-start;gap:11px;padding:12px 16px;border-bottom:1px solid var(--line-soft);cursor:pointer;transition:background .12s}
+.act-row:last-child{border-bottom:none}
+.act-row:hover{background:#FFFBF8}
+.act-t{width:40px;flex:none;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;padding-top:2px}
+.act-dot{width:8px;height:8px;border-radius:50%;flex:none;margin-top:7px}
+.act-bd{flex:1;min-width:0}
+.act-title{font-size:13.5px;font-weight:600;line-height:1.45}
+.act-res{font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.5}
+.act-meta{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.act-who{font-size:11px;color:var(--mut);background:var(--bg);border-radius:6px;padding:2px 7px}
+.act-st{flex:none;font-size:11px;font-weight:600;border-radius:100px;padding:3px 10px;margin-top:1px}
+.act-st.ok{background:var(--green-bg);color:var(--green)}
+.act-st.run{background:var(--blue-bg);color:var(--blue)}
+.act-st.track{background:var(--purple-bg);color:var(--purple)}
+.act-st.wait{background:var(--amber-bg);color:var(--amber)}
+.act-arr{flex:none;color:#C9C9C9;font-size:18px;line-height:1.2}
+.act-more{font-size:12.5px;color:var(--brand-deep);font-weight:600;padding:10px 4px;cursor:pointer}
+.act-more.static{color:var(--mut);font-weight:400;cursor:default}
+.side-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.side-t{font-size:13.5px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.side-link{font-size:12px;font-weight:600;color:var(--brand-deep);cursor:pointer}
+.team-boss{display:flex;gap:10px;align-items:center;background:var(--brand-soft);border-radius:11px;padding:9px 10px;margin-bottom:6px}
+.tb-ava{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none}.tb-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.tb-nm{font-size:13px;font-weight:700}.tb-st{font-size:11px;color:var(--mut);line-height:1.4}
+.team-row{display:flex;align-items:center;gap:10px;padding:7px 6px 7px 16px;border-radius:9px;cursor:pointer;position:relative}
+.team-row::before{content:"";position:absolute;left:6px;top:0;bottom:50%;border-left:1px solid var(--line);border-bottom:1px solid var(--line);width:7px}
+.team-row:hover{background:var(--bg)}
+.tr-ico{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.tr-ico svg{width:15px;height:15px}
+.tr-bd{flex:1;min-width:0}
+.tr-nm{font-size:12.5px;font-weight:600}
+.tr-now{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-now i{width:6px;height:6px;border-radius:50%;background:#34C724;flex:none}
+.tr-cnt{font-size:12px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.auth-l{font-size:11.5px;font-weight:700;margin:8px 0 5px;letter-spacing:.3px}
+.auth-l.ok{color:var(--green)}.auth-l.ask{color:var(--amber)}
+.auth-i{display:flex;gap:7px;font-size:12px;color:var(--ink-2);line-height:1.5;padding:2px 0}
+.auth-i svg{color:var(--green);flex:none;margin-top:4px}
+.auth-i .q{width:14px;height:14px;border-radius:50%;background:var(--amber-bg);color:var(--amber);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.dg-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:8px;padding-right:120px}
+.dg-l{font-size:11.5px;color:var(--mut);font-weight:600}
+.dg-chip{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:100px;padding:5px 11px;cursor:pointer;color:var(--ink-2)}
+.dg-chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.cmp-l{font-size:13px;font-weight:700;color:var(--brand-deep);flex:none}
+.composer-zone{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 22px);padding-top:18px;margin-top:6px;z-index:5}
+.mascot{bottom:calc(100% - 46px)}
+.d-table{margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.d-tr{display:flex;border-bottom:1px solid var(--line-soft)}.d-tr:last-child{border-bottom:none}
+.d-td{flex:1;padding:8px 11px;font-size:12.5px;color:var(--ink-2)}
+.d-td.h{flex:0 0 96px;font-weight:600;color:var(--ink);background:var(--bg)}
+.msg .bubble .conf-done{margin-top:10px}
+.exec-head{flex-wrap:wrap}
+.ad-title{font-size:17px;font-weight:700;line-height:1.4}
+.ad-st{margin:8px 0 14px}
+.ad-flow{border-left:2px solid var(--brand-line);margin-left:6px;padding-left:16px;display:flex;flex-direction:column;gap:14px}
+.ad-step{position:relative;font-size:13px;line-height:1.6;color:var(--ink-2)}
+.ad-step::before{content:"";position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--brand)}
+.ad-n{display:block;font-size:11.5px;font-weight:700;color:var(--brand-deep);margin-bottom:2px}
+.ad-li{display:flex;gap:7px;padding:1px 0}.ad-li svg{color:var(--green);flex:none;margin-top:5px}
+.ad-rule{display:flex;gap:8px;margin-top:16px;background:var(--green-bg);color:var(--green);font-size:12.5px;font-weight:600;border-radius:10px;padding:10px 12px;line-height:1.5}
+.ad-rule svg{flex:none;margin-top:4px}
+.ad-who{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ad-who span{font-size:12px;background:var(--bg);border:1px solid var(--line-soft);border-radius:100px;padding:3px 10px}
+.ad-who .ad-who-n{background:none;border:none;color:var(--mut);padding:0}
+.ins-act{display:flex;gap:6px;margin-top:6px;font-size:12px;font-weight:600;color:var(--green);line-height:1.5}
+.ins-act svg{flex:none;margin-top:4px}
+.feed-sub{font-size:12.5px;font-weight:400;color:var(--mut);margin-left:10px}
+.date-sec .act-list{margin-bottom:8px}
+.im-time{font-size:10.5px;color:#B4B4B4;margin-left:4px}
+@media(max-width:1100px){.hq-grid{grid-template-columns:1fr}}
+/* ===== v4 ===== */
+.sidebar .seg{margin-top:8px}
+.nav{padding:7px 10px}
+.scene-bar{font-size:12.5px;color:var(--blue);background:var(--blue-bg);border-radius:10px;padding:8px 12px;margin-bottom:14px}
+.done-bar{display:flex;align-items:center;gap:10px;background:var(--green-bg);color:var(--green);font-size:13px;font-weight:600;border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.done-bar span{flex:1}.done-bar .btn{flex:none}
+.pay-row{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--ink-2)}
+.pay-row:last-child{border-bottom:none}.pay-row b{color:var(--ink)}
+.pay-row.total{border-top:2px solid var(--line);font-size:14px}
+.warn-t{color:var(--red)!important}
+.chk-item.auto{background:#FAFAF7;cursor:default}.chk-item .tag{margin-left:auto;align-self:center}
+.rs-acts{display:flex;gap:6px}
+.kpis:not(.w3){grid-template-columns:repeat(4,1fr)}
+/* POS */
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.pos-cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pos-cats .chip{padding:5px 12px}
+.pos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.pos-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;cursor:pointer;transition:border-color .12s}
+.pos-item:hover{border-color:var(--brand)}
+.pos-item img{width:100%;height:84px;object-fit:contain;background:#FFF8F3;border-radius:8px}
+.pos-item.off{opacity:.45}
+.pi-n{font-size:13px;font-weight:600;margin-top:4px}.pi-p{font-size:11.5px;color:var(--mut)}
+.pos-side{display:flex;flex-direction:column;gap:12px;position:sticky;top:0}
+.pos-opt,.pos-cart,.pos-recent{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.po-empty{font-size:12.5px;color:var(--mut);text-align:center;padding:14px 0}.po-empty.sm{padding:8px 0}
+.po-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}.po-head img{width:44px;height:52px;object-fit:contain}
+.po-g{margin-bottom:7px}.po-l{font-size:11px;color:var(--mut);margin-bottom:4px}
+.po-cs{display:flex;gap:5px;flex-wrap:wrap}
+.po-c{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 9px;cursor:pointer}
+.po-c.on{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.po-add{width:100%;margin-top:6px;padding:9px}
+.pc-head{font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.pc-clear{margin-left:auto;font-size:12px;font-weight:600;color:var(--brand-deep);cursor:pointer}
+.pc-row{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+.pc-row>div{flex:1;min-width:0}.pc-row .pi-n{margin:0}.pc-o{font-size:11px;color:var(--mut)}
+.pc-x{cursor:pointer;color:var(--mut);padding:0 4px}
+.pos-tip{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--brand-deep);background:var(--brand-soft);border-radius:10px;padding:0 10px;margin-top:8px}
+.pos-tip:not(:empty){padding:8px 10px}
+.pos-tip span:nth-child(2){flex:1}
+.pt-ava{width:24px;height:24px;border-radius:50%;overflow:hidden;flex:none}.pt-ava img{width:100%;height:100%;object-fit:cover}
+.pc-total{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 8px}.pc-total b{font-size:22px}
+.pc-inv input{width:100%;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-family:inherit;font-size:12.5px;margin-bottom:8px}
+.pc-pay{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pc-pay .btn{padding:9px}
+.pr-row{display:flex;gap:8px;align-items:center;font-size:12px;padding:6px 0;border-bottom:1px solid var(--line-soft);color:var(--ink-2)}
+.pr-row b{margin-left:auto}.pr-void{color:var(--red);cursor:pointer;font-weight:600}
+/* phone */
+.live-card{min-height:330px}
+.live-idle{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:14px;margin-bottom:12px}
+.li-ava{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none}.li-ava img{width:100%;height:100%;object-fit:cover}
+.li-t{font-size:14px;font-weight:700}.li-d{font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.5}
+#liveLog{max-height:300px;overflow-y:auto;padding-right:4px}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:5px;animation:pulse 1s infinite}
+.live-form .lf-row{display:flex;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line-soft);font-size:13px}
+.live-form .lf-row>span{width:44px;flex:none;color:var(--mut)}
+.live-form .lf-row>div{flex:1;line-height:1.6}
+.lf-sub{font-size:11.5px;color:var(--mut)}
+.lf-row .tag{display:inline-block;margin-top:4px}
+.tr-link{cursor:pointer}.tr-link:hover td{background:#FFFBF8}
+/* table */
+.tb-legend{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.floor{position:relative;height:330px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:6px;background-image:radial-gradient(var(--line-soft) 1px,transparent 1px);background-size:18px 18px}
+.floor-lbl{position:absolute;font-size:11px;color:var(--mut);background:var(--bg);border-radius:6px;padding:3px 9px}
+.floor-lbl.door{left:50%;bottom:8px;transform:translateX(-50%)}.floor-lbl.bar{right:14px;top:14px;height:120px;width:46px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl}
+.tb{position:absolute;border-radius:12px;border:2px solid;padding:8px 10px;cursor:pointer;transition:transform .08s;background:#fff}
+.tb:hover{transform:translateY(-2px)}
+.tb-id{font-size:15px;font-weight:700}.tb-id span{font-size:11px;color:var(--mut);font-weight:400;margin-left:5px}
+.tb-st{font-size:12px;font-weight:600;margin-top:2px}.tb-info{font-size:11px;color:var(--ink-2);margin-top:3px;line-height:1.4}
+.tb-A{width:150px;height:92px}.tb-B{width:190px;height:100px}.tb-C{width:250px;height:110px}
+.tb[data-id="A1"]{left:24px;top:24px}.tb[data-id="A2"]{left:190px;top:24px}.tb[data-id="A3"]{left:356px;top:24px}.tb[data-id="A4"]{left:522px;top:24px}
+.tb[data-id="B1"]{left:24px;top:146px}.tb[data-id="B2"]{left:230px;top:146px}.tb[data-id="C1"]{left:436px;top:146px}
+.st-free{border-color:#BFE5B8}.st-free .tb-st{color:var(--green)}
+.st-busy{border-color:#B9CCFF;background:#F6F9FF}.st-busy .tb-st{color:var(--blue)}
+.st-resv{border-color:#F5D3A6;background:#FFFAF2}.st-resv .tb-st{color:var(--amber)}
+.st-clean{border-color:#D9D9D9;background:#F7F7F7;border-style:dashed}.st-clean .tb-st{color:var(--mut)}
+/* member */
+.mem{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+.phone-mock{background:#fff;border:8px solid #222;border-radius:32px;padding:14px 12px;position:sticky;top:0;box-shadow:var(--shadow)}
+.pmk-top{display:flex;gap:9px;align-items:center;font-size:12.5px}.pmk-top div div{font-size:11px;color:var(--mut)}
+.store-logo.sm{width:30px;height:30px}
+.pmk-banner{margin:12px 0;background:linear-gradient(120deg,#2F6B3A,#4E8F55);color:#fff;border-radius:12px;padding:14px;font-size:14px;font-weight:700;line-height:1.5}
+.pmk-banner span{font-size:11px;font-weight:400;opacity:.85}
+.pmk-cats{display:flex;gap:6px;margin-bottom:8px;font-size:12px}.pmk-cats span{padding:4px 9px;border-radius:100px;background:var(--bg)}.pmk-cats .on{background:#2F6B3A;color:#fff}
+.pmk-item{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px}
+.pmk-item img{width:40px;height:46px;object-fit:contain;background:#FFF8F3;border-radius:8px}
+.pmk-item div{flex:1}.pmk-item div div{font-size:11.5px;color:var(--mut)}
+.pmk-add{width:24px;height:24px;border-radius:50%;background:#2F6B3A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.pmk-bar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:#2F6B3A;color:#fff;border-radius:12px;padding:10px 12px;font-size:12px}
+.act-row.static{cursor:default}
+.brand-t .inv-bar{display:inline-block;width:90px;min-width:0;vertical-align:middle;margin-right:6px}
+@media(max-width:1200px){.pos{grid-template-columns:1fr}}
+/* ===== v5 ===== */
+.hq-hero{padding:16px 20px}
+.hq-greet{font-size:14px;margin-bottom:10px}
+.hq-big{display:flex;gap:12px;flex-wrap:wrap}
+.hq-num{flex:1;min-width:150px;background:#fff;border:1px solid var(--brand-line);border-radius:14px;padding:12px 16px;display:flex;align-items:baseline;gap:8px}
+.hq-num b{font-size:30px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.hq-num span{font-size:13px;color:var(--mut)}
+.hq-num.warn{cursor:pointer;border-color:var(--brand)}.hq-num.warn b{color:var(--brand-deep)}
+.hq-link{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--brand-deep);cursor:pointer}
+.ap-card{padding:12px 14px}
+.ap-top{align-items:center;flex-wrap:nowrap}
+.ap-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.ap-ico svg{width:18px;height:18px}
+.ap-tbd{flex:1;min-width:0}
+.ap-impact{font-size:12.5px;color:var(--mut);margin-top:1px}
+.ap-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.ap-row .ap-acts{margin-left:0}
+.ap-more{margin-left:auto;font-size:12px;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ap-detail{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.ap-card.open .ap-detail{display:block}
+.ap-detail .ap-why{margin:0 0 8px}
+.ap-detail .ap-prep{padding:8px 10px}
+.ap-rule{font-size:11.5px;color:var(--amber);margin-top:8px}
+.act-row.compact{padding:10px 14px;align-items:center}
+.act-row.compact .act-dot{margin-top:0}
+.act-row.compact .act-t{padding-top:0}
+.act-row.compact .act-title{font-weight:500}
+.team-row{padding:6px}
+.team-row::before{display:none}
+.side-card.fold .auth-body{display:none}
+.side-card.fold.open .auth-body{display:block}
+.side-card.fold .side-t{cursor:pointer}
+.auth-sum{display:flex;gap:6px;flex-wrap:wrap}
+.side-card.fold.open .auth-sum{display:none}
+.auth-pill{font-size:12px;font-weight:600;border-radius:100px;padding:4px 10px}
+.auth-pill.ok{background:var(--green-bg);color:var(--green)}.auth-pill.ask{background:var(--amber-bg);color:var(--amber)}
+.live-btns{display:flex;gap:8px;flex-wrap:wrap}
+.lf-row.flash{animation:lfflash 1s}
+@keyframes lfflash{0%{background:var(--brand-soft)}100%{background:transparent}}
+.lf-acts{display:flex;gap:8px;margin-top:10px}
+.wl-row{display:flex;align-items:center;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line-soft);font-size:13px}
+.wl-row b{font-size:15px}.wl-row .btn{margin-left:auto;padding:5px 12px}
+.ns-rule{display:flex;gap:7px;font-size:12.5px;color:var(--ink-2);padding:3px 0}.ns-rule svg{color:var(--green);flex:none;margin-top:4px}
+.ns-log{display:flex;flex-direction:column;gap:6px}
+.ns-step{font-size:13px;background:var(--bg);border-radius:9px;padding:8px 10px;animation:lfflash 1s}
+.ns-step span{font-weight:700;color:var(--brand-deep);margin-right:8px;font-variant-numeric:tabular-nums}
+.pc-mem{display:flex;gap:6px;margin-top:8px}.pc-mem input{flex:1;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-family:inherit;font-size:12.5px}
+.mem-card{display:flex;align-items:center;gap:10px;background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px}
+.mem-card>div{flex:1;min-width:0}.mem-card .btn{flex:none;padding:5px 10px}
+.rfm-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-bottom:10px}
+.rfm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.rfm-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.rfm-top{display:flex;align-items:center;gap:6px;font-size:13px}.rfm-dot{width:9px;height:9px;border-radius:50%}
+.rfm-cnt{margin-left:auto;font-weight:700}
+.rfm-d{font-size:11.5px;color:var(--mut);margin:4px 0 8px}
+.rfm-act{display:flex;gap:6px;font-size:12px;color:var(--green);font-weight:600;line-height:1.45}.rfm-act svg{flex:none;margin-top:3px}
+.gr-neg{background:var(--bg);border-radius:10px;padding:9px 11px;margin-top:8px}.gr-q{font-size:12.5px;margin-bottom:4px}
+.cmp-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+.cmp-t{font-size:13.5px;font-weight:700;margin-bottom:10px}
+.cmp-row{display:flex;align-items:center;gap:12px;font-size:12.5px;margin-bottom:10px}
+.cmp-row>span{width:170px;flex:none;color:var(--ink-2)}.cmp-row b{width:110px;flex:none;text-align:right}
+.cmp-bar{flex:1;height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.cmp-bar i{display:block;height:100%}
+.pmk-cats span{cursor:pointer}
+.pmk-list{max-height:290px;overflow-y:auto}
+.pmk-item.off{opacity:.45}
+.pmk-add{cursor:pointer}
+.pmk-bar{cursor:pointer}.pmk-bar.dim{background:#9BB8A0}
+.pmk-done{text-align:center;padding:40px 10px;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:12.5px;color:var(--mut)}
+.pmk-done svg{width:34px;height:34px;color:#fff;background:#2F6B3A;border-radius:50%;padding:8px}
+.pmk-done b{font-size:16px;color:var(--ink)}
+.wk-chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.wk{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mut)}
+.wk i{display:block;width:100%;max-width:34px;background:var(--brand);border-radius:6px 6px 0 0}
+.wk:first-child i{background:#FFC9AC}
+.wk-v{font-weight:600;color:var(--ink-2)}
+.qi{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13px}.qi:last-child{border-bottom:none}
+.qi-n{width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-deep);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.plan-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.plan-n{width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.plan-t{font-size:15px;font-weight:700}.plan-d{font-size:12.5px;color:var(--ink-2);line-height:1.55;flex:1}
+.plan-e{font-size:12px;font-weight:600;color:var(--green);background:var(--green-bg);border-radius:8px;padding:6px 9px}
+.plan-card .btn{margin-top:4px}
+@media(max-width:1200px){.rfm-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1200px){.pos{grid-template-columns:1fr}.mem{grid-template-columns:1fr}.phone-mock{position:static;max-width:320px}}
+
+
+/* ===== 示範標示 + 手機版 ===== */
+.demo-bar{flex:none;display:flex;align-items:center;gap:10px;background:#2C2C2C;color:#fff;font-size:12.5px;padding:7px 16px}
+.demo-bar b{background:#E74700;border-radius:6px;padding:2px 8px;font-size:11.5px;flex:none}
+.demo-bar span{flex:1;min-width:0;opacity:.85}
+.demo-bar button{flex:none;font-family:inherit;font-size:12px;font-weight:600;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:100px;padding:4px 12px;cursor:pointer}
+.tabbar,.side-close{display:none}
+@media(max-width:760px){
+  html,body{height:100%;overscroll-behavior:none}
+  .app{height:100vh;height:100dvh}
+  .main{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  .demo-bar{padding:6px 12px;font-size:11.5px}
+  .demo-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sidebar{position:fixed;left:0;top:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));width:auto;z-index:70;transform:translateX(-102%);transition:transform .22s;border-right:none;padding:14px 16px 20px}
+  body.menu-open .sidebar{transform:none}
+  .side-close{display:flex;position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:10px;background:var(--bg);align-items:center;justify-content:center;font-size:20px;color:var(--mut);border:none}
+  .nav{padding:12px 10px;font-size:15px}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:75;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .tab{flex:1;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:var(--mut);position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tab svg{width:22px;height:22px}
+  .tab.on{color:var(--brand-deep);font-weight:700}
+  .tab .tb-bdg{position:absolute;top:6px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:8px;background:var(--brand-deep);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+  #toast{bottom:calc(72px + env(safe-area-inset-bottom));max-width:90vw;width:max-content;border-radius:16px;text-align:center}
+  input,.dora-input,.im-input,.pd-inp{font-size:16px !important}
+
+  .dora-wrap{padding:12px 14px 8px}
+  .dora-head{margin-bottom:10px}.dora-ava{width:38px;height:38px}
+  .dora-head .st{font-size:11px}
+  .hq-hero{padding:12px;margin-bottom:14px}
+  .hq-big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .hq-num{min-width:0;flex-direction:column;align-items:flex-start;gap:4px;padding:10px}
+  .hq-num b{font-size:26px}.hq-num span{font-size:11px;line-height:1.3}
+  .ap-acts .btn{padding:9px 13px}
+  .ap-more{margin-left:0;width:100%;padding-top:2px}
+  .act-row.compact{padding:11px 10px;gap:8px}
+  .act-row .act-arr{display:none}
+  .act-t{width:36px}
+  .hq-side{display:flex;flex-direction:column}
+  .mascot{display:none !important}
+  .dg-chips{padding-right:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 8px;padding:0 14px}
+  .dg-chips::-webkit-scrollbar{display:none}
+  .dg-l,.dg-chip{flex:none}
+  .composer{padding:8px 10px;border-radius:14px}
+  .cmp-l{display:none}
+  .msg,.exec{max-width:100%}
+  .d-td.h{flex:0 0 68px}
+  .d-tr{flex-wrap:wrap}
+
+  .wb{padding:16px 14px}
+  .wb-title{font-size:20px}
+  .ctx{flex-wrap:wrap;padding:11px 12px;margin-bottom:16px}
+  .ctx .c-body{flex:1 1 calc(100% - 44px);min-width:0;font-size:13px}
+  .ctx-act{margin-left:40px;padding:7px 12px}
+  .ztabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 14px;padding:0 14px}
+  .ztabs::-webkit-scrollbar{display:none}
+  .ztab{flex:none}
+  .kpis,.kpis.w3,.kpis:not(.w3){grid-template-columns:1fr 1fr !important;gap:8px}
+  .kpi{padding:12px}.kpi .k-v{font-size:18px}
+  .phone-metrics{grid-template-columns:1fr 1fr;gap:8px}
+  .rgrid{gap:10px}
+  .rcard{padding:14px}
+  .mtable,.inv-table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  .mtable th,.mtable td,.inv-table th,.inv-table td{padding:10px 11px}
+  .otickets{grid-template-columns:1fr}
+  .gcards,.icards{grid-template-columns:1fr 1fr;gap:10px}
+  .goal-grid{grid-template-columns:1fr}
+  .zprog,.done-bar,.pd-head,.oc-finish{flex-wrap:wrap}
+  .oc-stepnav .btn{padding:10px 14px}
+  .scene-bar{font-size:12px}
+  .ztip{padding:11px 12px}
+  .live-card{min-height:0}
+  #liveLog{max-height:260px}
+  .floor{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+  .floor .floor-lbl{display:none !important}
+  .tb{position:static;width:auto !important;height:auto !important;min-height:76px}
+  .tb[data-id="C1"]{grid-column:1 / -1}
+  .tb-legend{flex-wrap:wrap}
+  .pos-side{position:static}
+  .pos-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .pos-item img{height:64px}
+  .mem{grid-template-columns:1fr}
+  .phone-mock{position:static;max-width:320px;margin:0 auto}
+  .rfm-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .cmp-row{flex-wrap:wrap;gap:6px}
+  .cmp-row>span{width:100%}
+  .cmp-row b{width:auto}
+  .plan-grid{grid-template-columns:1fr}
+  .wk-chart{gap:5px}
+  .brand-t .inv-bar{width:60px}
+  .insight{padding:14px}
+  .ins-head .ins-gen{display:none}
+
+  .feed-head{padding:16px 14px 12px}.feed-head .t{font-size:20px}
+  .feed-sub{display:block;margin:2px 0 0}
+  .chips{padding:0 14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}.chip{flex:none}
+  .date-sec{padding:0 14px 20px}
+  .im-head{padding:12px 14px}.im-msgs{padding:14px}
+  .drawer{width:100vw;max-width:100vw}
+}
+/* ===== 麥味登示範版 ===== */
+.store.sw{cursor:pointer;align-items:center}
+.store.sw:hover{border-color:var(--brand-line)}
+.st-badge{width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.sw-btn{flex:none;font-size:11px;font-weight:600;color:var(--brand-deep);border:1px solid var(--brand-line);border-radius:100px;padding:3px 9px;background:#fff}
+.nav.minor{color:var(--mut)}
+.hq-sec-sub{margin-left:8px}
+.act-row{align-items:center}
+.act-row .act-dot{margin-top:0}.act-row .act-t{padding-top:0}
+.side-card.other{border-color:var(--brand-line)}
+.oth-nm{font-size:15px;font-weight:700;margin-bottom:4px}
+.oth-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mini-layer{margin-bottom:8px}
+.ml-top{background:var(--brand);color:#fff;font-weight:700;text-align:center;border-radius:9px 9px 0 0;padding:7px;font-size:13px}
+.ml-row{display:flex;gap:4px;margin-top:4px}
+.ml-row span{flex:1;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:0 0 7px 7px;padding:6px 2px;font-size:11.5px;color:var(--ink-2)}
+.side-card .side-link{display:inline-block;margin-top:8px}
+.side-card .side-t .side-link{margin-top:0}
+.kp3{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.kp3 span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);background:var(--green-bg);border-radius:100px;padding:6px 13px}
+.call-meta{font-size:12px;color:var(--mut);margin-bottom:8px}
+.call-grid{align-items:start}
+.live-form .lf-row>div>div{padding:1px 0}
+.conf-done.warn{color:var(--amber);background:var(--amber-bg)}
+.oi-opt.rec{color:#fff;background:var(--brand);border-color:var(--brand);font-weight:600}
+.oticket.is-done{opacity:.5}
+.ord-chips{padding:0;margin:0 0 14px;max-width:none}
+.ot-wait .w-lbl{font-size:11.5px}
+.floor-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.floor-head .mt-why{flex:1;font-size:13px}
+.mo-list{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mo-th,.mo{display:grid;grid-template-columns:64px 1fr 1.25fr .9fr;gap:14px;padding:12px 16px;align-items:start}
+.mo-th{background:var(--bg);font-size:12px;font-weight:600;color:var(--mut);border-bottom:1px solid var(--line)}
+.mo{border-bottom:1px solid var(--line-soft)}.mo:last-child{border-bottom:none}
+.mo-t{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--brand-deep)}
+.mo-sit b{display:block;font-size:13.5px;line-height:1.5}
+.mo-src{display:block;font-size:11px;color:var(--mut);margin-top:4px}
+.mo-to{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--brand-deep);background:var(--brand-soft);border-radius:100px;padding:2px 9px}
+.mo-q{margin-top:6px;background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:4px 12px 12px 12px;padding:8px 11px;font-size:13.5px;font-weight:600;line-height:1.5;color:var(--ink)}
+.mo-rep{margin-top:6px;font-size:12.5px;color:var(--ink-2);background:var(--bg);border-radius:12px 4px 12px 12px;padding:6px 10px;display:inline-block}
+.mo-rep b{margin-right:6px;color:var(--mut);font-weight:600}
+.mo-res{display:flex;gap:7px;font-size:13.5px;font-weight:600;color:var(--green);background:var(--green-bg);border-radius:10px;padding:9px 11px;line-height:1.5}
+.mo-res svg{flex:none;margin-top:5px}
+.mo-list.playing .mo{opacity:.35;transition:opacity .3s}
+.mo-list.playing .mo.on{opacity:1}
+.mo-list.playing .mo-p,.mo-list.playing .mo-p2,.mo-list.playing .mo-p3{opacity:0;transform:translateY(6px);transition:all .35s}
+.mo-list.playing .show{opacity:1;transform:none}
+.sum-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;margin-top:16px;align-items:start;transition:opacity .4s}
+.sum-wrap.hid{opacity:0}
+.sum-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sum-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}
+.sum-n{background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:12px;padding:12px}
+.sum-n b{display:block;font-size:34px;font-weight:800;line-height:1.1;color:var(--brand-deep)}
+.sum-n span{font-size:12.5px;color:var(--ink-2)}
+.sum-card .btn{margin-top:12px}
+.line-mock{background:#8DA9D4;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);max-width:340px}
+.lm-head{display:flex;align-items:center;gap:8px;background:#2E3B55;color:#fff;padding:10px 14px;font-size:13px}
+.lm-head span:last-child{opacity:.7;font-size:11px;margin-left:auto}
+.lm-ava{width:26px;height:26px;border-radius:50%;overflow:hidden}.lm-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.lm-body{padding:12px 12px 14px}
+.lm-time{text-align:center;font-size:10.5px;color:#fff;opacity:.85;margin-bottom:8px}
+.lm-bubble{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 13px;font-size:13px;line-height:1.55;color:#222}
+.lm-nums{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.lm-nums span{background:#F1F7EC;border-radius:8px;padding:4px 9px;font-size:12px}
+.lm-nums b{font-size:15px;color:#2F7D32}
+.lm-li{font-size:12.5px;padding:2px 0}.lm-li i{font-style:normal;color:#888;margin-right:7px;font-variant-numeric:tabular-nums}
+.lm-foot{margin-top:8px;padding-top:8px;border-top:1px solid #EEE;font-size:12px;color:#666}
+.lm-cap{text-align:center;font-size:11px;color:#fff;padding:0 0 10px;opacity:.9}
+.st-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+.st-col{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.st-col.cur{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.st-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.st-head>div{flex:1;min-width:0}.st-head b{font-size:15px}
+.st-sub{font-size:12.5px;font-weight:700;color:var(--mut);margin:14px 0 8px}
+.st-col .act-list{border-color:var(--line-soft)}
+.st-col .act-row{padding:10px 12px}
+.feat-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.feat-row select{height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px;font-weight:600;background:#fff;color:var(--ink)}
+.pilot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pilot-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pl-n{font-size:15px;font-weight:700}.pl-how{font-size:12px;color:var(--mut);min-height:36px;margin-top:2px;line-height:1.5}
+.pl-v{display:flex;align-items:baseline;gap:7px;margin-top:6px}
+.pl-v span{font-size:18px;color:var(--mut)}.pl-v i{font-style:normal;color:#C0C0C0}
+.pl-v b{font-size:30px;font-weight:800;color:var(--brand-deep);line-height:1}.pl-v em{font-style:normal;font-size:12px;color:var(--mut)}
+.pl-chg{font-size:12px;font-weight:700;color:var(--green);margin-top:2px}
+.pl-bars{display:flex;align-items:flex-end;gap:3px;height:52px;margin-top:10px}
+.pl-bars i{flex:1;background:#FFC9AC;border-radius:3px 3px 0 0}.pl-bars i.last{background:var(--brand)}
+.pl-ax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-top:4px}
+.layer{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.ly-dora{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#E74700,#C23C00);color:#fff;border-radius:14px;padding:14px 16px}
+.ly-ava{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.7);flex:none}.ly-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.ly-dora b{font-size:15px}
+.ly-caps{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ly-caps span{font-size:12px;background:rgba(255,255,255,.18);border-radius:100px;padding:3px 10px}
+.ly-arrow{text-align:center;font-size:12px;color:var(--mut);padding:10px 0}
+.ly-sys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ly-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.ly-box b{display:block;font-size:14px;color:var(--ink);margin-bottom:6px}
+.ly-box i{font-style:normal;font-size:11px;font-weight:700;color:var(--brand-deep);background:var(--brand-soft);border-radius:5px;padding:1px 6px;margin-right:6px}
+.ly-box div{margin-top:4px}
+.im-time{font-size:10.5px;color:#B4B4B4;margin-left:6px}
+@media(max-width:1100px){.pilot-grid{grid-template-columns:1fr 1fr}.ly-sys{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  .st-badge{width:30px;height:30px;font-size:14px}
+  .kp3 span{font-size:12px;padding:5px 10px}
+  .floor-head{flex-direction:column;align-items:stretch}
+  .mo-th{display:none}
+  .mo{grid-template-columns:1fr;gap:8px;padding:14px}
+  .sum-wrap{grid-template-columns:1fr}
+  .sum-n{padding:10px}.sum-n b{font-size:26px}.sum-n span{font-size:11px}
+  .line-mock{margin:0 auto;width:100%}
+  .st-cols{grid-template-columns:1fr}
+  .pilot-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .pilot-card{padding:12px}.pl-v b{font-size:24px}.pl-how{min-height:54px}
+  .ly-sys{grid-template-columns:1fr}
+  .layer{padding:12px}
+  .ord-chips{margin:0 -14px 14px;padding:0 14px}
+  .hq-sec-sub{display:none}
+  .oth-acts .btn{flex:1;text-align:center}
+}
+@media(max-width:760px){ #liveLog{max-height:230px} }
+@media(min-width:761px){ #liveLog{max-height:455px} }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <button class="side-close" id="sideClose" aria-label="關閉選單">×</button>
+    <div class="logo"><svg aria-label="Wiserve" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 65"><g><g><path fill="#E74700" d="M109.68,62.83c0,1.46-.54,1.92-1.910,1.89-2.71,0-5.42-.08-8.12,0-1.46,0-2-.4-2-1.930.07-7.68,0-15.37,0-23V18.4c0-2.08.16-2.25,2.19-2.26,2.55,0,5.1,0,7.64,0,1.75,0,2.11.39,2.11,2.13C109.65,33.64,109.63,47.46,109.68,62.83ZM108.43,0c-1.55,0-3.11,0-4.67,0s-3.33,0-5,0c-.91,0-1.32.38-1.31,1.3,0,2.34,0,6,0,8.3,0,1,.32,1.62,1.43,1.61h9.5c1.07,0,1.47-.57,1.46-1.57,0-2.34,0-6,0-8.3C109.89.27,109.37,0,108.43,0ZM283.61,4.9l.22.48C283.83,5.07,283.760,4.88,283.61,4.9ZM88,2.92c-3.38,0-6.76,0-10.14,0-1,0-1.42.36-1.68,1.38-1,3.76-6.91,25.33-7.77,28.1a11.08,11.08,0,0,0,.2,7.76c1.47,4.27,5.28,16.1,5.28,16.1S87.33,10.87,89.19,4.52C89.54,3.33,89.21,2.91,88,2.92ZM.13,4.52C2,10.87,15.46,56.26,15.46,56.26s3.8-11.83,5.27-16.1a11,11,0,0,0,.2-7.76c-.86-2.77-6.82-24.34-7.77-28.1-.26-1-.68-1.38-1.67-1.38C8.1,3,4.72,3,1.34,2.92.11,2.91-.22,3.33.13,4.52ZM50.79,7.6a2.32,2.32,0,0,0-2.27-1.32c-.64,0-7.08,0-7.72,0A2.330,2.330,0,0,0,38.53,7.6C35,13.85,17.82,64.72,17.82,64.72s8.46,0,11.63,0a2.21,2.21,0,0,0,2.36-1.39c2.72-6.53,12-35.3,12.85-38,.88,2.72,10.14,31.49,12.85,38a2.22,2.22,0,0,0,2.36,1.39c3.17,0,11.63,0,11.63,0S54.34,13.85,50.79,7.6ZM226.28,25.36v11.4a10.49,10.49,0,0,1-10.56,10.5c-10-.06-24.13-.14-28.3-.14,0,1.68,0,3.37,0,5.05,0,1.52.71,1.92,2.13,1.92,11.44,0,22.89,0,34.34,0,2.34,0,2.36,0,2.36,2.33s0,4.47,0,6.7c0,1.23-.42,1.63-1.63,1.63-6.4,0-38.53,0-38.53,0h-.06a10.5,10.5,0,0,1-10.5-10.5V25.4A10.5,10.5,0,0,1,186,14.9l29.73,0A10.49,10.49,0,0,1,226.28,25.36Zm-11.57,1.56a1.5,1.5,0,0,0-1.5-1.5h-24.3a1.5,1.5,0,0,0-1.49,1.5v9.67h25.79a1.5,1.5,0,0,0,1.5-1.49ZM331.14,15.15a2.1,2.1,0,0,0-1.4,1.08,31.11,31.11,0,0,0-1.21,3.18c-2.66,7-5.38,13.88-7.95,20.86a5,5,0,0,0,.06,3.29c1.07,2.68,5.8,11.79,5.8,11.79l15.94-39.84a5,5,0,0,0-1.25-.4C337.8,15.09,334.47,15.05,331.14,15.15Zm-169.47,22a16.63,16.63,0,0,0-10.88-3.46c-4.84,0-9.68.06-14.52,0-2.75,0-4.22-1.62-4.2-4.16a3.86,3.86,0,0,1,4.17-4.05c4.94-.06,9.89,0,14.83,0a3.05,3.05,0,0,1,3.26,2.14,7.42,7.42,0,0,1,.14,2.17c0,.81.27,1.27,1.17,1.26,3.12,0,6.24,0,9.36-.06.44,0,1.25-.68,1.22-1-.18-2.16-.14-4.45-.91-6.42-2.15-5.48-6.57-8.11-12.31-8.5-3.16-.21-6.34,0-9.51,0v-.12h-7.66c-6,0-10.56,2.46-13.66,7.67-2.76,4.65-2.25,12,1.25,16.09a15.13,15.13,0,0,0,11.9,5.44c5.05.06,10.1,0,15.15,0A4.53,4.53,0,0,1,154.53,46a5,5,0,0,1-4,8c-5.19.24-10.41.19-15.6,0-2.62-.1-4.6-.56-4.61-4.56,0-.88-.28-1.49-1.36-1.48-3,0-5.93,0-8.9,0a1.2,1.2,0,0,0-1.39,1.29,13.73,13.73,0,0,0,2.73,9.64,14.86,14.86,0,0,0,11.32,5.7c6.49.28,13,.18,19.51,0a13.61,13.61,0,0,0,5.4-1.27c5.71-2.67,9-7.18,9.42-13.56A14,14,0,0,0,161.67,37.17ZM389.44,47.52c-10-.06-24.13-.14-28.31-.14,0,1.68,0,3.37,0,5,0,1.52.71,1.92,2.13,1.92,11.45,0,22.9,0,34.34,0,2.35,0,2.37,0,2.37,2.33s-.05,4.47,0,6.7c0,1.22-.42,1.63-1.63,1.63-6.4,0-38.54,0-38.54,0h-.05a10.5,10.5,0,0,1-10.5-10.5V25.66a10.5,10.5,0,0,1,10.48-10.5l29.73,0A10.5,10.5,0,0,1,400,25.62V37A10.49,10.49,0,0,1,389.44,47.52Zm-1-20.34a1.5,1.5,0,0,0-1.5-1.5h-24.3a1.5,1.5,0,0,0-1.5,1.5v9.67h25.8a1.5,1.5,0,0,0,1.5-1.49Zm-66,33.27c-3.25-7-6.46-14-9.74-20.94-3.6-7.67-7.28-15.3-10.83-23a2.1,2.1,0,0,0-2.24-1.43H288.39l9.83,21q6.4,13.61,12.81,27.19a2.14,2.14,0,0,0,2.13,1.48c3.170,0,6.34,0,9.51,0,1.54,0,1.7-.3,1-1.61C323.26,62.22,322.82,61.34,322.41,60.45ZM283.13,21.14c-2.18-4.79-6.28-6.81-11.36-6.84-8-.05-25.9,0-32.47,0a2.5,2.5,0,0,0-2.49,2.5V62.21a2.5,2.5,0,0,0,2.5,2.5h7a2.49,2.49,0,0,0,2.5-2.5l0-35.3a1.5,1.5,0,0,1,1.5-1.5h20.64a1.5,1.5,0,0,1,1.5,1.5c0,3.36,0,8.1,0,10.93a2.49,2.49,0,0,0,2.5,2.49h7a2.48,2.48,0,0,0,2.48-2.48c0-4.18,0-8.89-.09-11.48A14,14,0,0,0,283.13,21.14Z"/></g></g></svg><span class="logo-tag">Hub</span></div>
+
+    <div class="store sw" id="storeSw" title="切換門市">
+      <span class="st-badge" id="stBadge">A</span>
+      <div class="store-bd">
+        <div class="store-nm">麥味登<span class="store-tag" id="stName">示範 A 店</span><span class="store-status open"><span class="s-dot"></span>營業中</span></div>
+        <div class="store-sub" id="stSub">你在這家店 · 07:00–13:30</div>
+      </div>
+      <span class="sw-btn">切換</span>
+    </div>
+
+    <div class="cta" data-go="home">
+      <span class="cta-ava"><img src="data:image/jpeg;base64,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" alt=""></span>
+      Dora幫你顧店
+    </div>
+
+    <div class="seg">
+      <div class="seg-label">Dora 在做的事</div>
+      <div class="nav" data-go="phone"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>電話接單</div>
+      <div class="nav" data-go="floor"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/></svg>現場盯場</div>
+      <div class="nav" data-go="stores"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>兩店總覽</div>
+      <div class="nav" data-go="order"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v18l-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2-2 1.2z"/><path d="M9 8h6M9 12h6"/></svg>訂單<span class="bdg" id="orderBdg">7</span></div>
+      <div class="nav" data-go="im"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg>店員群組</div>
+    </div>
+
+    <div class="seg">
+      <div class="seg-label">總部設定</div>
+      <div class="nav" data-go="upsell"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/></svg>推薦加購</div>
+      <div class="nav" data-go="pilot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>試點指標</div>
+    </div>
+
+    <div class="seg">
+      <div class="seg-label">現有系統</div>
+      <div class="nav minor" data-go="systems"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>現有系統資料<span class="sub">POS · ERP · APP</span></div>
+    </div>
+
+    <div class="me-card">
+      <span class="me-ava">林</span>
+      <div><div class="me-nm">林老闆</div><div class="me-rl">加盟主 · 示範 A 店、B 店</div></div>
+    </div>
+  </aside>
+
+  <section class="main">
+    <div class="demo-bar"><b>示範</b><span>門市、人名與所有數字皆為示範資料</span><button id="demoTry">先試：電話接單</button></div>
+
+    <div class="view show" id="view-dora">
+      <div class="dora-wrap">
+        <div class="dora-head">
+          <div class="dora-ava"><img src="data:image/jpeg;base64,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" alt="Dora"><span class="dot"></span></div>
+          <div>
+            <div class="nm">Dora</div>
+            <div class="st" id="doraSt"></div>
+          </div>
+        </div>
+        <div class="dora-home" id="doraHome"></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-workbench">
+      <div class="wb">
+        <div class="wb-title" id="wbTitle"></div>
+        <div class="wb-sub" id="wbSub"></div>
+        <div id="wbBody"></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-im">
+      <div class="im-wrap">
+        <div class="im-head">
+          <div>
+            <div class="ih-title" id="imTitle"></div>
+            <div class="ih-sub"><span class="on-dot"></span>Dora 透過耳機和群組訊息直接對店員說話</div>
+          </div>
+        </div>
+        <div class="im-main">
+          <div class="im-chat"><div class="im-msgs" id="imMsgs"></div></div>
+          <div class="im-side" id="imSide"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="dh-title" id="drawerTitle"></div>
+    <button class="drawer-close" id="drawerClose" title="關閉">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<nav class="tabbar" id="tabbar">
+  <div class="tab" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tb-bdg" id="tabApBdg">1</span><span>顧店</span></div>
+  <div class="tab" data-tab="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>電話</span></div>
+  <div class="tab" data-tab="floor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/></svg><span>盯場</span></div>
+  <div class="tab" data-tab="stores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg><span>兩店</span></div>
+  <div class="tab" data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>全部功能</span></div>
+</nav>
+<div id="toast"></div>
+<script>
+/* =====================================================================
+   示範資料（全站唯一資料源）
+   情境：加盟主林老闆有示範 A 店、B 店兩家門市，人在 A 店。示範時間 10:45。
+   菜單第二版：13 品項、5 種加料、16 項原料。
+   ===================================================================== */
+const AVA = 'data:image/jpeg;base64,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';
+const NOW = '10:45';
+const fmt = n => n.toLocaleString('en-US');
+
+/* ---------- 菜單 ---------- */
+const MENU = [
+  {n:'美式咖啡', p:40, c:'咖啡', d:1}, {n:'拿鐵咖啡', p:50, c:'咖啡', d:1},
+  {n:'錫蘭紅茶', p:30, c:'飲品', d:1}, {n:'無糖豆漿', p:30, c:'飲品', d:1}, {n:'豆漿紅茶', p:30, c:'飲品', d:1},
+  {n:'奶茶', p:36, c:'飲品', d:1}, {n:'紅茶拿鐵', p:42, c:'飲品', d:1},
+  {n:'原味蛋餅', p:30, c:'蛋餅'}, {n:'鮮蔬玉米蛋餅', p:45, c:'蛋餅'}, {n:'鮪魚蛋餅', p:50, c:'蛋餅'},
+  {n:'薯餅蛋餅', p:50, c:'蛋餅'}, {n:'培根蛋餅', p:55, c:'蛋餅'}, {n:'豬里肌蛋餅', p:55, c:'蛋餅'},
+];
+const ADDONS = {'加蛋':15, '加起司':10, '加玉米':10, '加菜脯':10, '加泡菜':15};
+const priceOf = n => MENU.find(m=>m.n===n).p;
+/* 品項：{n 品名, q 數量, t 熱／冰, add 加料, rec 由 Dora 推薦的加料, recItem 整個品項由 Dora 推薦} */
+const itemAmt = it => (priceOf(it.n) + (it.add||[]).reduce((s,a)=>s+ADDONS[a],0)) * it.q;
+const orderAmt = o => o.items.reduce((s,it)=>s+itemAmt(it),0);
+
+/* ---------- 原料（現有 ERP） ---------- */
+const STOCK = [
+  ['咖啡豆','包',6,5,3], ['鮮乳','瓶',18,14,8], ['錫蘭紅茶葉','包',9,8,4], ['豆漿','桶',12,10,5], ['糖','包',5,5,2],
+  ['蛋餅皮','張',420,310,200], ['雞蛋','顆',360,280,150], ['玉米粒','罐',8,6,3], ['美生菜','顆',6,5,3], ['鮪魚罐頭','罐',9,1,3],
+  ['薯餅','片',150,120,60], ['培根','包',6,5,3], ['豬里肌','片',140,95,60], ['起司片','片',200,160,80], ['菜脯','包',4,3,2], ['泡菜','盒',5,4,2],
+];
+
+/* ---------- 兩家門市 ---------- */
+const STORES = {
+  A:{ name:'示範 A 店', here:true, staff:[['怡君','櫃檯','#3370FF'],['志豪','煎台','#29911D'],['佩珊','飲料與包裝','#A06310']],
+      orders:212, asp:92, goal:26000, chan:[['現有 APP 預訂',96],['櫃檯與 Kiosk',79],['電話（Dora 接聽）',22],['外送平台',15]],
+      hours:[['07–08',58],['08–09',71],['09–10',49],['10–10:45',34]],
+      calls:26, callsAi:24, callsEsc:2, handled:37, floor:6, upsell:61,
+      stat3:{v:26, l:'通電話 Dora 接了'} },
+  B:{ name:'示範 B 店', here:false, staff:[['雅婷','副店長','#D7336B'],['阿凱','櫃檯','#3370FF'],['家瑋','煎台','#29911D'],['小芸','新人 · 第一天','#58577F']],
+      orders:168, asp:88, goal:21000, chan:[['現有 APP 預訂',82],['櫃檯與 Kiosk',60],['電話（Dora 接聽）',17],['外送平台',9]],
+      hours:[['07–08',46],['08–09',57],['09–10',38],['10–10:45',27]],
+      calls:19, callsAi:19, callsEsc:0, handled:27, floor:4, upsell:46,
+      stat3:{v:4, l:'件狀況現場解決'} },
+};
+Object.values(STORES).forEach(s=>{ s.rev = s.orders * s.asp; });   // A 19,504 · B 14,784
+
+/* ---------- 示範來電 ---------- */
+const CALL1 = { id:'T-07', time:'07:42', cust:'陳小姐', phone:'0922-***-417', dur:'0:48',
+  fields:[['cust','顧客'],['items','品項'],['amt','金額'],['pick','取餐']],
+  order:{ items:[
+    {n:'豬里肌蛋餅', q:1, add:['加蛋'], rec:['加蛋']},
+    {n:'豬里肌蛋餅', q:1},
+    {n:'鮮蔬玉米蛋餅', q:1, add:['加起司']},
+    {n:'奶茶', q:2, t:'冰'},
+    {n:'美式咖啡', q:1, t:'熱'},
+  ]},
+  lines:[
+    ['cust','你好，我要外帶，兩份豬里肌蛋餅', {cust:1, items:[1,1]}],
+    ['dora','好的，豬里肌蛋餅兩份。要不要加顆蛋？很多人會這樣搭。'],
+    ['cust','那一份加蛋就好', {items:[0,1]}],
+    ['dora','好，一份加蛋。還需要什麼嗎？'],
+    ['cust','一份鮮蔬玉米蛋餅加起司，兩杯冰奶茶，一杯熱美式', {items:[0,1,2,3,4]}],
+    ['dora','跟您確認：豬里肌蛋餅兩份、其中一份加蛋，鮮蔬玉米蛋餅一份加起司，冰奶茶兩杯，熱美式一杯，一共 292 元。請問幾點來拿？', {amt:1}],
+    ['cust','八點十分'],
+    ['dora','好的，8 點 10 分門市自取，到店報電話末三碼 417 就可以了，謝謝您！', {pick:'08:10 門市自取 · 末三碼 417'}],
+  ],
+  doneMsg:'已成單，寫入現有 POS 並送進廚房',
+};
+const CALL2 = { id:'團訂', time:'09:05', cust:'張先生（公司行政）', phone:'02-****-5521', dur:'0:55',
+  fields:[['cust','顧客'],['items','內容'],['amt','金額'],['pick','狀態']],
+  order:{ items:[ {n:'原味蛋餅', q:10}, {n:'培根蛋餅', q:10}, {n:'豬里肌蛋餅', q:10} ]},
+  lines:[
+    ['cust','你好，我們公司明天早上開會，想訂 30 份蛋餅', {cust:1}],
+    ['dora','好的，30 份蛋餅。請問要哪幾種口味、幾點取餐？'],
+    ['cust','原味、培根、豬里肌各 10 份，七點半要拿。這麼多可以打個九折嗎？', {items:[0,1,2], amt:1}],
+    ['dora','跟您確認：原味、培根、豬里肌蛋餅各 10 份，明天早上 7 點 30 分取餐，原價是 1,400 元。這個數量和折扣需要店長確認，我先幫您記下來，今天中午前回電給您，可以嗎？', {pick:'<span class="tag warn">超出授權，Dora 不自己答應</span>'}],
+    ['cust','可以，麻煩了'],
+    ['dora','好的張先生，中午前一定回覆您，謝謝！', {pick:'<span class="tag warn">已轉給店長決定</span> 中午前回電'}],
+  ],
+  doneMsg:'已整理好交給店長，放進「等你決定」', esc:true,
+};
+
+/* ---------- 今日通話 ---------- */
+const CALLS = {
+  A:[
+    {t:'10:38', who:'黃小姐', type:'點單', res:'T-22 · 鮪魚蛋餅 ×2、冰豆漿紅茶 ×2、熱紅茶拿鐵 ×1 · NT$ 202', st:'AI 完成'},
+    {t:'10:12', who:'未顯示號碼', type:'詢問', res:'營業到幾點、可不可以刷卡', st:'AI 完成'},
+    {t:'09:05', who:'張先生（公司行政）', type:'團訂', res:'30 份蛋餅、希望打 9 折，超出授權', st:'等你決定', call:2},
+    {t:'08:26', who:'王先生', type:'點單', res:'T-15 · 培根蛋餅 ×2、熱美式咖啡 ×2 · NT$ 190', st:'AI 完成'},
+    {t:'08:02', who:'林太太', type:'改單', res:'T-09 取餐時間改成 08:30', st:'AI 完成'},
+    {t:'07:42', who:'陳小姐', type:'點單', res:'T-07 · 蛋餅 ×3、冰奶茶 ×2、熱美式咖啡 ×1 · NT$ 292', st:'AI 完成', call:1},
+    {t:'07:31', who:'吳先生', type:'點單', res:'T-05 · 薯餅蛋餅 ×1、冰奶茶 ×1 · NT$ 86', st:'AI 完成'},
+    {t:'07:18', who:'李小姐', type:'其他', res:'詢問週末活動外燴，已請店長回電', st:'轉店長'},
+  ],
+  B:[
+    {t:'10:35', who:'周先生', type:'點單', res:'T-17 · 豬里肌蛋餅 ×3、冰奶茶 ×3 · NT$ 273', st:'AI 完成'},
+    {t:'09:22', who:'蔡小姐', type:'點單', res:'T-13 · 想點鮪魚蛋餅，Dora 說明快售完並推薦培根蛋餅 ×2 · NT$ 110', st:'AI 完成'},
+    {t:'08:48', who:'未顯示號碼', type:'詢問', res:'有沒有停車位', st:'AI 完成'},
+    {t:'08:05', who:'許先生', type:'點單', res:'T-08 · 原味蛋餅 ×2、熱無糖豆漿 ×2 · NT$ 120', st:'AI 完成'},
+    {t:'07:36', who:'鄭小姐', type:'點單', res:'T-04 · 薯餅蛋餅 ×1、熱拿鐵咖啡 ×1 · NT$ 100', st:'AI 完成'},
+  ],
+};
+
+/* ---------- 待出餐訂單（同步自現有 POS） ---------- */
+const CH = { app:['現有 APP 預訂','#3370FF','#EDF3FF'], counter:['櫃檯與 Kiosk','#58577F','#F0F0F0'], phone:['電話','#C23C00','#FFF1E8'], delivery:['外送平台','#1A7F4B','#E7F6EE'] };
+const ORDERS = {
+  A:[
+    {id:'A-1042', ch:'app', src:'APP', time:'10:21', due:'10:50 取餐', items:[{n:'培根蛋餅', q:1, add:['加起司']},{n:'拿鐵咖啡', q:1, t:'冰'}]},
+    {id:'A-1043', ch:'app', src:'APP', time:'10:30', due:'10:55 取餐', items:[{n:'原味蛋餅', q:2},{n:'無糖豆漿', q:2, t:'熱'}]},
+    {id:'A-1044', ch:'app', src:'APP', time:'10:34', due:'11:00 取餐', items:[{n:'薯餅蛋餅', q:1, add:['加蛋']},{n:'紅茶拿鐵', q:1, t:'冰'}]},
+    {id:'#186', ch:'counter', src:'Kiosk', time:'10:41', due:'等候 4 分', items:[{n:'豬里肌蛋餅', q:1, add:['加蛋'], rec:['加蛋']},{n:'奶茶', q:1, t:'冰', recItem:true}]},
+    {id:'#187', ch:'counter', src:'櫃檯', time:'10:43', due:'等候 2 分', items:[{n:'鮮蔬玉米蛋餅', q:1},{n:'美式咖啡', q:1, t:'熱'}]},
+    {id:'T-22', ch:'phone', src:'Dora 接聽', time:'10:38', due:'11:00 取餐', items:[{n:'鮪魚蛋餅', q:2},{n:'豆漿紅茶', q:2, t:'冰'},{n:'紅茶拿鐵', q:1, t:'熱', recItem:true}]},
+    {id:'D-15', ch:'delivery', src:'外送平台', time:'10:36', due:'外送員 10:52 到', items:[{n:'培根蛋餅', q:2, add:['加泡菜']},{n:'錫蘭紅茶', q:2, t:'冰'}]},
+  ],
+  B:[
+    {id:'B-0831', ch:'app', src:'APP', time:'10:25', due:'10:50 取餐', items:[{n:'培根蛋餅', q:1},{n:'奶茶', q:1, t:'熱'}]},
+    {id:'B-0832', ch:'app', src:'APP', time:'10:33', due:'11:05 取餐', items:[{n:'薯餅蛋餅', q:2, add:['加起司']},{n:'美式咖啡', q:2, t:'冰'}]},
+    {id:'#141', ch:'counter', src:'Kiosk', time:'10:40', due:'等候 5 分', items:[{n:'培根蛋餅', q:1, add:['加蛋'], rec:['加蛋']},{n:'無糖豆漿', q:1, t:'冰'}]},
+    {id:'#142', ch:'counter', src:'櫃檯', time:'10:44', due:'等候 1 分', items:[{n:'原味蛋餅', q:1},{n:'拿鐵咖啡', q:1, t:'熱'}]},
+    {id:'T-17', ch:'phone', src:'Dora 接聽', time:'10:35', due:'10:55 取餐', items:[{n:'豬里肌蛋餅', q:3},{n:'奶茶', q:3, t:'冰', recItem:true}]},
+  ],
+};
+
+/* ---------- 現場盯場：B 店今天早上的四個時刻（文字與簡報一致） ---------- */
+const MOMENTS = [
+  {t:'06:40', sit:'開店檢查漏一項，冷藏溫度還沒登記', say:'「冷藏溫度還沒登記，請現在確認。」', res:'3 分鐘補齊，準時開店',
+   src:'現有店長管理 APP 的開店檢查表', to:'雅婷', reply:['雅婷','冷藏 4 度，已登記。']},
+  {t:'07:50', sit:'尖峰出餐變慢，外帶單湧入', say:'「請一位先支援包裝，豬里肌先煎起來備著。」', res:'等候時間回到正常',
+   src:'現有 POS 的出餐時間', to:'阿凱、家瑋', reply:['阿凱','收到，我去包裝。']},
+  {t:'09:15', sit:'熱門品項快賣完，鮪魚只剩幾份', say:'「鮪魚蛋餅快售完，櫃檯改推薦培根蛋餅。」', res:'沒有收了單卻做不出來',
+   src:'現有 ERP 的庫存與現有 POS 的銷量', to:'阿凱', reply:['阿凱','好，改推培根。']},
+  {t:'10:30', sit:'新人第一天上線，總部剛更新出餐標準', say:'「新的出餐標準，我一步一步帶你。」', res:'店長不必停手教',
+   src:'總部更新的出餐標準', to:'小芸', reply:['小芸','好，我跟著做。']},
+];
+const FLOOR_NOTE = '示意情境，實際範圍依串接深度而定';
+const SUMMARY = [[4,'件狀況現場解決'],[0,'件需要老闆介入'],[1,'則摘要送到手機']];
+
+/* ---------- 授權範圍 ---------- */
+const AUTH = {
+  auto:['接電話：點單、改單、回答詢問','用耳機和群組提醒店員','品項快售完時，改推薦其他品項','依總部設定的話術推薦加購','帶新人照標準流程做'],
+  ask:['單筆 20 份以上的團訂','任何折扣、退款或賠償','增加人力成本','客訴需要店長出面'],
+};
+
+/* ---------- 等你決定 ---------- */
+const APPROVALS = [
+  {id:'ap1', store:'A', kind:'phone', title:'明早 07:30 團訂 30 份蛋餅', impact:'原價 NT$ 1,400，對方希望打 9 折',
+   why:'09:05 張先生來電，公司明早開會要訂原味、培根、豬里肌蛋餅各 10 份，並希望打 9 折。',
+   prepared:['現有 ERP 顯示蛋餅皮、培根、豬里肌的庫存都足夠','已問過志豪，明早可以提早 20 分鐘到，06:50 開始煎','你決定後，Dora 中午前回電給張先生'],
+   rule:'單筆 20 份以上的團訂、折扣',
+   acts:[['原價接單','primary','已決定：原價 NT$ 1,400 接單。Dora 已回電張先生確認，明早 06:50 會提醒煎台'],
+         ['9 折接單','','已決定：9 折 NT$ 1,260 接單。Dora 已回電張先生確認，明早 06:50 會提醒煎台'],
+         ['婉拒','ghost','已婉拒。Dora 已回電張先生說明，並建議改訂 20 份以內']]},
+];
+
+/* ---------- Dora 今天做了什麼 ---------- */
+const KIND = { phone:['電話接單','#E74700'], floor:['現場盯場','#29911D'], order:['訂單調度','#3370FF'], upsell:['推薦加購','#A06310'] };
+const ACTIVITY = {
+  A:[
+    {t:'10:38', kind:'upsell', status:'已完成', title:'接黃小姐電話，推薦本月主推成功加購', result:'T-22 · NT$ 202 · 11:00 取餐',
+     find:'黃小姐來電點鮪魚蛋餅和豆漿紅茶。', judge:'總部設定本月主推紅茶拿鐵，點餐時順口推薦。', acts:['複誦品項與數量','推薦紅茶拿鐵，顧客加點 1 杯','訂單寫入現有 POS'], outcome:'訂單 T-22 已送進廚房，11:00 取餐。'},
+    {t:'09:05', kind:'phone', status:'等你決定', title:'30 份團訂超出授權，已整理好等你決定', result:'原價 NT$ 1,400，對方希望 9 折', ap:'ap1'},
+    {t:'08:40', kind:'floor', status:'已完成', title:'08:50 有 12 張預訂單同時取餐，已請煎台提早備餐', result:'全部準時交付',
+     find:'現有 APP 的預訂單有 12 張集中在 08:50 取餐。', judge:'照平常速度會塞車，提早 5 分鐘開始就來得及。', acts:['用耳機提醒志豪：「08:50 有 12 張預訂單，請現在先把蛋餅皮備好。」','請佩珊先把飲料做好'], outcome:'12 張單全部準時交付，沒有人等超過 3 分鐘。', who:'志豪、佩珊'},
+    {t:'07:42', kind:'phone', status:'已完成', title:'接陳小姐電話，292 元外帶單已送進廚房', result:'T-07 · 08:10 取餐', call:1,
+     find:'尖峰時段陳小姐來電外帶。', judge:'一般點單，可以直接成單。', acts:['推薦加蛋，顧客加了一份','逐項複誦確認，一共 292 元','訂單寫入現有 POS、送進廚房'], outcome:'08:10 顧客到店取餐。'},
+    {t:'07:15', kind:'floor', status:'已完成', title:'櫃檯排到 6 位，已請佩珊引導客人用 Kiosk', result:'5 分鐘後排隊回到 2 位',
+     find:'櫃檯前排到 6 位，Kiosk 是空的。', judge:'引導客人自助點餐最快，不用加人。', acts:['用耳機提醒佩珊：「櫃檯排到 6 位了，請引導後面的客人用 Kiosk。」'], outcome:'5 分鐘後排隊回到 2 位。', who:'佩珊'},
+    {t:'06:45', kind:'floor', status:'已完成', title:'開店檢查 12 項完成，準時開店', result:'07:00 開店',
+     find:'開店前例行檢查。', judge:'照現有店長管理 APP 的檢查表逐項確認。', acts:['確認 12 項都已登記','用群組訊息通知今日主推與預訂單數量'], outcome:'07:00 準時開店。'},
+  ],
+  B:[
+    ...MOMENTS.slice().reverse().map(m=>({t:m.t, kind:'floor', status:'已完成', title:m.sit, result:m.res,
+      find:m.sit+'。（資料來源：'+m.src+'）', judge:'屬於可以現場處理的狀況，直接提醒店員，不用找老闆。', acts:['用耳機對'+m.to+'說：'+m.say, m.reply[0]+'回覆：「'+m.reply[1]+'」'], outcome:m.res+'。', who:m.to})),
+  ],
+};
+ACTIVITY.B.splice(2, 0, {t:'09:22', kind:'phone', status:'已完成', title:'顧客來電想點鮪魚蛋餅，已推薦培根蛋餅', result:'T-13 · 培根蛋餅 ×2 · NT$ 110',
+  find:'蔡小姐來電想點鮪魚蛋餅，但鮪魚只剩幾份、都已被預訂。', judge:'09:15 已決定改推薦培根蛋餅，電話和 Kiosk 同步照做。', acts:['說明鮪魚蛋餅快售完','推薦培根蛋餅，顧客改點 2 份'], outcome:'訂單 T-13 已送進廚房。'});
+
+/* ---------- 店員群組 ---------- */
+const IM = {
+  A:[
+    {t:'06:45', who:'Dora', text:'早安！今天預訂單 96 張，本月主推紅茶拿鐵。開店檢查 12 項都完成了。'},
+    {t:'07:15', who:'Dora', voice:1, text:'@佩珊 櫃檯排到 6 位了，請引導後面的客人用 Kiosk。'},
+    {t:'07:16', who:'佩珊', voice:1, text:'好，我去帶。'},
+    {t:'07:42', who:'Dora', text:'電話單 T-07：豬里肌蛋餅 ×2（一份加蛋）、鮮蔬玉米蛋餅加起司、冰奶茶 ×2、熱美式咖啡 ×1，08:10 取餐。'},
+    {t:'08:40', who:'Dora', voice:1, text:'@志豪 08:50 有 12 張預訂單，請現在先把蛋餅皮備好。@佩珊 飲料請先做。'},
+    {t:'08:41', who:'志豪', voice:1, text:'收到，開始備。'},
+    {t:'09:05', who:'Dora', text:'有一通 30 份的團訂，我已請老闆決定，中午前會回電客人。'},
+  ],
+  B:[
+    {t:'06:30', who:'Dora', text:'早安！今天預訂單 82 張，本月主推紅茶拿鐵。小芸今天第一天，我會帶她。'},
+    ...MOMENTS.flatMap(m=>[
+      {t:m.t, who:'Dora', voice:1, text:m.to.split('、').map(x=>'@'+x).join(' ')+' '+m.say.slice(1,-1)},
+      {t:m.t, who:m.reply[0], voice:1, text:m.reply[1]},
+    ]),
+  ],
+};
+
+/* ---------- 推薦加購（總部設定） ---------- */
+const UPSELL = { featured:'紅茶拿鐵',
+  rules:[
+    {when:'顧客點蛋餅', say:()=>'「要不要加顆蛋？很多人會這樣搭。」', add:'加蛋 +15', rate:34},
+    {when:'只點蛋餅、沒點飲料', say:()=>'「要不要搭一杯奶茶？」', add:'奶茶 +36', rate:27},
+    {when:'顧客點飲品', say:()=>`「這個月主推${UPSELL.featured}，要不要試試？」`, add:()=>`${UPSELL.featured} +${priceOf(UPSELL.featured)}`, rate:19, featured:true},
+  ]};
+
+/* ---------- 試點指標（示意） ---------- */
+const PILOT = [
+  {n:'點單速度', how:'每單平均花費時間', unit:'秒', better:'down', w:[48,46,44,41,39,37,36,34,33,32,31,31]},
+  {n:'自助完成率', how:'不需店員接手就完成的訂單占比', unit:'%', better:'up', w:[62,64,67,70,72,74,76,77,79,80,81,81]},
+  {n:'加購率', how:'含加購品項的訂單占比', unit:'%', better:'up', w:[18,19,21,22,24,25,26,27,28,28,29,29]},
+  {n:'主管介入次數', how:'需店長或區經理親自處理的狀況', unit:'次／週', better:'down', w:[14,13,11,10,9,8,6,6,5,4,3,3]},
+];
+
+/* ---------- 現有系統 ---------- */
+const SYSTEMS = [
+  {n:'現有 POS', read:'菜單、售價、每張訂單與出餐時間', write:'電話訂單直接成單'},
+  {n:'現有 ERP', read:'庫存、到貨', write:'不寫入，叫貨照原本的流程'},
+  {n:'現有 APP', read:'預訂單、會員', write:'不寫入'},
+  {n:'現有店長管理 APP', read:'排班、開店檢查表、總部公告與標準', write:'把摘要推送給老闆'},
+];
+const TOP_ITEMS = { A:[['豬里肌蛋餅',64],['奶茶',58],['培根蛋餅',47],['美式咖啡',41],['紅茶拿鐵',33]], B:[['豬里肌蛋餅',52],['奶茶',45],['培根蛋餅',44],['原味蛋餅',31],['美式咖啡',29]] };
+
+/* =====================================================================
+   介面邏輯
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const CHECK = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>';
+const HEADSET = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/></svg>';
+const avaImg = `<img src="${AVA}" alt="Dora">`;
+const SPEED = window.DEMO_SPEED || 1;
+let cur = 'A', page = 'home';
+const other = () => cur==='A' ? 'B' : 'A';
+const pending = s => APPROVALS.filter(a=>!a.decided && (!s || a.store===s)).length;
+
+let toastTimer;
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2200); }
+
+/* ---------- 抽屜 ---------- */
+const drawer = $('drawer'), overlay = $('drawerOverlay');
+function showDrawer(title, html){ $('drawerTitle').textContent = title; $('drawerBody').innerHTML = html; drawer.classList.add('show'); overlay.classList.add('show'); }
+function closeDrawer(){ drawer.classList.remove('show'); overlay.classList.remove('show'); }
+$('drawerClose').onclick = closeDrawer; overlay.onclick = closeDrawer;
+
+/* ---------- 共用元件 ---------- */
+const kindTag = k => `<span class="ag-tag sm" style="color:${KIND[k][1]};background:${KIND[k][1]}14">${KIND[k][0]}</span>`;
+const ST_CLS = {'已完成':'ok','等你決定':'wait','進行中':'run'};
+function itemLine(it){
+  const add = (it.add||[]).map(a=>`<span class="oi-opt ${it.rec&&it.rec.includes(a)?'rec':'add'}">${a}${it.rec&&it.rec.includes(a)?' · Dora 推薦':''}</span>`).join('');
+  const t = it.t ? `<span class="oi-opt ${it.t==='熱'?'hot':'cold'}">${it.t}</span>` : '';
+  const r = it.recItem ? '<span class="oi-opt rec">Dora 推薦加點</span>' : '';
+  return {opts:t+add+r};
+}
+function itemText(it){
+  return `${it.t||''}${it.n} ×${it.q}${(it.add||[]).length?' · '+it.add.join('、'):''}${it.rec?' <span class="tag brand">Dora 推薦</span>':''}`;
+}
+function actRow(e, s, i){
+  return `<div class="act-row" data-s="${s}" data-i="${i}">
+    <span class="act-t">${e.t}</span><span class="act-dot" style="background:${KIND[e.kind][1]}"></span>
+    <div class="act-bd"><div class="act-title">${e.title}</div><div class="act-res">${e.result}</div></div>
+    <span class="act-st ${ST_CLS[e.status]}">${e.status}</span><span class="act-arr">›</span></div>`;
+}
+function bindActs(root){
+  root.querySelectorAll('.act-row[data-s]').forEach(r=>{
+    r.onclick = ()=>{
+      const e = ACTIVITY[r.dataset.s][+r.dataset.i];
+      if(e.ap && !APPROVALS.find(a=>a.id===e.ap).decided){ if(cur!==r.dataset.s) setStore(r.dataset.s, true); go('home'); setTimeout(()=>$('apSec').scrollIntoView({behavior:'smooth'}), 60); return; }
+      openAct(e, STORES[r.dataset.s].name);
+    };
+  });
+}
+function openAct(e, storeName){
+  if(!e.find){ toast(e.result); return; }
+  showDrawer(`${e.t} · ${storeName}`, `
+    <div class="ad-title">${e.title}</div>
+    <div class="ad-st">${kindTag(e.kind)} <span class="act-st ${ST_CLS[e.status]}">${e.status}</span></div>
+    <div class="ad-flow">
+      <div class="ad-step"><span class="ad-n">發現</span><div>${e.find}</div></div>
+      <div class="ad-step"><span class="ad-n">判斷</span><div>${e.judge}</div></div>
+      <div class="ad-step"><span class="ad-n">行動</span><div>${e.acts.map(x=>`<div class="ad-li">${CHECK}<span>${x}</span></div>`).join('')}</div></div>
+      <div class="ad-step"><span class="ad-n">結果</span><div>${e.outcome}</div></div>
+    </div>
+    <div class="ad-rule">${CHECK}<span>${e.esc ? '超出授權，由老闆決定後 Dora 才執行。' : '在授權範圍內，Dora 直接處理，事後回報。'}</span></div>
+    ${e.call?`<div class="drawer-sec">通話</div><button class="btn" id="adCall">重播這通來電</button>`:''}`);
+  if(e.call) $('adCall').onclick = ()=>{ closeDrawer(); if(cur!=='A') setStore('A', true); go('phone'); playCall(e.call===1?CALL1:CALL2); };
+}
+
+/* ---------- 等你決定 ---------- */
+function apCard(ap){
+  const ico = `<span class="ap-ico" style="background:${KIND[ap.kind][1]}14;color:${KIND[ap.kind][1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>`;
+  if(ap.decided) return `<div class="ap-card decided"><div class="ap-top">${ico}<span class="ap-title">${ap.title}</span></div><div class="ap-done">${CHECK}${ap.decided}</div></div>`;
+  return `<div class="ap-card" data-ap="${ap.id}">
+    <div class="ap-top">${ico}<div class="ap-tbd"><div class="ap-title">${ap.title}</div><div class="ap-impact">${ap.impact}</div></div></div>
+    <div class="ap-row"><div class="ap-acts">${ap.acts.map((x,i)=>`<button class="btn ${x[1]}" data-i="${i}">${x[0]}</button>`).join('')}</div><span class="ap-more">為什麼要你決定？</span></div>
+    <div class="ap-detail"><div class="ap-why">${ap.why}</div>
+      <div class="ap-prep">${ap.prepared.map(p=>`<div class="ap-prep-i">${CHECK}<span>${p}</span></div>`).join('')}</div>
+      <div class="ap-rule">屬於「${ap.rule}」，超出 Dora 的授權，交給你決定</div></div>
+  </div>`;
+}
+function bindAps(root){
+  root.querySelectorAll('.ap-card[data-ap]').forEach(card=>{
+    const ap = APPROVALS.find(a=>a.id===card.dataset.ap);
+    card.querySelector('.ap-more').onclick = e=>{ card.classList.toggle('open'); e.target.textContent = card.classList.contains('open') ? '收起' : '為什麼要你決定？'; };
+    card.querySelectorAll('.ap-acts .btn').forEach(b=>{
+      b.onclick = ()=>{
+        const act = ap.acts[+b.dataset.i];
+        ap.decided = act[2];
+        const e = ACTIVITY[ap.store].find(x=>x.ap===ap.id);
+        if(e){ e.esc = true; e.status = '已完成'; e.result = act[2].split('。')[0]; e.find = ap.why; e.judge = `屬於「${ap.rule}」，超出授權，交給老闆決定。`; e.acts = [`老闆選擇「${act[0]}」`, 'Dora 回電顧客']; e.outcome = act[2]; }
+        const c = CALLS[ap.store].find(x=>x.call===2); if(c) c.st = '已處理';
+        IM[ap.store].push({t:NOW, who:'Dora', text:act[2].replace('已決定：','老闆已決定：')});
+        toast('已交給 Dora 執行'); refresh(); syncBadges();
+      };
+    });
+  });
+}
+
+/* ---------- 首頁：Dora幫你顧店 ---------- */
+function renderHome(){
+  const s = STORES[cur], o = STORES[other()], aps = APPROVALS.filter(a=>a.store===cur);
+  $('doraSt').textContent = `AI 店長 · 疊在現有 POS、ERP、APP 上面 · 示範時間 ${NOW}`;
+  $('doraHome').innerHTML = `
+    <div class="hq-hero">
+      <div class="hq-greet">${s.here ? `林老闆，你現在在${s.name}` : `${s.name} · 你不在場，Dora 在現場盯`}</div>
+      <div class="hq-big">
+        <div class="hq-num"><b>${s.handled}</b><span>件事 Dora 幫你顧好了</span></div>
+        <div class="hq-num ${pending(cur)?'warn':''}" id="heroPend"><b>${pending(cur)}</b><span>件等你決定</span></div>
+        <div class="hq-num"><b>${s.stat3.v}</b><span>${s.stat3.l}</span></div>
+      </div>
+    </div>
+    <div class="hq-grid">
+      <div class="hq-main">
+        <div class="hq-sec" id="apSec"><div class="hq-sec-t">等你決定</div>
+          <div id="apList">${aps.length ? aps.map(apCard).join('') : '<div class="ap-empty">沒有需要你決定的事，Dora 都在現場處理掉了。</div>'}</div></div>
+        <div class="hq-sec"><div class="hq-sec-t">Dora 今天做了什麼<span class="hq-sec-sub">點任一則看細節</span></div>
+          <div class="act-list" id="actList">${ACTIVITY[cur].map((e,i)=>actRow(e,cur,i)).join('')}</div>
+          <div class="act-more static">另有 ${s.calls - (cur==='A'?3:1)} 通電話與例行提醒，都已由 Dora 完成</div>
+        </div>
+      </div>
+      <div class="hq-side">
+        <div class="side-card other">
+          <div class="side-t">你的另一家店<span class="tag ${o.here?'brand':'ok'}">${o.here?'你在這裡':'照常運作'}</span></div>
+          <div class="oth-nm">麥味登 ${o.name}</div>
+          <div class="pay-row"><span>Dora 已處理</span><b>${o.handled} 件</b></div>
+          <div class="pay-row"><span>${o.here?'等你決定':'需要你介入'}</span><b>${pending(other())} 件</b></div>
+          <div class="pay-row"><span>今日營收（現有 POS）</span><b>NT$ ${fmt(o.rev)}</b></div>
+          <div class="oth-acts"><button class="btn primary" id="othSee">看 Dora 處理了什麼</button><button class="btn" id="othSw">切換過去</button></div>
+        </div>
+        <div class="side-card">
+          <div class="side-t">不用換系統</div>
+          <div class="mini-layer"><div class="ml-top">Dora</div><div class="ml-row"><span>現有 POS</span><span>現有 ERP</span><span>現有 APP</span></div></div>
+          <div class="mt-why">收銀、叫貨、排班都留在原本的系統，Dora 是加在上面的一層。</div>
+          <span class="side-link" id="toSys">看串接方式 ›</span>
+        </div>
+        <div class="side-card fold" id="authCard">
+          <div class="side-t">授權範圍<span class="side-link">展開</span></div>
+          <div class="auth-sum"><span class="auth-pill ok">小事 Dora 自己做</span><span class="auth-pill ask">大事等你決定</span></div>
+          <div class="auth-body">
+            <div class="auth-l ok">Dora 自己做，事後回報</div>${AUTH.auto.map(t=>`<div class="auth-i">${CHECK}<span>${t}</span></div>`).join('')}
+            <div class="auth-l ask">需要你決定</div>${AUTH.ask.map(t=>`<div class="auth-i ask"><span class="q">!</span><span>${t}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  bindAps($('apList')); bindActs($('actList'));
+  $('heroPend').onclick = ()=>$('apSec').scrollIntoView({behavior:'smooth'});
+  $('othSee').onclick = ()=>go(other()==='B' ? 'floor' : 'stores');
+  $('othSw').onclick = ()=>setStore(other());
+  $('toSys').onclick = ()=>go('systems');
+  $('authCard').querySelector('.side-t').onclick = ()=>{ const c = $('authCard'); c.classList.toggle('open'); c.querySelector('.side-link').textContent = c.classList.contains('open') ? '收起' : '展開'; };
+}
+
+/* ---------- 電話接單 ---------- */
+function phoneBody(){
+  const s = STORES[cur];
+  return `
+    <div class="kp3"><span>${CHECK}尖峰電話不漏接</span><span>${CHECK}邊講邊成單</span><span>${CHECK}超出授權才轉給人</span></div>
+    <div class="rgrid call-grid">
+      <div class="rcard live-card">
+        <div class="rc-title">通話<span class="rc-tag" id="liveSt">選一通來電重播</span></div>
+        <div id="liveBody">
+          <div class="live-idle"><span class="li-ava">${avaImg}</span><div><div class="li-t">早餐尖峰，電話響了，Dora 接</div><div class="li-d">店員不用放下鍋鏟。下面是示範 A 店今天早上的兩通來電：</div></div></div>
+          <div class="live-btns"><button class="btn primary" data-call="1">07:42 外帶自取</button><button class="btn primary" data-call="2">09:05 30 份團訂</button></div>
+        </div>
+      </div>
+      <div class="rcard">
+        <div class="rc-title">Dora 同步填好的訂單<span class="rc-tag" id="liveId">—</span></div>
+        <div class="live-form" id="liveForm"><div class="po-empty">通話開始後，Dora 會一邊對話一邊把訂單填好</div></div>
+        <div id="lfDone"></div>
+      </div>
+    </div>
+    <div class="phone-metrics" style="margin:14px 0">
+      <div class="pm"><div class="pm-v">${s.calls}</div><div class="pm-l">今日來電</div></div>
+      <div class="pm"><div class="pm-v">${s.callsAi}</div><div class="pm-l">Dora 自己完成</div></div>
+      <div class="pm"><div class="pm-v">${s.callsEsc}</div><div class="pm-l">轉給店長</div></div>
+      <div class="pm"><div class="pm-v">0</div><div class="pm-l">漏接</div></div>
+    </div>
+    <div class="sec-title">${s.name} · 今日通話</div>
+    <table class="mtable"><tr><th>時間</th><th>顧客</th><th>類型</th><th>結果</th><th>處理</th></tr>
+      ${CALLS[cur].map(c=>`<tr class="${c.call?'tr-link':''}" data-call="${c.call||''}"><td>${c.t}</td><td>${c.who}</td><td><span class="tag plain">${c.type}</span></td><td>${c.res}${c.call?' <span class="tag brand">可重播</span>':''}</td><td><span class="tag ${c.st==='AI 完成'||c.st==='已處理'?'ok':c.st==='等你決定'?'warn':'blue'}">${c.st}</span></td></tr>`).join('')}
+    </table>
+    <div class="act-more static">另有 ${s.calls - CALLS[cur].length} 通，都由 Dora 完成；電話訂單直接寫入現有 POS</div>`;
+}
+function setupPhone(){
+  document.querySelectorAll('#wbBody [data-call]').forEach(b=>{ if(b.dataset.call) b.onclick = ()=>{ $('view-workbench').scrollTop = 0; playCall(b.dataset.call==='1' ? CALL1 : CALL2); }; });
+}
+let callRun = 0;
+function playCall(C){
+  const run = ++callRun;
+  $('liveId').textContent = C.id;
+  $('liveForm').innerHTML = C.fields.map(([k,l])=>`<div class="lf-row"><span>${l}</span><div id="lf-${k}">—</div></div>`).join('');
+  $('lfDone').innerHTML = '';
+  $('liveBody').innerHTML = `<div class="call-meta">${C.time} 來電 · ${C.cust}</div><div class="tt-log" id="liveLog"></div>`;
+  let i = 0, sec = 0;
+  const clock = setInterval(()=>{ if(run!==callRun){ clearInterval(clock); return; } sec += 3; $('liveSt') && ($('liveSt').innerHTML = `<span class="live-dot"></span>通話中 0:${String(Math.min(sec,59)).padStart(2,'0')}`); }, 1000/SPEED);
+  const step = ()=>{
+    if(run!==callRun || !$('liveLog')){ clearInterval(clock); return; }
+    if(i >= C.lines.length){ clearInterval(clock); $('liveSt').textContent = `通話結束 · ${C.dur}`; return finishCall(C); }
+    const [who, text, u] = C.lines[i++];
+    $('liveLog').insertAdjacentHTML('beforeend', `<div class="tl-row ${who}"><span class="tl-who">${who==='dora'?'Dora':'顧客'}</span><div class="tl-bubble">${text}</div></div>`);
+    $('liveLog').scrollTop = 1e6;
+    if(u){
+      const set = (k, html)=>{ const el = $('lf-'+k); el.innerHTML = html; el.closest('.lf-row').classList.remove('flash'); void el.offsetWidth; el.closest('.lf-row').classList.add('flash'); };
+      if(u.cust) set('cust', `${C.cust} · ${C.phone}`);
+      if(u.items) set('items', u.items.map(k=>`<div>${itemText(C.order.items[k])}</div>`).join(''));
+      if(u.amt) set('amt', `NT$ ${fmt(orderAmt(C.order))}${C.esc?'（原價）':'（取餐時付款）'}`);
+      if(u.pick) set('pick', u.pick);
+    }
+    setTimeout(step, (who==='dora' ? 1500 : 1100)/SPEED);
+  };
+  step();
+}
+function finishCall(C){
+  $('lfDone').innerHTML = `<div class="conf-done ${C.esc?'warn':''}">${CHECK} ${C.doneMsg}</div>` +
+    (C.esc ? `<div class="lf-acts"><button class="btn primary" id="toAp">${APPROVALS[0].decided?'看處理結果':'去決定'}</button></div>`
+           : `<div class="mt-why" style="margin-top:8px">現有 POS 單號 ${C.id} · 廚房出單機已列印 · 其中「加蛋」是 Dora 開口推薦後加的</div>`);
+  $('liveBody').insertAdjacentHTML('beforeend', `<div class="live-btns" style="margin-top:10px"><button class="btn" data-call="1">重播 07:42 外帶自取</button><button class="btn" data-call="2">重播 09:05 30 份團訂</button></div>`);
+  $('liveBody').querySelectorAll('[data-call]').forEach(b=>{ b.onclick = ()=>playCall(b.dataset.call==='1' ? CALL1 : CALL2); });
+  const t = $('toAp'); if(t) t.onclick = ()=>{ if(cur!=='A') setStore('A', true); go('home'); setTimeout(()=>$('apSec').scrollIntoView({behavior:'smooth'}), 60); };
+}
+
+/* ---------- 現場盯場（B 店） ---------- */
+function lineMock(){
+  return `<div class="line-mock">
+    <div class="lm-head"><span class="lm-ava">${avaImg}</span><b>Dora</b><span>Wiserve Hub</span></div>
+    <div class="lm-body">
+      <div class="lm-time">今天 ${NOW}</div>
+      <div class="lm-bubble" id="lmBubble">
+        <b>林老闆，示範 B 店今天早上的摘要</b>
+        <div class="lm-nums"><span><b>4</b> 件狀況現場解決</span><span><b>0</b> 件需要你介入</span></div>
+        ${MOMENTS.map(m=>`<div class="lm-li"><i>${m.t}</i>${m.res}</div>`).join('')}
+        <div class="lm-foot">截至 ${NOW}：${STORES.B.orders} 單，NT$ ${fmt(STORES.B.rev)}</div>
+      </div>
+    </div>
+    <div class="lm-cap">老闆手機收到的訊息（畫面示意）</div>
+  </div>`;
+}
+function floorBody(){
+  return `
+    <div class="scene-bar">${FLOOR_NOTE}</div>
+    <div class="floor-head"><div class="mt-why">你人在示範 A 店。這是示範 B 店今天早上發生的四件事，Dora 用耳機和店員群組直接對店員說話。</div>
+      <button class="btn primary" id="moPlay">播放今天早上</button></div>
+    <div class="mo-list">
+      <div class="mo-th"><span>時間</span><span>店裡的狀況</span><span>Dora 對店員說</span><span>結果</span></div>
+      ${MOMENTS.map((m,i)=>`<div class="mo" data-i="${i}">
+        <div class="mo-t">${m.t}</div>
+        <div class="mo-sit mo-p"><b>${m.sit}</b><span class="mo-src">資料來源：${m.src}</span></div>
+        <div class="mo-say mo-p"><span class="mo-to">${HEADSET} 耳機 · 對${m.to}</span><div class="mo-q">${m.say}</div><div class="mo-rep mo-p2"><b>${m.reply[0]}</b>${m.reply[1]}</div></div>
+        <div class="mo-res mo-p3">${CHECK}<span>${m.res}</span></div>
+      </div>`).join('')}
+    </div>
+    <div class="sum-wrap" id="sumWrap">
+      <div class="sum-card">
+        <div class="rc-title">老闆只收到一則摘要</div>
+        <div class="sum-nums">${SUMMARY.map(x=>`<div class="sum-n"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+        <div class="mt-why">四件事都在授權範圍內，Dora 現場處理完才回報。店長和老闆都不用停下手邊的事。</div>
+        <button class="btn" id="toIM">看店員群組裡 Dora 說了什麼</button>
+      </div>
+      ${lineMock()}
+    </div>`;
+}
+let moRun = 0;
+function setupFloor(){
+  $('toIM').onclick = ()=>{ if(cur!=='B') setStore('B', true); go('im'); };
+  $('moPlay').onclick = ()=>{
+    const run = ++moRun, list = document.querySelector('#wbBody .mo-list'), sum = $('sumWrap');
+    list.classList.add('playing'); sum.classList.add('hid');
+    list.querySelectorAll('.show').forEach(x=>x.classList.remove('show'));
+    const seq = [];
+    list.querySelectorAll('.mo').forEach(mo=>{ seq.push([mo,'on'], [mo.querySelector('.mo-sit'),'show'], [mo.querySelector('.mo-say'),'show'], [mo.querySelector('.mo-rep'),'show'], [mo.querySelector('.mo-res'),'show']); });
+    list.querySelectorAll('.mo').forEach(mo=>mo.classList.remove('on'));
+    let k = 0;
+    const tick = ()=>{
+      if(run!==moRun || !document.body.contains(list)) return;
+      if(k >= seq.length){ sum.classList.remove('hid'); sum.scrollIntoView({behavior:'smooth', block:'nearest'}); list.classList.remove('playing'); return; }
+      const [el, c] = seq[k++]; el.classList.add(c);
+      if(c==='on') el.scrollIntoView({behavior:'smooth', block:'nearest'});
+      setTimeout(tick, (c==='on' ? 250 : 800)/SPEED);
+    };
+    tick();
+  };
+}
+
+/* ---------- 兩店總覽 ---------- */
+function storesBody(){
+  const all = Object.values(STORES);
+  const col = k=>{ const s = STORES[k]; return `<div class="st-col ${k===cur?'cur':''}">
+    <div class="st-head"><span class="st-badge">${k}</span><div><b>麥味登 ${s.name}</b><div class="mt-why">${s.here?'你在這家店':'你不在場，Dora 在現場盯'}</div></div><span class="tag ${s.here?'brand':'ok'}">${s.here?'你在這裡':'照常運作'}</span></div>
+    <div class="pay-row"><span>今日營收（現有 POS）</span><b>NT$ ${fmt(s.rev)} · 目標 ${Math.round(s.rev/s.goal*100)}%</b></div>
+    <div class="pay-row"><span>訂單</span><b>${s.orders} 單</b></div>
+    <div class="pay-row"><span>電話</span><b>${s.calls} 通，Dora 完成 ${s.callsAi} 通</b></div>
+    <div class="pay-row"><span>Dora 已處理</span><b>${s.handled} 件</b></div>
+    <div class="pay-row"><span>${s.here?'等你決定':'需要你介入'}</span><b class="${pending(k)?'pct-low':'pct-ok'}">${pending(k)} 件</b></div>
+    <div class="st-sub">Dora 已經處理了什麼</div>
+    <div class="act-list">${ACTIVITY[k].map((e,i)=>actRow(e,k,i)).join('')}</div>
+    <div class="oth-acts">${k===cur?'':`<button class="btn" data-sw="${k}">切換到這家店</button>`}${k==='B'?'<button class="btn" id="seeSum">看老闆收到的摘要</button>':''}</div>
+  </div>`; };
+  return `
+    <div class="kpis">
+      <div class="kpi"><div class="k-l">兩店今日營收（現有 POS）</div><div class="k-v">NT$ ${fmt(all.reduce((a,s)=>a+s.rev,0))}</div><div class="k-d">${all.reduce((a,s)=>a+s.orders,0)} 單</div></div>
+      <div class="kpi"><div class="k-l">Dora 接的電話</div><div class="k-v">${all.reduce((a,s)=>a+s.calls,0)} 通</div><div class="k-d">漏接 0 通</div></div>
+      <div class="kpi"><div class="k-l">Dora 已處理</div><div class="k-v">${all.reduce((a,s)=>a+s.handled,0)} 件</div><div class="k-d">兩店合計</div></div>
+      <div class="kpi"><div class="k-l">等你決定</div><div class="k-v">${pending()} 件</div><div class="k-d">其餘都已現場處理</div></div>
+    </div>
+    <div class="st-cols">${col('A')}${col('B')}</div>`;
+}
+function setupStores(){
+  bindActs($('wbBody'));
+  document.querySelectorAll('#wbBody [data-sw]').forEach(b=>{ b.onclick = ()=>setStore(b.dataset.sw); });
+  $('seeSum').onclick = ()=>showDrawer('老闆收到的摘要', lineMock());
+}
+
+/* ---------- 訂單 ---------- */
+let ordFilter = 'all';
+function orderBody(){
+  const s = STORES[cur], list = ORDERS[cur];
+  const chips = [['all','全部',list.length], ...Object.keys(CH).map(k=>[k, CH[k][0], list.filter(o=>o.ch===k).length])];
+  return `
+    <div class="ctx"><div class="c-ava">${avaImg}</div><div class="c-body"><span class="c-lbl">Dora</span> · 今天 ${s.orders} 單裡有 ${s.upsell} 單含加購（${Math.round(s.upsell/s.orders*100)}%）。標示「Dora 推薦」的品項，是 Dora 在電話或 Kiosk 上開口推薦後加點的。</div></div>
+    <div class="chips ord-chips">${chips.map(c=>`<span class="chip ${ordFilter===c[0]?'on':''}" data-f="${c[0]}">${c[1]} ${c[2]}</span>`).join('')}</div>
+    <div class="otickets">${list.filter(o=>ordFilter==='all'||o.ch===ordFilter).map(o=>{
+      const c = CH[o.ch];
+      return `<div class="oticket ${o.done?'is-done':''}" data-id="${o.id}">
+        <div class="ot-head"><div><div class="ot-id">${o.id}</div>
+          <div class="ot-meta"><span class="ot-chn" style="background:${c[2]};color:${c[1]}">${c[0]}</span>${o.src==='Dora 接聽'||o.src==='Kiosk'?`<span class="ot-ai">${o.src==='Kiosk'?'Dora 點單':'Dora 接聽'}</span>`:''}<span class="ot-time">${o.time} 進單</span></div></div>
+          <div class="ot-wait ok"><div class="w-lbl">${o.due}</div><div class="w-num" style="font-size:18px">NT$ ${orderAmt(o)}</div></div></div>
+        <div class="ot-items">${o.items.map(it=>`<div class="ot-item"><div class="oi-top"><span class="oi-name">${it.n}</span><span class="oi-qty">×${it.q}</span></div><div class="oi-opts">${itemLine(it).opts}</div></div>`).join('')}</div>
+        <div class="ot-foot"><button class="btn-lg ${o.done?'done':'primary'}" data-act="done">${o.done?'已出餐':'出餐'}</button></div>
+      </div>`; }).join('')}</div>
+    <div class="act-more static">今天已完成 ${s.orders - list.length} 單 · 訂單資料同步自現有 POS</div>`;
+}
+function setupOrder(){
+  document.querySelectorAll('#wbBody .ord-chips .chip').forEach(c=>{ c.onclick = ()=>{ ordFilter = c.dataset.f; refresh(); }; });
+  document.querySelectorAll('#wbBody .oticket [data-act]').forEach(b=>{
+    b.onclick = ()=>{ const o = ORDERS[cur].find(x=>x.id===b.closest('.oticket').dataset.id); if(o.done) return; o.done = true; toast(`${o.id} 已出餐，狀態已回寫現有 POS`); refresh(); syncBadges(); };
+  });
+}
+
+/* ---------- 推薦加購（總部設定） ---------- */
+function upsellBody(){
+  const a = STORES.A, b = STORES.B;
+  return `
+    <div class="ctx"><div class="c-ava">${avaImg}</div><div class="c-body"><span class="c-lbl">總部視角</span> · 推薦話術和本月主推由總部設定一次，各門市的 Dora 立刻照做，電話和 Kiosk 的說法都一致。</div></div>
+    <div class="rgrid">
+      <div class="rcard">
+        <div class="rc-title">本月主推品項<span class="rc-tag">從菜單內挑選</span></div>
+        <div class="feat-row"><select id="featSel">${MENU.map(m=>`<option ${m.n===UPSELL.featured?'selected':''}>${m.n}</option>`).join('')}</select><span class="tag ok" id="featSt">已同步到 2 家示範門市</span></div>
+        <div class="mt-why">改了之後，各門市的 Dora 從下一位顧客開始改口，店員群組也會收到通知。</div>
+      </div>
+      <div class="rcard">
+        <div class="rc-title">今天的加購成果<span class="rc-tag">示範資料</span></div>
+        <div class="pay-row"><span>${a.name}</span><b>${a.upsell} 單含加購 · ${Math.round(a.upsell/a.orders*100)}%</b></div>
+        <div class="pay-row"><span>${b.name}</span><b>${b.upsell} 單含加購 · ${Math.round(b.upsell/b.orders*100)}%</b></div>
+        <div class="pay-row"><span>最常成功的推薦</span><b>蛋餅加蛋</b></div>
+      </div>
+    </div>
+    <div class="sec-title">推薦話術</div>
+    <table class="mtable"><tr><th>什麼時候</th><th>Dora 會說</th><th>加購內容</th><th>今天成功率</th><th>狀態</th></tr>
+      ${UPSELL.rules.map(r=>`<tr><td class="it-name">${r.when}${r.featured?' <span class="tag brand">本月主推</span>':''}</td><td>${r.say()}</td><td>${typeof r.add==='function'?r.add():r.add}</td><td>${r.rate}%</td><td><span class="tag ok">各門市啟用中</span></td></tr>`).join('')}
+    </table>
+    <div class="act-more static">加料只適用蛋餅：${Object.entries(ADDONS).map(([k,v])=>`${k} +${v}`).join('、')}</div>`;
+}
+function setupUpsell(){
+  $('featSel').onchange = e=>{
+    UPSELL.featured = e.target.value;
+    ['A','B'].forEach(k=>IM[k].push({t:NOW, who:'Dora', text:`總部更新：本月主推改為${UPSELL.featured}，我從下一位顧客開始推薦。`}));
+    toast(`已同步：2 家示範門市的 Dora 開始主推${UPSELL.featured}`); refresh();
+  };
+}
+
+/* ---------- 試點指標 ---------- */
+function pilotBody(){
+  return `
+    <div class="scene-bar">示範資料：以下數字只用來說明指標怎麼看，不是實際試點結果。</div>
+    <div class="mt-why" style="margin-bottom:14px">單店試點三個月，用四項指標檢視。每項都拿試點前和第 12 週來比。</div>
+    <div class="pilot-grid">${PILOT.map(p=>{
+      const a = p.w[0], z = p.w[p.w.length-1], max = Math.max(...p.w), chg = Math.round((z-a)/a*100);
+      return `<div class="pilot-card">
+        <div class="pl-n">${p.n}</div><div class="pl-how">${p.how}</div>
+        <div class="pl-v"><span>${a}</span><i>→</i><b>${z}</b><em>${p.unit}</em></div>
+        <div class="pl-chg">${p.better==='down'?'↓':'↑'} ${Math.abs(chg)}%</div>
+        <div class="pl-bars">${p.w.map((v,i)=>`<i style="height:${Math.round(v/max*46)+4}px" class="${i===p.w.length-1?'last':''}"></i>`).join('')}</div>
+        <div class="pl-ax"><span>第 1 週</span><span>第 12 週</span></div>
+      </div>`; }).join('')}</div>
+    <table class="mtable" style="margin-top:16px"><tr><th>指標</th><th>怎麼量</th><th>試點前</th><th>第 12 週</th></tr>
+      ${PILOT.map(p=>`<tr><td class="it-name">${p.n}</td><td>${p.how}</td><td>${p.w[0]} ${p.unit}</td><td><b>${p.w[11]} ${p.unit}</b></td></tr>`).join('')}</table>`;
+}
+
+/* ---------- 現有系統資料 ---------- */
+let sysTab = 'layer';
+function systemsBody(){
+  const s = STORES[cur], col = cur==='A' ? 2 : 3;
+  const tabs = [['layer','串接方式'],['menu','菜單'],['stock','庫存'],['sales','營業概況']];
+  let html = `<div class="ztabs">${tabs.map(t=>`<div class="ztab ${sysTab===t[0]?'on':''}" data-st="${t[0]}">${t[1]}</div>`).join('')}</div>`;
+  if(sysTab==='layer') html += `
+    <div class="layer">
+      <div class="ly-dora"><span class="ly-ava">${avaImg}</span><div><b>Dora · 主動做事的 AI 智慧體</b><div class="ly-caps"><span>電話接單</span><span>現場盯場</span><span>推薦加購</span><span>給老闆的摘要</span></div></div></div>
+      <div class="ly-arrow">讀取需要的資料 ↓　　↑ 只把電話訂單寫回去</div>
+      <div class="ly-sys">${SYSTEMS.map(x=>`<div class="ly-box"><b>${x.n}</b><div><i>Dora 讀</i>${x.read}</div><div><i>Dora 寫</i>${x.write}</div></div>`).join('')}</div>
+    </div>
+    <div class="ztip"><div class="c-ava">${avaImg}</div><div class="zt-bd"><b>不換系統：</b>收銀、叫貨、排班、會員都留在原本的系統，店員的操作習慣不變。Dora 是加在上面的一層，負責接電話、盯現場、開口推薦。實際可以做到的範圍，依串接深度而定。</div></div>`;
+  if(sysTab==='menu') html += `
+    <div class="mt-why" style="margin-bottom:10px">資料來源：現有 POS。Dora 和 Kiosk 用的是同一份菜單，共 ${MENU.length} 項。</div>
+    <table class="mtable"><tr><th>分類</th><th>品名</th><th>價格</th><th>規格</th></tr>
+      ${MENU.map(m=>`<tr><td><span class="tag plain">${m.c}</span></td><td class="it-name">${m.n}</td><td>NT$ ${m.p}</td><td>${m.d?'熱／冰':'—'}</td></tr>`).join('')}</table>
+    <div class="act-more static">加料（只適用蛋餅）：${Object.entries(ADDONS).map(([k,v])=>`${k} +${v}`).join('、')}</div>`;
+  if(sysTab==='stock') html += `
+    <div class="mt-why" style="margin-bottom:10px">資料來源：現有 ERP（${s.name}）。補貨建議照原本的系統走；Dora 只在品項快售完時提醒現場改推薦。</div>
+    <table class="mtable"><tr><th>原料</th><th>目前庫存</th><th>狀態</th></tr>
+      ${STOCK.map(r=>{ const q = r[col], low = q < r[4]; return `<tr><td class="it-name">${r[0]}</td><td>${q} ${r[1]}</td><td>${low?'<span class="tag warn">偏低 · Dora 已請櫃檯改推薦</span>':'<span class="tag ok">充足</span>'}</td></tr>`; }).join('')}</table>`;
+  if(sysTab==='sales'){
+    const mh = Math.max(...s.hours.map(h=>h[1]));
+    html += `
+    <div class="mt-why" style="margin-bottom:10px">資料來源：現有 POS（${s.name}，截至 ${NOW}）。完整報表請看原本的系統。</div>
+    <div class="kpis">
+      <div class="kpi"><div class="k-l">今日營收</div><div class="k-v">NT$ ${fmt(s.rev)}</div><div class="k-d">目標 NT$ ${fmt(s.goal)} · ${Math.round(s.rev/s.goal*100)}%</div></div>
+      <div class="kpi"><div class="k-l">訂單</div><div class="k-v">${s.orders} 單</div><div class="k-d">客單價 NT$ ${s.asp}</div></div>
+      <div class="kpi"><div class="k-l">含加購訂單</div><div class="k-v">${Math.round(s.upsell/s.orders*100)}%</div><div class="k-d">${s.upsell} 單</div></div>
+      <div class="kpi"><div class="k-l">電話訂單</div><div class="k-v">${s.chan[2][1]} 單</div><div class="k-d">都由 Dora 接聽</div></div>
+    </div>
+    <div class="rgrid" style="margin-top:14px">
+      <div class="rcard"><div class="rc-title">訂單來源</div>${s.chan.map(c=>`<div class="barrow"><div class="br-name">${c[0]}</div><div class="br-track"><div class="br-fill" style="width:${c[1]/s.chan[0][1]*100}%;background:var(--brand)"></div></div><div class="br-val">${c[1]} 單</div></div>`).join('')}</div>
+      <div class="rcard"><div class="rc-title">各時段單量</div>${s.hours.map(h=>`<div class="hr-row"><div class="hr-label">${h[0]}</div><div class="hr-track"><div class="hr-fill" style="width:${h[1]/mh*100}%;background:${h[1]===mh?'var(--brand-deep)':'#FF9A66'}"></div></div><div class="hr-val">${h[1]} 單</div></div>`).join('')}</div>
+    </div>
+    <div class="sec-title">今日熱賣</div>
+    <table class="mtable"><tr><th>品項</th><th>售出</th></tr>${TOP_ITEMS[cur].map(t=>`<tr><td class="it-name">${t[0]}</td><td>${t[1]} 份</td></tr>`).join('')}</table>`;
+  }
+  return html;
+}
+function setupSystems(){ document.querySelectorAll('#wbBody [data-st]').forEach(t=>{ t.onclick = ()=>{ sysTab = t.dataset.st; refresh(); }; }); }
+
+/* ---------- 店員群組 ---------- */
+function renderIM(){
+  const s = STORES[cur];
+  $('imTitle').textContent = `麥味登 ${s.name} · 店員群組`;
+  const colorOf = n => (s.staff.find(x=>x[0]===n)||[0,0,'#E74700'])[2];
+  $('imMsgs').innerHTML = `<div class="im-day">今天</div>` + IM[cur].map(m=>{
+    const d = m.who==='Dora';
+    const text = m.text.replace(/(@[\u4e00-\u9fa5]+)/g, '<span class="mention">$1</span>');
+    return `<div class="im-msg"><div class="im-ava" style="background:${colorOf(m.who)}">${d?`<img src="${AVA}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">`:m.who[0]}<span class="on"></span></div>
+      <div class="im-bd"><div class="im-nm">${m.who}<span class="im-time">${m.t}</span>${m.voice?`<span class="voice">${d?'耳機語音 · 同步文字':'耳機回覆 · 已轉文字'}</span>`:''}</div><div class="im-bubble">${text}</div></div></div>`;
+  }).join('');
+  $('imSide').innerHTML = `<div class="is-title">成員 <b>${s.staff.length + 2}</b></div>
+    <div class="im-member"><div class="mm-ava" style="background:#E74700"><img src="${AVA}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block"><span class="on"></span></div><div class="mm-bd"><div class="mm-nm">Dora</div><div class="mm-st on">AI 店長</div></div></div>
+    <div class="im-member"><div class="mm-ava" style="background:#E74700">林<span class="${s.here?'on':'off'}"></span></div><div class="mm-bd"><div class="mm-nm">林老闆</div><div class="mm-st">${s.here?'在店內':'不在這家店'}</div></div></div>
+    ${s.staff.map(m=>`<div class="im-member"><div class="mm-ava" style="background:${m[2]}">${m[0][0]}<span class="on"></span></div><div class="mm-bd"><div class="mm-nm">${m[0]}</div><div class="mm-st on">${m[1]} · 耳機連線</div></div></div>`).join('')}`;
+  $('imMsgs').scrollTop = 1e6;
+}
+
+/* ---------- 導覽 ---------- */
+const ZONES = {
+  phone:{title:'電話接單', sub:()=>'早餐尖峰，電話響了由 Dora 接；訂單直接寫入現有 POS', body:phoneBody, setup:setupPhone},
+  floor:{title:'現場盯場', sub:()=>'老闆不在場，Dora 在現場盯', body:floorBody, setup:setupFloor},
+  stores:{title:'兩店總覽', sub:()=>'人在 A 店，B 店照常運作', body:storesBody, setup:setupStores},
+  order:{title:'訂單', sub:()=>`${STORES[cur].name} · 待出餐 ${ORDERS[cur].filter(o=>!o.done).length} 單 · 同步自現有 POS`, body:orderBody, setup:setupOrder},
+  upsell:{title:'推薦加購', sub:()=>'Dora 開口推薦，總部統一設定', body:upsellBody, setup:setupUpsell},
+  pilot:{title:'試點指標', sub:()=>'單店試點三個月，四項指標', body:pilotBody},
+  systems:{title:'現有系統資料', sub:()=>'Dora 疊在現有系統上面，這些資料都來自原本的系統', body:systemsBody, setup:setupSystems},
+};
+function go(k){
+  page = k; moRun++; callRun++;
+  document.body.classList.remove('menu-open');
+  ['view-dora','view-workbench','view-im'].forEach(id=>$(id).classList.remove('show'));
+  if(k==='home'){ $('view-dora').classList.add('show'); renderHome(); $('view-dora').scrollTop = 0; }
+  else if(k==='im'){ $('view-im').classList.add('show'); renderIM(); }
+  else { const z = ZONES[k]; $('view-workbench').classList.add('show'); $('wbTitle').textContent = z.title; $('wbSub').textContent = z.sub(); $('wbBody').innerHTML = z.body(); if(z.setup) z.setup(); $('view-workbench').scrollTop = 0; }
+  document.querySelectorAll('.sidebar [data-go]').forEach(n=>{ const on = n.dataset.go===k; n.classList.toggle('active', on && n.classList.contains('nav')); if(n.classList.contains('cta')) n.classList.toggle('on', on); });
+  document.querySelectorAll('#tabbar .tab').forEach(t=>t.classList.toggle('on', t.dataset.tab===(['home','phone','floor','stores'].includes(k) ? k : 'more')));
+}
+function refresh(){
+  const v = page==='home' ? $('view-dora') : $('view-workbench'), top = v.scrollTop;
+  if(page==='home') renderHome(); else if(page==='im') renderIM();
+  else { const z = ZONES[page]; $('wbSub').textContent = z.sub(); $('wbBody').innerHTML = z.body(); if(z.setup) z.setup(); }
+  v.scrollTop = top;
+}
+function syncBadges(){
+  const n = ORDERS[cur].filter(o=>!o.done).length; $('orderBdg').textContent = n; $('orderBdg').style.display = n ? '' : 'none';
+  const p = pending(); $('tabApBdg').textContent = p; $('tabApBdg').style.display = p ? '' : 'none';
+}
+function setStore(k, quiet){
+  cur = k; const s = STORES[k];
+  $('stBadge').textContent = k; $('stName').textContent = s.name;
+  $('stSub').textContent = (s.here ? '你在這家店' : '你不在場，Dora 在盯') + ' · 07:00–13:30';
+  ordFilter = 'all'; syncBadges();
+  if(!quiet){ toast(`已切換到${s.name}${s.here?'':'：你不在場，Dora 照常顧店'}`); go(['phone','floor','upsell','pilot'].includes(page) ? 'home' : page); }
+}
+$('storeSw').onclick = ()=>setStore(other());
+document.querySelectorAll('.sidebar [data-go]').forEach(n=>{ n.onclick = ()=>go(n.dataset.go); });
+document.querySelectorAll('#tabbar .tab').forEach(t=>{ t.onclick = ()=>{ if(t.dataset.tab==='more'){ document.body.classList.toggle('menu-open'); return; } go(t.dataset.tab); }; });
+$('sideClose').onclick = ()=>document.body.classList.remove('menu-open');
+$('demoTry').onclick = ()=>{ if(cur!=='A') setStore('A', true); go('phone'); playCall(CALL1); };
+
+setStore('A', true); go('home');
+
+</script>
+</body>
+</html>
