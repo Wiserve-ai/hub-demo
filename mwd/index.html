@@ -1381,6 +1381,95 @@ body{
 }
 @media(max-width:760px){ #liveLog{max-height:230px} }
 @media(min-width:761px){ #liveLog{max-height:455px} }
+/* ===== 第二版：多店總覽、系統操作 ===== */
+.st-badge.sm{width:28px;height:28px;font-size:13px;border-radius:8px}
+.st-badge.xs{width:20px;height:20px;font-size:11px;border-radius:6px;display:inline-flex}
+.st-chip{display:inline-flex;align-items:center;gap:4px;margin-left:10px;font-size:13px;font-weight:600;color:var(--brand-deep);background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:100px;padding:3px 11px;cursor:pointer;vertical-align:middle;white-space:nowrap}
+.st-chip i{font-style:normal;font-size:10px}
+.st-chip.fixed{cursor:default;color:var(--ink-2);background:var(--bg);border-color:var(--line)}
+.crumb{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.crumb #backAll{font-size:13.5px;font-weight:600;color:var(--brand-deep);cursor:pointer;padding:4px 0}
+.crumb .st-chip{margin-left:0}
+.st-chips{padding:0;margin:0 0 10px;max-width:none}
+.slist{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.srow{display:grid;grid-template-columns:34px 190px 200px 92px minmax(0,1fr) 12px;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line-soft);cursor:pointer}
+.srow:last-child{border-bottom:none}.srow:hover{background:var(--bg)}
+.sr-nm{display:flex;align-items:center;gap:8px;min-width:0}.sr-nm b{font-size:14px;white-space:nowrap}
+.sr-rev{display:flex;align-items:center;gap:8px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.sr-rev span{width:76px;font-weight:600}.sr-rev em{font-style:normal;color:var(--mut);width:32px;text-align:right}
+.sr-bar{flex:1;height:6px;background:var(--line-soft);border-radius:3px;overflow:hidden}.sr-bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
+.sr-h{font-size:12px;color:var(--mut);white-space:nowrap}.sr-h b{font-size:14px;color:var(--ink)}
+.sr-last{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-last i{font-style:normal;color:var(--mut);margin-right:6px;font-variant-numeric:tabular-nums}
+.ap-store{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer;margin-bottom:3px}
+.act-list.feed{border:none;border-radius:0}
+.act-list.feed .act-row{padding:9px 0;gap:8px}
+.act-list.feed .act-st,.act-list.feed .act-arr{display:none}
+.act-list.feed .act-title{font-size:13px}
+.pk-row{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.pk-row:hover{background:var(--bg)}.pk-row.on{background:var(--brand-soft);border-color:var(--brand-line)}
+.pk-bd{flex:1;min-width:0}.pk-bd b{display:block;font-size:14px}.pk-bd span{font-size:12px;color:var(--mut)}
+.warn-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--amber-bg);border:1px solid #F3D9A4;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13.5px}
+.warn-card span{color:var(--ink-2);flex:1}
+.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.f3{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer}
+.f3.on{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.f3-n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.f3.on .f3-n{background:var(--brand)}
+.f3-t{font-size:15px;font-weight:700}.f3-t span{font-size:11.5px;font-weight:500;color:var(--mut);margin-left:8px}
+.f3-d{font-size:12.5px;color:var(--ink-2);line-height:1.5;margin:3px 0 7px}
+.f3-r{display:flex;gap:6px;font-size:12.5px;font-weight:600;color:var(--green)}.f3-r svg{flex:none;margin-top:4px}
+.stage-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.op-stage{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px;align-items:start}
+.op-log{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.op-cap{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.op-cap img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.op-cap b{display:block;font-size:13.5px;line-height:1.4}.op-cap span{font-size:11.5px;color:var(--mut)}
+.op-li{display:flex;gap:7px;font-size:12.5px;line-height:1.55;padding:3px 0;color:var(--ink-2);animation:opIn .3s}
+.op-li svg{flex:none;margin-top:5px;color:var(--green)}
+.op-li.fin{font-weight:700;color:var(--green)}
+@keyframes opIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.op-win{background:#fff;border:1px solid #C9CDD6;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.ow-bar{display:flex;align-items:center;gap:6px;background:#E9EBF0;padding:8px 12px;font-size:12px}
+.ow-bar i{width:9px;height:9px;border-radius:50%;background:#C3C7D0}
+.ow-bar b{margin-left:8px;color:#3A3F4B}.ow-bar span{margin-left:auto;color:#8A8F9C;font-size:11px}
+.ow-path{padding:9px 14px;font-size:12px;color:#5A6070;border-bottom:1px solid #EEF0F4;background:#F8F9FB}
+.ow-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ow-table th{text-align:left;font-weight:600;color:#7A8090;padding:7px 14px;border-bottom:1px solid #EEF0F4;font-size:11.5px}
+.ow-table td{padding:7px 14px;border-bottom:1px solid #F3F4F7;color:#2B2F38}
+.ow-foot{padding:9px 14px;font-size:12px;color:#5A6070;min-height:10px}
+.ow-act{display:flex;align-items:center;gap:10px;padding:4px 14px 12px}
+.ow-btn{background:#3A4A6B;color:#fff;font-size:12.5px;font-weight:600;border-radius:7px;padding:7px 14px;transition:all .2s}
+.ow-who{font-size:11px;color:var(--brand-deep);background:var(--brand-soft);border-radius:100px;padding:2px 9px;font-weight:600}
+.ow-done{display:none;gap:7px;align-items:flex-start;margin:0 14px 14px;background:var(--green-bg);color:var(--green);font-weight:600;font-size:12.5px;border-radius:9px;padding:9px 11px;line-height:1.5}
+.ow-done svg{flex:none;margin-top:5px}
+.op-stage.done .ow-done{display:flex}
+.op-stage.press .ow-btn{background:#1F2A44;transform:scale(.96);box-shadow:0 0 0 3px #C9D3EA}
+.op-stage.playing .ow-row td{opacity:.12}
+.op-stage.playing .ow-row.in td{opacity:1;background:#FFF8E1;transition:opacity .25s}
+.op-stage.playing:not(.foot) .ow-foot{opacity:0}
+.drawer .op-stage{grid-template-columns:1fr}
+.drawer .op-win{order:-1}
+.up-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.up-i{background:var(--bg);border-radius:9px;padding:7px 9px;font-size:11.5px;color:var(--mut)}
+.up-i b{display:block;font-size:16px;color:var(--ink)}.up-i em{font-style:normal}
+.ly-box i.w{color:#fff;background:var(--brand)}
+.btn.sm{padding:4px 10px;font-size:12px}
+.wb-title .st-chip{font-weight:600}
+@media(max-width:1180px){.srow{grid-template-columns:34px 180px 180px minmax(0,1fr) 12px}.sr-h{display:none}}
+@media(max-width:760px){
+  .srow{grid-template-columns:30px minmax(0,1fr) 12px;gap:4px 10px;padding:11px 12px}
+  .srow .st-badge{grid-row:1/3;width:30px;height:30px;font-size:14px}
+  .sr-nm{grid-column:2}.srow .act-arr{grid-column:3;grid-row:1/3}
+  .sr-rev{grid-column:2}.sr-h{display:none}
+  .sr-last{grid-column:2/4;grid-row:3;font-size:12px}
+  .flow3{grid-template-columns:1fr;gap:8px}
+  .op-stage{grid-template-columns:1fr}.op-win{order:-1}
+  .up-grid{grid-template-columns:repeat(2,1fr)}
+  .st-chip{font-size:12px;margin-left:8px}
+  .ow-table th,.ow-table td{padding:7px 9px}
+}
+@media(max-width:760px){ .srow.ok .sr-last{display:none} .srow.ok{padding:9px 12px} }
 </style>
 </head>
 <body>
@@ -1390,13 +1479,13 @@ body{
     <button class="side-close" id="sideClose" aria-label="關閉選單">×</button>
     <div class="logo"><svg aria-label="Wiserve" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 65"><g><g><path fill="#E74700" d="M109.68,62.83c0,1.46-.54,1.92-1.910,1.89-2.71,0-5.42-.08-8.12,0-1.46,0-2-.4-2-1.930.07-7.68,0-15.37,0-23V18.4c0-2.08.16-2.25,2.19-2.26,2.55,0,5.1,0,7.64,0,1.75,0,2.11.39,2.11,2.13C109.65,33.64,109.63,47.46,109.68,62.83ZM108.43,0c-1.55,0-3.11,0-4.67,0s-3.33,0-5,0c-.91,0-1.32.38-1.31,1.3,0,2.34,0,6,0,8.3,0,1,.32,1.62,1.43,1.61h9.5c1.07,0,1.47-.57,1.46-1.57,0-2.34,0-6,0-8.3C109.89.27,109.37,0,108.43,0ZM283.61,4.9l.22.48C283.83,5.07,283.760,4.88,283.61,4.9ZM88,2.92c-3.38,0-6.76,0-10.14,0-1,0-1.42.36-1.68,1.38-1,3.76-6.91,25.33-7.77,28.1a11.08,11.08,0,0,0,.2,7.76c1.47,4.27,5.28,16.1,5.28,16.1S87.33,10.87,89.19,4.52C89.54,3.33,89.21,2.91,88,2.92ZM.13,4.52C2,10.87,15.46,56.26,15.46,56.26s3.8-11.83,5.27-16.1a11,11,0,0,0,.2-7.76c-.86-2.77-6.82-24.34-7.77-28.1-.26-1-.68-1.38-1.67-1.38C8.1,3,4.72,3,1.34,2.92.11,2.91-.22,3.33.13,4.52ZM50.79,7.6a2.32,2.32,0,0,0-2.27-1.32c-.64,0-7.08,0-7.72,0A2.330,2.330,0,0,0,38.53,7.6C35,13.85,17.82,64.72,17.82,64.72s8.46,0,11.63,0a2.21,2.21,0,0,0,2.36-1.39c2.72-6.53,12-35.3,12.85-38,.88,2.72,10.14,31.49,12.85,38a2.22,2.22,0,0,0,2.36,1.39c3.17,0,11.63,0,11.63,0S54.34,13.85,50.79,7.6ZM226.28,25.36v11.4a10.49,10.49,0,0,1-10.56,10.5c-10-.06-24.13-.14-28.3-.14,0,1.68,0,3.37,0,5.05,0,1.52.71,1.92,2.13,1.92,11.44,0,22.89,0,34.34,0,2.34,0,2.36,0,2.36,2.33s0,4.47,0,6.7c0,1.23-.42,1.63-1.63,1.63-6.4,0-38.53,0-38.53,0h-.06a10.5,10.5,0,0,1-10.5-10.5V25.4A10.5,10.5,0,0,1,186,14.9l29.73,0A10.49,10.49,0,0,1,226.28,25.36Zm-11.57,1.56a1.5,1.5,0,0,0-1.5-1.5h-24.3a1.5,1.5,0,0,0-1.49,1.5v9.67h25.79a1.5,1.5,0,0,0,1.5-1.49ZM331.14,15.15a2.1,2.1,0,0,0-1.4,1.08,31.11,31.11,0,0,0-1.21,3.18c-2.66,7-5.38,13.88-7.95,20.86a5,5,0,0,0,.06,3.29c1.07,2.68,5.8,11.79,5.8,11.79l15.94-39.84a5,5,0,0,0-1.25-.4C337.8,15.09,334.47,15.05,331.14,15.15Zm-169.47,22a16.63,16.63,0,0,0-10.88-3.46c-4.84,0-9.68.06-14.52,0-2.75,0-4.22-1.62-4.2-4.16a3.86,3.86,0,0,1,4.17-4.05c4.94-.06,9.89,0,14.83,0a3.05,3.05,0,0,1,3.26,2.14,7.42,7.42,0,0,1,.14,2.17c0,.81.27,1.27,1.17,1.26,3.12,0,6.24,0,9.36-.06.44,0,1.25-.68,1.22-1-.18-2.16-.14-4.45-.91-6.42-2.15-5.48-6.57-8.11-12.31-8.5-3.16-.21-6.34,0-9.51,0v-.12h-7.66c-6,0-10.56,2.46-13.66,7.67-2.76,4.65-2.25,12,1.25,16.09a15.13,15.13,0,0,0,11.9,5.44c5.05.06,10.1,0,15.15,0A4.53,4.53,0,0,1,154.53,46a5,5,0,0,1-4,8c-5.19.24-10.41.19-15.6,0-2.62-.1-4.6-.56-4.61-4.56,0-.88-.28-1.49-1.36-1.48-3,0-5.93,0-8.9,0a1.2,1.2,0,0,0-1.39,1.29,13.73,13.73,0,0,0,2.73,9.64,14.86,14.86,0,0,0,11.32,5.7c6.49.28,13,.18,19.51,0a13.61,13.61,0,0,0,5.4-1.27c5.71-2.67,9-7.18,9.42-13.56A14,14,0,0,0,161.67,37.17ZM389.44,47.52c-10-.06-24.13-.14-28.31-.14,0,1.68,0,3.37,0,5,0,1.52.71,1.92,2.13,1.92,11.45,0,22.9,0,34.34,0,2.35,0,2.37,0,2.37,2.33s-.05,4.47,0,6.7c0,1.22-.42,1.63-1.63,1.63-6.4,0-38.54,0-38.54,0h-.05a10.5,10.5,0,0,1-10.5-10.5V25.66a10.5,10.5,0,0,1,10.48-10.5l29.73,0A10.5,10.5,0,0,1,400,25.62V37A10.49,10.49,0,0,1,389.44,47.52Zm-1-20.34a1.5,1.5,0,0,0-1.5-1.5h-24.3a1.5,1.5,0,0,0-1.5,1.5v9.67h25.8a1.5,1.5,0,0,0,1.5-1.49Zm-66,33.27c-3.25-7-6.46-14-9.74-20.94-3.6-7.67-7.28-15.3-10.83-23a2.1,2.1,0,0,0-2.24-1.43H288.39l9.83,21q6.4,13.61,12.81,27.19a2.14,2.14,0,0,0,2.13,1.48c3.170,0,6.34,0,9.51,0,1.54,0,1.7-.3,1-1.61C323.26,62.22,322.82,61.34,322.41,60.45ZM283.13,21.14c-2.18-4.79-6.28-6.81-11.36-6.84-8-.05-25.9,0-32.47,0a2.5,2.5,0,0,0-2.49,2.5V62.21a2.5,2.5,0,0,0,2.5,2.5h7a2.49,2.49,0,0,0,2.5-2.5l0-35.3a1.5,1.5,0,0,1,1.5-1.5h20.64a1.5,1.5,0,0,1,1.5,1.5c0,3.36,0,8.1,0,10.93a2.49,2.49,0,0,0,2.5,2.49h7a2.48,2.48,0,0,0,2.48-2.48c0-4.18,0-8.89-.09-11.48A14,14,0,0,0,283.13,21.14Z"/></g></g></svg><span class="logo-tag">Hub</span></div>
 
-    <div class="store sw" id="storeSw" title="切換門市">
-      <span class="st-badge" id="stBadge">A</span>
+    <div class="store sw" id="storeSw" title="選擇門市">
+      <span class="st-badge" id="stBadge">10</span>
       <div class="store-bd">
-        <div class="store-nm">麥味登<span class="store-tag" id="stName">示範 A 店</span><span class="store-status open"><span class="s-dot"></span>營業中</span></div>
-        <div class="store-sub" id="stSub">你在這家店 · 07:00–13:30</div>
+        <div class="store-nm">麥味登<span class="store-tag" id="stName">全部門市</span></div>
+        <div class="store-sub" id="stSub"></div>
       </div>
-      <span class="sw-btn">切換</span>
+      <span class="sw-btn">選門市</span>
     </div>
 
     <div class="cta" data-go="home">
@@ -1408,7 +1497,7 @@ body{
       <div class="seg-label">Dora 在做的事</div>
       <div class="nav" data-go="phone"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>電話接單</div>
       <div class="nav" data-go="floor"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/></svg>現場盯場</div>
-      <div class="nav" data-go="stores"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>兩店總覽</div>
+      <div class="nav" data-go="stock"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>叫貨與收貨</div>
       <div class="nav" data-go="order"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v18l-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2-2 1.2z"/><path d="M9 8h6M9 12h6"/></svg>訂單<span class="bdg" id="orderBdg">7</span></div>
       <div class="nav" data-go="im"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg>店員群組</div>
     </div>
@@ -1421,12 +1510,12 @@ body{
 
     <div class="seg">
       <div class="seg-label">現有系統</div>
-      <div class="nav minor" data-go="systems"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>現有系統資料<span class="sub">POS · ERP · APP</span></div>
+      <div class="nav" data-go="systems"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Dora 操作的系統</div>
     </div>
 
     <div class="me-card">
       <span class="me-ava">林</span>
-      <div><div class="me-nm">林老闆</div><div class="me-rl">加盟主 · 示範 A 店、B 店</div></div>
+      <div><div class="me-nm">林老闆</div><div class="me-rl">加盟主 · 10 家示範門市</div></div>
     </div>
   </aside>
 
@@ -1483,17 +1572,17 @@ body{
 </aside>
 
 <nav class="tabbar" id="tabbar">
-  <div class="tab" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tb-bdg" id="tabApBdg">1</span><span>顧店</span></div>
+  <div class="tab" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tb-bdg" id="tabApBdg">2</span><span>顧店</span></div>
   <div class="tab" data-tab="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>電話</span></div>
   <div class="tab" data-tab="floor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/></svg><span>盯場</span></div>
-  <div class="tab" data-tab="stores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg><span>兩店</span></div>
+  <div class="tab" data-tab="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>叫貨</span></div>
   <div class="tab" data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>全部功能</span></div>
 </nav>
 <div id="toast"></div>
 <script>
 /* =====================================================================
    示範資料（全站唯一資料源）
-   情境：加盟主林老闆有示範 A 店、B 店兩家門市，人在 A 店。示範時間 10:45。
+   情境：加盟主林老闆有 10 家示範門市（A–J），Dora 同時顧每一家。示範時間 10:45。
    菜單第二版：13 品項、5 種加料、16 項原料。
    ===================================================================== */
 const AVA = 'data:image/jpeg;base64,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';
@@ -1715,6 +1804,156 @@ const SYSTEMS = [
 const TOP_ITEMS = { A:[['豬里肌蛋餅',64],['奶茶',58],['培根蛋餅',47],['美式咖啡',41],['紅茶拿鐵',33]], B:[['豬里肌蛋餅',52],['奶茶',45],['培根蛋餅',44],['原味蛋餅',31],['美式咖啡',29]] };
 
 /* =====================================================================
+   第二版補充：10 家示範門市、Dora 操作現有系統（叫貨、點貨、收貨…）
+   ===================================================================== */
+KIND.stock = ['叫貨收貨','#6B4FBB']; KIND.sys = ['系統操作','#58577F'];
+STORES.A.stat3 = {v:26, l:'通電話 Dora 接了'};
+STORES.B.flag = '現場解決 4 件';
+const PO_LIMIT = 15000;
+
+/* ---------- C–J 店：由範本產生，數字各自對得起來 ---------- */
+const GEN = {
+  C:[245,95,30000,31,1,41,74,['淑芬','俊宏','欣怡']], D:[131,84,17000,14,0,19,35,['美玲','建志','宜蓁']],
+  E:[198,90,24000,23,1,33,57,['惠雯','冠宇','詩涵']], F:[156,86,19000,17,0,24,43,['麗華','柏翰','雅筑']],
+  G:[224,93,27000,27,1,38,67,['秀英','宗翰','佳穎']], H:[117,82,16000,12,0,18,29,['玉珍','信宏','思妤']],
+  I:[183,89,22000,21,0,29,52,['淑惠','承恩','郁婷']], J:[142,87,18000,15,0,21,39,['月娥','家豪','品妤']],
+};
+const CUSTS = ['洪小姐','郭先生','曾太太','謝先生','賴小姐','徐先生','葉小姐','方先生'];
+const itemsTxt = items => items.map(it=>`${it.t||''}${it.n} ×${it.q}`).join('、');
+Object.keys(GEN).forEach((k, i)=>{
+  const [orders, asp, goal, calls, esc, handled, upsell, nm] = GEN[k];
+  const app = Math.round(orders*.47), ph = calls-3, dl = Math.round(orders*.07);
+  const h1 = Math.round(orders*.27), h2 = Math.round(orders*.34), h3 = Math.round(orders*.23);
+  STORES[k] = { name:`示範 ${k} 店`, staff:[[nm[0],'櫃檯','#3370FF'],[nm[1],'煎台','#29911D'],[nm[2],'飲料與包裝','#A06310']],
+    orders, asp, goal, rev:orders*asp, chan:[['現有 APP 預訂',app],['櫃檯與 Kiosk',orders-app-ph-dl],['電話（Dora 接聽）',ph],['外送平台',dl]],
+    hours:[['07–08',h1],['08–09',h2],['09–10',h3],['10–10:45',orders-h1-h2-h3]],
+    calls, callsAi:calls-esc, callsEsc:esc, handled, upsell, stat3:{v:calls, l:'通電話 Dora 接了'} };
+  const odd = i%2, cust = CUSTS[i], pid = `T-${11+i}`, pt = `10:${['31','14','26','09','36','18','23','12'][i]}`;
+  const phoneItems = odd ? [{n:'培根蛋餅', q:2, add:['加蛋'], rec:['加蛋']},{n:'紅茶拿鐵', q:1, t:'冰', recItem:true}] : [{n:'原味蛋餅', q:2},{n:'無糖豆漿', q:2, t:'熱'}];
+  ORDERS[k] = odd ? [
+    {id:`${k}-0521`, ch:'app', src:'APP', time:'10:24', due:'10:50 取餐', items:[{n:'鮮蔬玉米蛋餅', q:1},{n:'美式咖啡', q:1, t:'熱'}]},
+    {id:`${k}-0522`, ch:'app', src:'APP', time:'10:31', due:'11:00 取餐', items:[{n:'鮪魚蛋餅', q:2},{n:'奶茶', q:2, t:'冰'}]},
+    {id:`#${96+i}`, ch:'counter', src:'櫃檯', time:'10:42', due:'等候 2 分', items:[{n:'原味蛋餅', q:1, add:['加菜脯']},{n:'豆漿紅茶', q:1, t:'熱'}]},
+    {id:pid, ch:'phone', src:'Dora 接聽', time:pt, due:'11:00 取餐', items:phoneItems},
+  ] : [
+    {id:`${k}-0521`, ch:'app', src:'APP', time:'10:22', due:'10:50 取餐', items:[{n:'培根蛋餅', q:1, add:['加起司']},{n:'拿鐵咖啡', q:1, t:'冰'}]},
+    {id:`#${96+i}`, ch:'counter', src:'Kiosk', time:'10:41', due:'等候 3 分', items:[{n:'豬里肌蛋餅', q:1, add:['加蛋'], rec:['加蛋']},{n:'奶茶', q:1, t:'冰', recItem:true}]},
+    {id:pid, ch:'phone', src:'Dora 接聽', time:pt, due:'11:00 取餐', items:phoneItems},
+    {id:`D-0${i+2}`, ch:'delivery', src:'外送平台', time:'10:35', due:'外送員 10:50 到', items:[{n:'薯餅蛋餅', q:2},{n:'錫蘭紅茶', q:2, t:'冰'}]},
+  ];
+  const pAmt = orderAmt({items:phoneItems}), e2 = [{n:'薯餅蛋餅', q:1},{n:'奶茶', q:1, t:'冰'}];
+  CALLS[k] = [
+    {t:pt, who:cust, type:'點單', res:`${pid} · ${itemsTxt(phoneItems)} · NT$ ${pAmt}`, st:'AI 完成'},
+    {t:'09:10', who:'未顯示號碼', type:'詢問', res:'今天營業到幾點', st:'AI 完成'},
+    ...(esc ? [{t:'08:15', who:'未顯示號碼', type:'其他', res:'想談活動外燴，已請店長回電', st:'轉店長'}] : []),
+    {t:'07:38', who:CUSTS[(i+3)%8], type:'點單', res:`T-03 · ${itemsTxt(e2)} · NT$ ${orderAmt({items:e2})}`, st:'AI 完成'},
+  ];
+  ACTIVITY[k] = [
+    {t:pt, kind:'phone', status:'已完成', title:`接${cust}電話，${pAmt} 元外帶單已送進廚房`, result:`${pid} · 11:00 取餐`,
+     find:`${cust}來電外帶。`, judge:'一般點單，可以直接成單。', acts:['逐項複誦確認','在現有 POS 建立外帶單、送進廚房'], outcome:'顧客 11:00 到店取餐。'},
+    {t:'07:52', kind:'floor', status:'已完成', title:`尖峰外帶單變多，已請${nm[2]}先支援包裝`, result:'等候時間維持在 5 分鐘內',
+     find:'現有 POS 顯示出餐時間開始拉長。', judge:'先補包裝人手最快，不用加人。', acts:[`用耳機提醒${nm[2]}：「外帶單變多了，請先支援包裝。」`], outcome:'等候時間維持在 5 分鐘內。'},
+    {t:'06:45', kind:'floor', status:'已完成', title:'開店檢查 12 項完成，準時開店', result:'07:00 開店',
+     find:'開店前例行檢查。', judge:'照現有店長管理 APP 的檢查表逐項確認。', acts:['帶店員逐項確認','在現有店長管理 APP 填好檢查表'], outcome:'07:00 準時開店。'},
+    {t:'06:10', kind:'stock', status:'已完成', title:`到貨已帶${nm[1]}點收，數量都對`, result:'驗收已寫入現有 ERP',
+     find:'物流到貨。', judge:'對照昨天送出的叫貨單逐項點收。', acts:[`用耳機帶${nm[1]}逐項對單`,'在現有 ERP 登錄驗收'], outcome:'庫存已更新。'},
+  ];
+  IM[k] = [
+    {t:'06:10', who:'Dora', voice:1, text:`@${nm[1]} 貨到了，我們照叫貨單一項一項點。`},
+    {t:'06:18', who:nm[1], voice:1, text:'點完了，數量都對。'},
+    {t:'06:45', who:'Dora', text:`早安！今天預訂單 ${app} 張，本月主推紅茶拿鐵。開店檢查 12 項都完成了。`},
+    {t:'07:52', who:'Dora', voice:1, text:`@${nm[2]} 外帶單變多了，請先支援包裝。`},
+    {t:'07:52', who:nm[2], voice:1, text:'好，我過去。'},
+  ];
+  TOP_ITEMS[k] = TOP_ITEMS.A.map(t=>[t[0], Math.round(t[1]*orders/212)]);
+});
+const SKEYS = Object.keys(STORES).sort();
+const stockOf = k => STOCK.map(r=>{ const q = k==='A' ? r[2] : k==='B' ? r[3] : Math.max(r[4]+1, Math.round(r[2]*STORES[k].orders/212)); return [r[0], r[1], q, r[4]]; });
+
+/* ---------- 個別門市的狀況 ---------- */
+STORES.C.flag = '收貨短少已補';
+Object.assign(ACTIVITY.C[3], {title:'到貨已帶俊宏點收，蛋餅皮少 1 箱已開補送單', result:'中午前補到',
+  acts:['用耳機帶俊宏逐項對單','在現有 ERP 登錄驗收與短少','向物流開補送單'], outcome:'補送的蛋餅皮中午前到，今天的量夠用。'});
+IM.C[1].text = '蛋餅皮少 1 箱，其他都對。';
+IM.C.splice(2, 0, {t:'06:19', who:'Dora', text:'收到。短少我已經登錄，補送單也開好了，中午前會補到。'});
+
+STORES.H.flag = '冷藏櫃已報修';
+ACTIVITY.H.splice(1, 0, {t:'08:20', kind:'sys', status:'已完成', title:'冷藏櫃溫度偏高，已送出報修單', result:'廠商今天 14:30 到場', op:'repair',
+  find:'例行巡檢時，信宏回報工作檯下的冷藏櫃 9°C，高於標準 7°C。', judge:'食材安全優先；設備報修在授權內，直接處理。',
+  acts:['用耳機請信宏把食材移到備用冰箱','在現有店長管理 APP 送出報修單','請廠商收店後到場，不影響營業'], outcome:'廠商回覆今天 14:30 到場，食材都已移到備用冰箱。'});
+IM.H.push({t:'08:20', who:'Dora', voice:1, text:'@信宏 冷藏櫃溫度偏高，請先把食材移到備用冰箱，我來報修。'}, {t:'08:22', who:'信宏', voice:1, text:'移好了。'});
+
+ACTIVITY.E.unshift({t:'10:20', kind:'stock', status:'等你決定', title:'連假備貨的叫貨單超過單筆上限，等你決定', result:'NT$ 18,600，上限 NT$ 15,000', ap:'ap2'});
+APPROVALS.push({id:'ap2', store:'E', kind:'stock', title:'連假備貨的叫貨單超過單筆上限', impact:'NT$ 18,600，單筆上限 NT$ 15,000',
+  why:'Dora 依現有 APP 的預訂量和過去連假的銷量，擬好連假前的叫貨單，金額比平常多，超過你設定的單筆上限。',
+  prepared:['叫貨單草稿已存在現有 ERP，還沒送出','如果只訂到上限，預估豬里肌和蛋餅皮在連假第二天中午前用完','供應商今天 14:00 截單，你決定後 Dora 立刻送出'],
+  rule:'單筆超過 NT$ 15,000 的叫貨',
+  acts:[['照單送出','primary','已決定：照單送出。Dora 已在現有 ERP 送出叫貨單 NT$ 18,600，到貨時會帶店員點收'],
+        ['降到上限內','','已決定：降到 NT$ 15,000。Dora 已調整數量並送出，連假第二天會提早盯庫存'],
+        ['照平常的量','ghost','已決定：照平常的量叫貨。Dora 已送出一般叫貨單']]});
+
+ACTIVITY.A.splice(5, 0, {t:'06:10', kind:'stock', status:'已完成', title:'到貨 5 項已帶志豪點收，鮮乳少 2 瓶已開補送單', result:'驗收已寫入現有 ERP', op:'recv',
+  find:'物流到貨，共 5 項。', judge:'對照昨天送出的叫貨單逐項點收；短少在授權內直接處理。', acts:['用耳機帶志豪逐項對單','在現有 ERP 登錄驗收與短少','向物流開補送單'], outcome:'庫存已更新，補送的鮮乳明早一起到。'});
+ACTIVITY.A.find(e=>e.call===1).op = 'posorder';
+ACTIVITY.B.splice(2, 0, {t:'09:16', kind:'sys', status:'已完成', title:'鮪魚罐頭只剩 1 罐，已暫停鮪魚蛋餅的 APP 預訂', result:'並加進今天的叫貨單', op:'pause',
+  find:'現有 ERP 顯示鮪魚罐頭只剩 1 罐，低於安全量。', judge:'再接預訂會做不出來；暫停預訂和補貨都在授權內。', acts:['在現有 APP 把鮪魚蛋餅設為今日暫停預訂','把鮪魚罐頭加進今天的叫貨單','櫃檯和電話改推薦培根蛋餅'], outcome:'沒有再收到做不出來的單，明天到貨後自動恢復。'});
+ACTIVITY.B.push({t:'06:05', kind:'stock', status:'已完成', title:'到貨已帶家瑋點收，數量都對', result:'驗收已寫入現有 ERP',
+  find:'物流到貨。', judge:'對照昨天送出的叫貨單逐項點收。', acts:['用耳機帶家瑋逐項對單','在現有 ERP 登錄驗收'], outcome:'庫存已更新。'});
+
+/* ---------- 授權範圍 ---------- */
+AUTH.auto = ['接電話：點單、改單、回答詢問','用耳機和群組提醒店員、帶新人','常備品項叫貨（單筆 NT$ 15,000 以內）','帶店員點貨、收貨，結果寫回現有 ERP','品項快售完時，在現有 POS、APP 調整並改推薦','設備異常時送出報修單','依總部設定的話術推薦加購'];
+AUTH.ask = ['單筆 20 份以上的團訂','任何折扣、退款或賠償','單筆超過 NT$ 15,000 的叫貨、新增供應商','增加人力成本','客訴需要店長出面'];
+
+/* ---------- Dora 會看什麼、會做什麼 ---------- */
+SYSTEMS.length = 0;
+SYSTEMS.push(
+  {n:'現有 POS', read:'菜單、售價、每張訂單與出餐時間', write:'建立電話訂單；設定品項售完與恢復'},
+  {n:'現有 ERP', read:'庫存、到貨、叫貨紀錄', write:'送出叫貨單；登錄點貨數量；登錄驗收與短少'},
+  {n:'現有 APP', read:'預訂單、會員', write:'暫停或恢復品項預訂；更新取餐時間'},
+  {n:'現有店長管理 APP', read:'排班、檢查表、總部公告與標準', write:'填寫開店、收店檢查表；送出報修單'},
+);
+
+/* ---------- 系統操作重播（以示範門市為例） ---------- */
+const OPS = {
+  count:{ store:'A', when:'昨天 13:40', sys:'現有 ERP', path:'盤點 › 今日盤點單', title:'收店後帶佩珊點貨，數量填進盤點單',
+    pre:['用耳機帶佩珊點貨：「先點冷藏，鮮乳幾瓶？」','佩珊邊點邊回報，Dora 邊聽邊記','打開現有 ERP「盤點 › 今日盤點單」'],
+    head:['品項','系統帳','實點','差異'], rows:[['鮮乳','10 瓶','10 瓶','—'],['蛋餅皮','312 張','310 張','−2'],['雞蛋','262 顆','250 顆','−12'],['豬里肌','84 片','84 片','—'],['起司片','130 片','130 片','—']],
+    rowLog:r=>`填入 ${r[0]} 實點 ${r[2]}`, foot:'共 16 項（畫面節錄 5 項），6 分鐘點完。雞蛋少 12 顆已加註，連續三天有差異會回報給你',
+    submit:'送出盤點單', done:'已送出 · 現有 ERP 的庫存已更新' },
+  po:{ store:'A', when:'昨天 14:05', sys:'現有 ERP', path:'叫貨 › 新增叫貨單', title:'依庫存和隔天的預訂量，送出叫貨單',
+    pre:['看剛點完的庫存','看現有 APP 隔天的預訂單：96 張','打開現有 ERP「叫貨 › 新增叫貨單」'],
+    head:['品項','目前庫存','叫貨量'], rows:[['蛋餅皮','310 張','300 張'],['雞蛋','250 顆','240 顆'],['鮮乳','10 瓶','12 瓶'],['豬里肌','84 片','120 片'],['起司片','130 片','100 片']],
+    rowLog:r=>`填入 ${r[0]} ${r[2]}`, foot:'預估金額 NT$ 6,480，在單筆上限 NT$ 15,000 內，Dora 直接送出',
+    submit:'送出叫貨單', done:'已送出 · 單號 PO-A-0142 · 隔天 06:10 到貨' },
+  recv:{ store:'A', when:'今天 06:10', sys:'現有 ERP', path:'進貨 › 驗收', title:'到貨時帶志豪對單點收，驗收寫回系統',
+    pre:['物流到貨，用耳機帶志豪對單：「蛋餅皮應到 300 張，請點。」','志豪逐項回報，Dora 對照叫貨單 PO-A-0142','打開現有 ERP「進貨 › 驗收」'],
+    head:['品項','應到','實到','結果'], rows:[['蛋餅皮','300 張','300 張','相符'],['雞蛋','240 顆','240 顆','相符'],['鮮乳','12 瓶','10 瓶','少 2 瓶'],['豬里肌','120 片','120 片','相符'],['起司片','100 片','100 片','相符']],
+    rowLog:r=>`登錄 ${r[0]} 實到 ${r[2]}`, foot:'鮮乳少 2 瓶：已登錄短少，並向物流開補送單',
+    submit:'完成驗收', done:'已驗收 · 庫存已更新 · 補送的鮮乳明早一起到' },
+  posorder:{ store:'A', when:'今天 07:42', sys:'現有 POS', path:'訂單 › 新增外帶單', title:'邊講電話邊在 POS 建立外帶單',
+    pre:['電話接通，邊聽邊打開現有 POS','新增外帶單，取餐時間 08:10'],
+    head:['品項','數量','加料'], rows:[['豬里肌蛋餅','1','加蛋'],['豬里肌蛋餅','1','—'],['鮮蔬玉米蛋餅','1','加起司'],['奶茶（冰）','2','—'],['美式咖啡（熱）','1','—']],
+    rowLog:r=>`加入 ${r[0]} ×${r[1]}${r[2]==='—'?'':'，'+r[2]}`, foot:'合計 NT$ 292 · 取餐時付款',
+    submit:'送出訂單', done:'已成單 T-07 · 廚房出單機已列印' },
+  pause:{ store:'B', when:'今天 09:16', sys:'現有 APP', path:'商品管理 › 預訂設定', title:'鮪魚快用完，暫停鮪魚蛋餅的預訂',
+    pre:['現有 ERP 顯示鮪魚罐頭只剩 1 罐','打開現有 APP 後台「商品管理 › 預訂設定」'],
+    head:['品項','原本','改成'], rows:[['鮪魚蛋餅','開放預訂','今日暫停預訂'],['培根蛋餅','一般','列為推薦']],
+    rowLog:r=>`${r[0]}：${r[1]} → ${r[2]}`, foot:'明天到貨後自動恢復',
+    submit:'儲存設定', done:'已生效 · 現有 APP 不再接鮪魚蛋餅的新預訂' },
+  repair:{ store:'H', when:'今天 08:20', sys:'現有店長管理 APP', path:'設備 › 新增報修單', title:'冷藏櫃溫度偏高，送出報修單',
+    pre:['例行巡檢，信宏回報冷藏櫃 9°C','先請信宏把食材移到備用冰箱','打開現有店長管理 APP「設備 › 新增報修單」'],
+    head:['欄位','內容'], rows:[['設備','冷藏櫃（工作檯下）'],['狀況','溫度 9°C，高於標準 7°C'],['已處理','食材已移到備用冰箱'],['希望到場','今天收店後']],
+    rowLog:r=>`填寫${r[0]}：${r[1]}`, foot:'',
+    submit:'送出報修單', done:'已送出 · 廠商回覆今天 14:30 到場' },
+};
+const OPSLOG = [
+  ['10:38','A','現有 POS','建立電話訂單 T-22'], ['10:20','E','現有 ERP','擬好連假叫貨單草稿（超過上限，尚未送出）',null,'ap2'],
+  ['09:16','B','現有 APP','鮪魚蛋餅今日暫停預訂','pause'], ['08:20','H','現有店長管理 APP','送出冷藏櫃報修單','repair'],
+  ['07:42','A','現有 POS','建立電話訂單 T-07','posorder'], ['06:45','A','現有店長管理 APP','填好開店檢查表 12 項'],
+  ['06:10','A','現有 ERP','登錄到貨驗收，鮮乳短少 2 瓶開補送單','recv'], ['昨天 14:05','A','現有 ERP','送出叫貨單 PO-A-0142','po'], ['昨天 13:40','A','現有 ERP','送出盤點單 16 項','count'],
+];
+
+/* =====================================================================
    介面邏輯
    ===================================================================== */
 const $ = id => document.getElementById(id);
@@ -1723,7 +1962,6 @@ const HEADSET = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" str
 const avaImg = `<img src="${AVA}" alt="Dora">`;
 const SPEED = window.DEMO_SPEED || 1;
 let cur = 'A', page = 'home';
-const other = () => cur==='A' ? 'B' : 'A';
 const pending = s => APPROVALS.filter(a=>!a.decided && (!s || a.store===s)).length;
 
 let toastTimer;
@@ -1738,6 +1976,9 @@ $('drawerClose').onclick = closeDrawer; overlay.onclick = closeDrawer;
 /* ---------- 共用元件 ---------- */
 const kindTag = k => `<span class="ag-tag sm" style="color:${KIND[k][1]};background:${KIND[k][1]}14">${KIND[k][0]}</span>`;
 const ST_CLS = {'已完成':'ok','等你決定':'wait','進行中':'run'};
+const stStatus = k => pending(k) ? ['ask','warn',`等你決定 ${pending(k)}`] : STORES[k].flag ? ['fixed','blue',STORES[k].flag] : ['ok','ok','一切正常'];
+const sBadge = (k, cls='') => `<span class="st-badge ${cls}">${k}</span>`;
+const storeChip = (k, fixed) => `<span class="st-chip ${fixed?'fixed':''}" ${fixed?'':'data-pick="1"'}>${STORES[k].name}${fixed?'':' <i>▾</i>'}</span>`;
 function itemLine(it){
   const add = (it.add||[]).map(a=>`<span class="oi-opt ${it.rec&&it.rec.includes(a)?'rec':'add'}">${a}${it.rec&&it.rec.includes(a)?' · Dora 推薦':''}</span>`).join('');
   const t = it.t ? `<span class="oi-opt ${it.t==='熱'?'hot':'cold'}">${it.t}</span>` : '';
@@ -1747,24 +1988,25 @@ function itemLine(it){
 function itemText(it){
   return `${it.t||''}${it.n} ×${it.q}${(it.add||[]).length?' · '+it.add.join('、'):''}${it.rec?' <span class="tag brand">Dora 推薦</span>':''}`;
 }
-function actRow(e, s, i){
+function actRow(e, s, i, withStore){
   return `<div class="act-row" data-s="${s}" data-i="${i}">
-    <span class="act-t">${e.t}</span><span class="act-dot" style="background:${KIND[e.kind][1]}"></span>
-    <div class="act-bd"><div class="act-title">${e.title}</div><div class="act-res">${e.result}</div></div>
+    <span class="act-t">${e.t}</span>${withStore ? sBadge(s,'xs') : `<span class="act-dot" style="background:${KIND[e.kind][1]}"></span>`}
+    <div class="act-bd"><div class="act-title">${e.title}</div><div class="act-res">${withStore?STORES[s].name+' · ':''}${e.result}</div></div>
     <span class="act-st ${ST_CLS[e.status]}">${e.status}</span><span class="act-arr">›</span></div>`;
 }
+function toApprovals(){ go('home'); setTimeout(()=>$('apSec').scrollIntoView({behavior:'smooth'}), 60); }
 function bindActs(root){
   root.querySelectorAll('.act-row[data-s]').forEach(r=>{
     r.onclick = ()=>{
       const e = ACTIVITY[r.dataset.s][+r.dataset.i];
-      if(e.ap && !APPROVALS.find(a=>a.id===e.ap).decided){ if(cur!==r.dataset.s) setStore(r.dataset.s, true); go('home'); setTimeout(()=>$('apSec').scrollIntoView({behavior:'smooth'}), 60); return; }
-      openAct(e, STORES[r.dataset.s].name);
+      if(e.ap && !APPROVALS.find(a=>a.id===e.ap).decided) return toApprovals();
+      openAct(e, r.dataset.s);
     };
   });
 }
-function openAct(e, storeName){
+function openAct(e, k){
   if(!e.find){ toast(e.result); return; }
-  showDrawer(`${e.t} · ${storeName}`, `
+  showDrawer(`${e.t} · ${STORES[k].name}`, `
     <div class="ad-title">${e.title}</div>
     <div class="ad-st">${kindTag(e.kind)} <span class="act-st ${ST_CLS[e.status]}">${e.status}</span></div>
     <div class="ad-flow">
@@ -1774,16 +2016,72 @@ function openAct(e, storeName){
       <div class="ad-step"><span class="ad-n">結果</span><div>${e.outcome}</div></div>
     </div>
     <div class="ad-rule">${CHECK}<span>${e.esc ? '超出授權，由老闆決定後 Dora 才執行。' : '在授權範圍內，Dora 直接處理，事後回報。'}</span></div>
-    ${e.call?`<div class="drawer-sec">通話</div><button class="btn" id="adCall">重播這通來電</button>`:''}`);
-  if(e.call) $('adCall').onclick = ()=>{ closeDrawer(); if(cur!=='A') setStore('A', true); go('phone'); playCall(e.call===1?CALL1:CALL2); };
+    <div class="oth-acts">${e.op?`<button class="btn primary" id="adOp">看 Dora 怎麼操作${OPS[e.op].sys}</button>`:''}${e.call?`<button class="btn" id="adCall">重播這通來電</button>`:''}</div>`);
+  if(e.call) $('adCall').onclick = ()=>{ closeDrawer(); cur = 'A'; go('phone'); playCall(e.call===1?CALL1:CALL2); };
+  if(e.op) $('adOp').onclick = ()=>openOp(e.op);
 }
 
+/* ---------- Dora 操作現有系統（畫面示意） ---------- */
+function opStage(id){
+  const op = OPS[id];
+  return `<div class="op-stage" data-op="${id}">
+    <div class="op-log"><div class="op-cap">${avaImg}<div><b>${op.title}</b><span>${STORES[op.store].name} · ${op.when}</span></div></div><div class="op-steps"></div></div>
+    <div class="op-win">
+      <div class="ow-bar"><i></i><i></i><i></i><b>${op.sys}</b><span>畫面示意</span></div>
+      <div class="ow-path">${op.path}</div>
+      <table class="ow-table"><tr>${op.head.map(h=>`<th>${h}</th>`).join('')}</tr>${op.rows.map(r=>`<tr class="ow-row">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>
+      <div class="ow-foot">${op.foot}</div>
+      <div class="ow-act"><span class="ow-btn">${op.submit}</span><span class="ow-who">由 Dora 操作</span></div>
+      <div class="ow-done">${CHECK}<span>${op.done}</span></div>
+    </div>
+  </div>`;
+}
+let opRun = 0;
+function playOp(root){
+  const run = ++opRun, st = root.querySelector('.op-stage'), op = OPS[st.dataset.op], log = st.querySelector('.op-steps');
+  const rows = [...st.querySelectorAll('.ow-row')];
+  st.classList.remove('done','press','foot'); st.classList.add('playing'); rows.forEach(r=>r.classList.remove('in')); log.innerHTML = '';
+  const seq = [...op.pre.map(t=>[t]), ...op.rows.map((r,i)=>[op.rowLog(r), i]), ...(op.foot?[['確認內容','foot']]:[]), [`按下「${op.submit}」`,'press'], [op.done,'done']];
+  let k = 0;
+  const tick = ()=>{
+    if(run!==opRun || !document.body.contains(st)) return;
+    if(k >= seq.length){ st.classList.remove('playing'); return; }
+    const [t, a] = seq[k++];
+    log.insertAdjacentHTML('beforeend', `<div class="op-li ${a==='done'?'fin':''}">${CHECK}<span>${t}</span></div>`);
+    if(typeof a==='number') rows[a].classList.add('in'); else if(a) st.classList.add(a);
+    setTimeout(tick, (typeof a==='number' ? 480 : 760)/SPEED);
+  };
+  tick();
+}
+function openOp(id){
+  showDrawer(`Dora 操作${OPS[id].sys}`, opStage(id) + `<div class="oth-acts"><button class="btn" id="opAgain">再播一次</button></div><div class="mt-why" style="margin-top:10px">${FLOOR_NOTE}</div>`);
+  playOp($('drawerBody')); $('opAgain').onclick = ()=>playOp($('drawerBody'));
+}
+
+/* ---------- 選門市 ---------- */
+function openPicker(){
+  showDrawer('選擇門市', `
+    <div class="pk-row ${page==='home'?'on':''}" data-k="ALL"><span class="st-badge">${SKEYS.length}</span><div class="pk-bd"><b>全部門市</b><span>總覽 · ${pending()} 件等你決定</span></div></div>
+    ${SKEYS.map(k=>{ const st = stStatus(k); return `<div class="pk-row ${page!=='home'&&k===cur?'on':''}" data-k="${k}">${sBadge(k)}<div class="pk-bd"><b>麥味登 ${STORES[k].name}</b><span>NT$ ${fmt(STORES[k].rev)} · Dora 已處理 ${STORES[k].handled} 件</span></div><span class="tag ${st[1]}">${st[2]}</span></div>`; }).join('')}`);
+  $('drawerBody').querySelectorAll('.pk-row').forEach(r=>{ r.onclick = ()=>{ closeDrawer(); pickStore(r.dataset.k); }; });
+}
+function pickStore(k){
+  if(k==='ALL') return go('home');
+  cur = k; ordFilter = 'all';
+  go(page==='home' ? 'store' : page);
+}
+function bindChips(root){ root.querySelectorAll('[data-pick]').forEach(c=>{ c.onclick = openPicker; }); }
+
 /* ---------- 等你決定 ---------- */
+const AP_ICO = {
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  stock:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>' };
 function apCard(ap){
-  const ico = `<span class="ap-ico" style="background:${KIND[ap.kind][1]}14;color:${KIND[ap.kind][1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>`;
-  if(ap.decided) return `<div class="ap-card decided"><div class="ap-top">${ico}<span class="ap-title">${ap.title}</span></div><div class="ap-done">${CHECK}${ap.decided}</div></div>`;
+  const ico = `<span class="ap-ico" style="background:${KIND[ap.kind][1]}14;color:${KIND[ap.kind][1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${AP_ICO[ap.kind]}</svg></span>`;
+  const st = `<span class="ap-store" data-enter="${ap.store}">${sBadge(ap.store,'xs')}${STORES[ap.store].name}</span>`;
+  if(ap.decided) return `<div class="ap-card decided"><div class="ap-top">${ico}<div class="ap-tbd">${st}<div class="ap-title">${ap.title}</div></div></div><div class="ap-done">${CHECK}${ap.decided}</div></div>`;
   return `<div class="ap-card" data-ap="${ap.id}">
-    <div class="ap-top">${ico}<div class="ap-tbd"><div class="ap-title">${ap.title}</div><div class="ap-impact">${ap.impact}</div></div></div>
+    <div class="ap-top">${ico}<div class="ap-tbd">${st}<div class="ap-title">${ap.title}</div><div class="ap-impact">${ap.impact}</div></div></div>
     <div class="ap-row"><div class="ap-acts">${ap.acts.map((x,i)=>`<button class="btn ${x[1]}" data-i="${i}">${x[0]}</button>`).join('')}</div><span class="ap-more">為什麼要你決定？</span></div>
     <div class="ap-detail"><div class="ap-why">${ap.why}</div>
       <div class="ap-prep">${ap.prepared.map(p=>`<div class="ap-prep-i">${CHECK}<span>${p}</span></div>`).join('')}</div>
@@ -1791,6 +2089,7 @@ function apCard(ap){
   </div>`;
 }
 function bindAps(root){
+  root.querySelectorAll('[data-enter]').forEach(x=>{ x.onclick = ()=>{ cur = x.dataset.enter; go('store'); }; });
   root.querySelectorAll('.ap-card[data-ap]').forEach(card=>{
     const ap = APPROVALS.find(a=>a.id===card.dataset.ap);
     card.querySelector('.ap-more').onclick = e=>{ card.classList.toggle('open'); e.target.textContent = card.classList.contains('open') ? '收起' : '為什麼要你決定？'; };
@@ -1799,68 +2098,118 @@ function bindAps(root){
         const act = ap.acts[+b.dataset.i];
         ap.decided = act[2];
         const e = ACTIVITY[ap.store].find(x=>x.ap===ap.id);
-        if(e){ e.esc = true; e.status = '已完成'; e.result = act[2].split('。')[0]; e.find = ap.why; e.judge = `屬於「${ap.rule}」，超出授權，交給老闆決定。`; e.acts = [`老闆選擇「${act[0]}」`, 'Dora 回電顧客']; e.outcome = act[2]; }
-        const c = CALLS[ap.store].find(x=>x.call===2); if(c) c.st = '已處理';
-        IM[ap.store].push({t:NOW, who:'Dora', text:act[2].replace('已決定：','老闆已決定：')});
+        if(e){ e.esc = true; e.status = '已完成'; e.title = ap.title + '，老闆已決定'; e.result = act[2].split('。')[0]; e.find = ap.why; e.judge = `屬於「${ap.rule}」，超出授權，交給老闆決定。`; e.acts = [`老闆選擇「${act[0]}」`, 'Dora 立刻照做']; e.outcome = act[2] + '。'; }
+        if(ap.id==='ap1'){ const c = CALLS.A.find(x=>x.call===2); if(c) c.st = '已處理'; }
+        IM[ap.store].push({t:NOW, who:'Dora', text:act[2].replace('已決定：','老闆已決定：').replace('已婉拒。','老闆決定婉拒。') + '。'});
         toast('已交給 Dora 執行'); refresh(); syncBadges();
       };
     });
   });
 }
 
-/* ---------- 首頁：Dora幫你顧店 ---------- */
+/* ---------- 首頁：全部門市 ---------- */
+let stFilter = 'all';
+const allActs = () => SKEYS.flatMap(k=>ACTIVITY[k].map((e,i)=>({e,k,i}))).sort((a,b)=>b.e.t.localeCompare(a.e.t));
+const authCard = () => `<div class="side-card fold" id="authCard">
+  <div class="side-t">授權範圍<span class="side-link">展開</span></div>
+  <div class="auth-sum"><span class="auth-pill ok">小事 Dora 自己做</span><span class="auth-pill ask">大事等你決定</span></div>
+  <div class="auth-body">
+    <div class="auth-l ok">Dora 自己做，事後回報</div>${AUTH.auto.map(t=>`<div class="auth-i">${CHECK}<span>${t}</span></div>`).join('')}
+    <div class="auth-l ask">需要你決定</div>${AUTH.ask.map(t=>`<div class="auth-i ask"><span class="q">!</span><span>${t}</span></div>`).join('')}
+  </div></div>`;
+const bindAuth = () => { $('authCard').querySelector('.side-t').onclick = ()=>{ const c = $('authCard'); c.classList.toggle('open'); c.querySelector('.side-link').textContent = c.classList.contains('open') ? '收起' : '展開'; }; };
+function storeRow(k){
+  const s = STORES[k], st = stStatus(k), pct = Math.round(s.rev/s.goal*100), last = ACTIVITY[k][0];
+  return `<div class="srow ${st[0]}" data-k="${k}">${sBadge(k)}
+    <div class="sr-nm"><b>${s.name}</b><span class="tag ${st[1]}">${st[2]}</span></div>
+    <div class="sr-rev"><span>NT$ ${fmt(s.rev)}</span><div class="sr-bar"><i style="width:${Math.min(pct,100)}%"></i></div><em>${pct}%</em></div>
+    <div class="sr-h"><b>${s.handled}</b> 件已處理</div>
+    <div class="sr-last"><i>${last.t}</i>${last.title}</div>
+    <span class="act-arr">›</span></div>`;
+}
 function renderHome(){
-  const s = STORES[cur], o = STORES[other()], aps = APPROVALS.filter(a=>a.store===cur);
-  $('doraSt').textContent = `AI 店長 · 疊在現有 POS、ERP、APP 上面 · 示範時間 ${NOW}`;
+  const S = SKEYS.map(k=>STORES[k]), sum = f => S.reduce((a,s)=>a+f(s),0);
+  const grp = {ask:SKEYS.filter(k=>stStatus(k)[0]==='ask'), fixed:SKEYS.filter(k=>stStatus(k)[0]==='fixed'), ok:SKEYS.filter(k=>stStatus(k)[0]==='ok')};
+  const order = [...grp.ask, ...grp.fixed, ...grp.ok], shown = stFilter==='all' ? order : grp[stFilter];
+  const seen = new Set(), feed = allActs().filter(x=>!seen.has(x.k) && seen.add(x.k)).slice(0,6);
+  $('doraSt').textContent = `AI 店長 · 同時顧 ${SKEYS.length} 家門市 · 示範時間 ${NOW}`;
   $('doraHome').innerHTML = `
     <div class="hq-hero">
-      <div class="hq-greet">${s.here ? `林老闆，你現在在${s.name}` : `${s.name} · 你不在場，Dora 在現場盯`}</div>
+      <div class="hq-greet">林老闆，Dora 正在顧你的 ${SKEYS.length} 家店</div>
+      <div class="hq-big">
+        <div class="hq-num"><b>${sum(s=>s.handled)}</b><span>件事 Dora 幫你顧好了</span></div>
+        <div class="hq-num ${pending()?'warn':''}" id="heroPend"><b>${pending()}</b><span>件等你決定</span></div>
+        <div class="hq-num"><b>${SKEYS.length}</b><span>家都在正常營業</span></div>
+      </div>
+    </div>
+    <div class="hq-grid">
+      <div class="hq-main">
+        <div class="hq-sec" id="apSec"><div class="hq-sec-t">等你決定<span class="hq-sec-sub">所有門市合計</span></div>
+          <div id="apList">${APPROVALS.map(apCard).join('')}</div></div>
+        <div class="hq-sec"><div class="hq-sec-t">每家店的狀況<span class="hq-sec-sub">需要你的排最前面，點進去看細節</span></div>
+          <div class="chips st-chips">${[['all','全部',order.length],['ask','等你決定',grp.ask.length],['fixed','出過狀況，已處理',grp.fixed.length],['ok','一切正常',grp.ok.length]].map(c=>`<span class="chip ${stFilter===c[0]?'on':''}" data-f="${c[0]}">${c[1]} ${c[2]}</span>`).join('')}</div>
+          <div class="slist" id="sList">${shown.length ? shown.map(storeRow).join('') : '<div class="ap-empty">沒有符合的門市。</div>'}</div>
+          <div class="act-more static">${SKEYS.length} 家合計：今日營收 NT$ ${fmt(sum(s=>s.rev))} · ${fmt(sum(s=>s.orders))} 單 · Dora 接了 ${sum(s=>s.calls)} 通電話（資料來源：現有 POS）</div>
+        </div>
+      </div>
+      <div class="hq-side">
+        <div class="side-card"><div class="side-t">各店最新動態</div>
+          <div class="act-list feed" id="feedList">${feed.map(x=>actRow(x.e, x.k, x.i, true)).join('')}</div></div>
+        <div class="side-card">
+          <div class="side-t">不用換系統</div>
+          <div class="mini-layer"><div class="ml-top">Dora 像店長一樣操作</div><div class="ml-row"><span>現有 POS</span><span>現有 ERP</span><span>現有 APP</span></div></div>
+          <div class="mt-why">叫貨、點貨、收貨、建訂單，Dora 直接在你們原本的系統裡完成。</div>
+          <span class="side-link" id="toSys">看 Dora 怎麼操作 ›</span>
+        </div>
+        ${authCard()}
+      </div>
+    </div>`;
+  bindAps($('apList')); bindActs($('feedList')); bindAuth();
+  $('heroPend').onclick = ()=>$('apSec').scrollIntoView({behavior:'smooth'});
+  $('toSys').onclick = ()=>go('systems');
+  document.querySelectorAll('#doraHome .st-chips .chip').forEach(c=>{ c.onclick = ()=>{ stFilter = c.dataset.f; refresh(); }; });
+  document.querySelectorAll('#sList .srow').forEach(r=>{ r.onclick = ()=>{ cur = r.dataset.k; ordFilter = 'all'; go('store'); }; });
+}
+
+/* ---------- 單一門市 ---------- */
+function renderStore(){
+  const s = STORES[cur], aps = APPROVALS.filter(a=>a.store===cur), st = stStatus(cur);
+  const doneShown = ACTIVITY[cur].filter(e=>e.status==='已完成').length;
+  $('doraSt').textContent = `AI 店長 · 同時顧 ${SKEYS.length} 家門市 · 示範時間 ${NOW}`;
+  $('doraHome').innerHTML = `
+    <div class="crumb"><span id="backAll">‹ 全部門市</span>${storeChip(cur)}<span class="tag ${st[1]}">${st[2]}</span></div>
+    <div class="hq-hero">
+      <div class="hq-greet">麥味登 ${s.name} · 營業中 07:00–13:30</div>
       <div class="hq-big">
         <div class="hq-num"><b>${s.handled}</b><span>件事 Dora 幫你顧好了</span></div>
-        <div class="hq-num ${pending(cur)?'warn':''}" id="heroPend"><b>${pending(cur)}</b><span>件等你決定</span></div>
+        <div class="hq-num ${pending(cur)?'warn':''}"><b>${pending(cur)}</b><span>件等你決定</span></div>
         <div class="hq-num"><b>${s.stat3.v}</b><span>${s.stat3.l}</span></div>
       </div>
     </div>
     <div class="hq-grid">
       <div class="hq-main">
         <div class="hq-sec" id="apSec"><div class="hq-sec-t">等你決定</div>
-          <div id="apList">${aps.length ? aps.map(apCard).join('') : '<div class="ap-empty">沒有需要你決定的事，Dora 都在現場處理掉了。</div>'}</div></div>
-        <div class="hq-sec"><div class="hq-sec-t">Dora 今天做了什麼<span class="hq-sec-sub">點任一則看細節</span></div>
+          <div id="apList">${aps.length ? aps.map(apCard).join('') : '<div class="ap-empty">這家店沒有需要你決定的事，Dora 都在現場處理掉了。</div>'}</div></div>
+        <div class="hq-sec"><div class="hq-sec-t">Dora 今天在這家店做了什麼<span class="hq-sec-sub">點任一則看細節</span></div>
           <div class="act-list" id="actList">${ACTIVITY[cur].map((e,i)=>actRow(e,cur,i)).join('')}</div>
-          <div class="act-more static">另有 ${s.calls - (cur==='A'?3:1)} 通電話與例行提醒，都已由 Dora 完成</div>
+          <div class="act-more static">另有 ${s.handled - doneShown} 件（其他電話、例行提醒與系統操作），都已由 Dora 完成</div>
         </div>
       </div>
       <div class="hq-side">
-        <div class="side-card other">
-          <div class="side-t">你的另一家店<span class="tag ${o.here?'brand':'ok'}">${o.here?'你在這裡':'照常運作'}</span></div>
-          <div class="oth-nm">麥味登 ${o.name}</div>
-          <div class="pay-row"><span>Dora 已處理</span><b>${o.handled} 件</b></div>
-          <div class="pay-row"><span>${o.here?'等你決定':'需要你介入'}</span><b>${pending(other())} 件</b></div>
-          <div class="pay-row"><span>今日營收（現有 POS）</span><b>NT$ ${fmt(o.rev)}</b></div>
-          <div class="oth-acts"><button class="btn primary" id="othSee">看 Dora 處理了什麼</button><button class="btn" id="othSw">切換過去</button></div>
-        </div>
         <div class="side-card">
-          <div class="side-t">不用換系統</div>
-          <div class="mini-layer"><div class="ml-top">Dora</div><div class="ml-row"><span>現有 POS</span><span>現有 ERP</span><span>現有 APP</span></div></div>
-          <div class="mt-why">收銀、叫貨、排班都留在原本的系統，Dora 是加在上面的一層。</div>
-          <span class="side-link" id="toSys">看串接方式 ›</span>
+          <div class="side-t">今天到目前<span class="tag plain">現有 POS</span></div>
+          <div class="pay-row"><span>營收</span><b>NT$ ${fmt(s.rev)} · 目標 ${Math.round(s.rev/s.goal*100)}%</b></div>
+          <div class="pay-row"><span>訂單</span><b>${s.orders} 單</b></div>
+          <div class="pay-row"><span>電話</span><b>${s.calls} 通，Dora 完成 ${s.callsAi} 通</b></div>
+          <div class="pay-row"><span>含加購訂單</span><b>${Math.round(s.upsell/s.orders*100)}%</b></div>
+          <div class="oth-acts">${[['phone','電話'],['order','訂單'],['stock','叫貨與收貨'],['im','店員群組']].map(x=>`<button class="btn" data-to="${x[0]}">${x[1]}</button>`).join('')}</div>
         </div>
-        <div class="side-card fold" id="authCard">
-          <div class="side-t">授權範圍<span class="side-link">展開</span></div>
-          <div class="auth-sum"><span class="auth-pill ok">小事 Dora 自己做</span><span class="auth-pill ask">大事等你決定</span></div>
-          <div class="auth-body">
-            <div class="auth-l ok">Dora 自己做，事後回報</div>${AUTH.auto.map(t=>`<div class="auth-i">${CHECK}<span>${t}</span></div>`).join('')}
-            <div class="auth-l ask">需要你決定</div>${AUTH.ask.map(t=>`<div class="auth-i ask"><span class="q">!</span><span>${t}</span></div>`).join('')}
-          </div>
-        </div>
+        ${authCard()}
       </div>
     </div>`;
-  bindAps($('apList')); bindActs($('actList'));
-  $('heroPend').onclick = ()=>$('apSec').scrollIntoView({behavior:'smooth'});
-  $('othSee').onclick = ()=>go(other()==='B' ? 'floor' : 'stores');
-  $('othSw').onclick = ()=>setStore(other());
-  $('toSys').onclick = ()=>go('systems');
-  $('authCard').querySelector('.side-t').onclick = ()=>{ const c = $('authCard'); c.classList.toggle('open'); c.querySelector('.side-link').textContent = c.classList.contains('open') ? '收起' : '展開'; };
+  bindAps($('apList')); bindActs($('actList')); bindAuth(); bindChips($('doraHome'));
+  $('backAll').onclick = ()=>go('home');
+  document.querySelectorAll('#doraHome [data-to]').forEach(b=>{ b.onclick = ()=>go(b.dataset.to); });
 }
 
 /* ---------- 電話接單 ---------- */
@@ -1872,7 +2221,7 @@ function phoneBody(){
       <div class="rcard live-card">
         <div class="rc-title">通話<span class="rc-tag" id="liveSt">選一通來電重播</span></div>
         <div id="liveBody">
-          <div class="live-idle"><span class="li-ava">${avaImg}</span><div><div class="li-t">早餐尖峰，電話響了，Dora 接</div><div class="li-d">店員不用放下鍋鏟。下面是示範 A 店今天早上的兩通來電：</div></div></div>
+          <div class="live-idle"><span class="li-ava">${avaImg}</span><div><div class="li-t">早餐尖峰，電話響了，Dora 接</div><div class="li-d">店員不用放下鍋鏟。下面重播示範 A 店今天早上的兩通來電：</div></div></div>
           <div class="live-btns"><button class="btn primary" data-call="1">07:42 外帶自取</button><button class="btn primary" data-call="2">09:05 30 份團訂</button></div>
         </div>
       </div>
@@ -1892,7 +2241,7 @@ function phoneBody(){
     <table class="mtable"><tr><th>時間</th><th>顧客</th><th>類型</th><th>結果</th><th>處理</th></tr>
       ${CALLS[cur].map(c=>`<tr class="${c.call?'tr-link':''}" data-call="${c.call||''}"><td>${c.t}</td><td>${c.who}</td><td><span class="tag plain">${c.type}</span></td><td>${c.res}${c.call?' <span class="tag brand">可重播</span>':''}</td><td><span class="tag ${c.st==='AI 完成'||c.st==='已處理'?'ok':c.st==='等你決定'?'warn':'blue'}">${c.st}</span></td></tr>`).join('')}
     </table>
-    <div class="act-more static">另有 ${s.calls - CALLS[cur].length} 通，都由 Dora 完成；電話訂單直接寫入現有 POS</div>`;
+    <div class="act-more static">另有 ${s.calls - CALLS[cur].length} 通，都由 Dora 完成；電話訂單由 Dora 直接建在現有 POS</div>`;
 }
 function setupPhone(){
   document.querySelectorAll('#wbBody [data-call]').forEach(b=>{ if(b.dataset.call) b.onclick = ()=>{ $('view-workbench').scrollTop = 0; playCall(b.dataset.call==='1' ? CALL1 : CALL2); }; });
@@ -1929,7 +2278,7 @@ function finishCall(C){
            : `<div class="mt-why" style="margin-top:8px">現有 POS 單號 ${C.id} · 廚房出單機已列印 · 其中「加蛋」是 Dora 開口推薦後加的</div>`);
   $('liveBody').insertAdjacentHTML('beforeend', `<div class="live-btns" style="margin-top:10px"><button class="btn" data-call="1">重播 07:42 外帶自取</button><button class="btn" data-call="2">重播 09:05 30 份團訂</button></div>`);
   $('liveBody').querySelectorAll('[data-call]').forEach(b=>{ b.onclick = ()=>playCall(b.dataset.call==='1' ? CALL1 : CALL2); });
-  const t = $('toAp'); if(t) t.onclick = ()=>{ if(cur!=='A') setStore('A', true); go('home'); setTimeout(()=>$('apSec').scrollIntoView({behavior:'smooth'}), 60); };
+  const t = $('toAp'); if(t) t.onclick = toApprovals;
 }
 
 /* ---------- 現場盯場（B 店） ---------- */
@@ -1951,7 +2300,7 @@ function lineMock(){
 function floorBody(){
   return `
     <div class="scene-bar">${FLOOR_NOTE}</div>
-    <div class="floor-head"><div class="mt-why">你人在示範 A 店。這是示範 B 店今天早上發生的四件事，Dora 用耳機和店員群組直接對店員說話。</div>
+    <div class="floor-head"><div class="mt-why">以示範 B 店為例：今天早上發生的四件事，老闆和店長都不在旁邊，Dora 用耳機和店員群組直接對店員說話。</div>
       <button class="btn primary" id="moPlay">播放今天早上</button></div>
     <div class="mo-list">
       <div class="mo-th"><span>時間</span><span>店裡的狀況</span><span>Dora 對店員說</span><span>結果</span></div>
@@ -1974,7 +2323,7 @@ function floorBody(){
 }
 let moRun = 0;
 function setupFloor(){
-  $('toIM').onclick = ()=>{ if(cur!=='B') setStore('B', true); go('im'); };
+  $('toIM').onclick = ()=>{ cur = 'B'; go('im'); };
   $('moPlay').onclick = ()=>{
     const run = ++moRun, list = document.querySelector('#wbBody .mo-list'), sum = $('sumWrap');
     list.classList.add('playing'); sum.classList.add('hid');
@@ -1994,33 +2343,36 @@ function setupFloor(){
   };
 }
 
-/* ---------- 兩店總覽 ---------- */
-function storesBody(){
-  const all = Object.values(STORES);
-  const col = k=>{ const s = STORES[k]; return `<div class="st-col ${k===cur?'cur':''}">
-    <div class="st-head"><span class="st-badge">${k}</span><div><b>麥味登 ${s.name}</b><div class="mt-why">${s.here?'你在這家店':'你不在場，Dora 在現場盯'}</div></div><span class="tag ${s.here?'brand':'ok'}">${s.here?'你在這裡':'照常運作'}</span></div>
-    <div class="pay-row"><span>今日營收（現有 POS）</span><b>NT$ ${fmt(s.rev)} · 目標 ${Math.round(s.rev/s.goal*100)}%</b></div>
-    <div class="pay-row"><span>訂單</span><b>${s.orders} 單</b></div>
-    <div class="pay-row"><span>電話</span><b>${s.calls} 通，Dora 完成 ${s.callsAi} 通</b></div>
-    <div class="pay-row"><span>Dora 已處理</span><b>${s.handled} 件</b></div>
-    <div class="pay-row"><span>${s.here?'等你決定':'需要你介入'}</span><b class="${pending(k)?'pct-low':'pct-ok'}">${pending(k)} 件</b></div>
-    <div class="st-sub">Dora 已經處理了什麼</div>
-    <div class="act-list">${ACTIVITY[k].map((e,i)=>actRow(e,k,i)).join('')}</div>
-    <div class="oth-acts">${k===cur?'':`<button class="btn" data-sw="${k}">切換到這家店</button>`}${k==='B'?'<button class="btn" id="seeSum">看老闆收到的摘要</button>':''}</div>
-  </div>`; };
+/* ---------- 叫貨與收貨 ---------- */
+let stockOp = 'po';
+function stockBody(){
+  const s = STORES[cur], n2 = s.staff[s.staff.length>3?2:1][0], n3 = s.staff[s.staff.length>3?1:2][0], ap = APPROVALS.find(a=>a.store===cur && a.kind==='stock' && !a.decided);
+  const recvRes = cur==='A' ? '鮮乳少 2 瓶，已開補送單' : cur==='C' ? '蛋餅皮少 1 箱，已開補送單' : '數量都對';
+  const steps = [
+    ['count','點貨','昨天 13:40', `收店後用耳機帶${n3}逐項點，數量填進現有 ERP`, cur==='A' ? '16 項 6 分鐘點完，雞蛋少 12 顆已加註' : '16 項點完，帳實相符'],
+    ['po','叫貨','昨天 14:05', '依庫存和今天的預訂量算好，在現有 ERP 送出叫貨單', cur==='A' ? 'PO-A-0142 · 5 項 · NT$ 6,480' : '常備品項，授權內直接送出'],
+    ['recv','收貨','今天 06:10', `到貨時帶${n2}對單點收，驗收寫回現有 ERP`, recvRes],
+  ];
   return `
-    <div class="kpis">
-      <div class="kpi"><div class="k-l">兩店今日營收（現有 POS）</div><div class="k-v">NT$ ${fmt(all.reduce((a,s)=>a+s.rev,0))}</div><div class="k-d">${all.reduce((a,s)=>a+s.orders,0)} 單</div></div>
-      <div class="kpi"><div class="k-l">Dora 接的電話</div><div class="k-v">${all.reduce((a,s)=>a+s.calls,0)} 通</div><div class="k-d">漏接 0 通</div></div>
-      <div class="kpi"><div class="k-l">Dora 已處理</div><div class="k-v">${all.reduce((a,s)=>a+s.handled,0)} 件</div><div class="k-d">兩店合計</div></div>
-      <div class="kpi"><div class="k-l">等你決定</div><div class="k-v">${pending()} 件</div><div class="k-d">其餘都已現場處理</div></div>
-    </div>
-    <div class="st-cols">${col('A')}${col('B')}</div>`;
+    <div class="ctx"><div class="c-ava">${avaImg}</div><div class="c-body"><span class="c-lbl">Dora</span> · 像店長一樣管進貨：自己算、自己叫貨，點貨和收貨帶店員做，結果都寫回現有 ERP。單筆 NT$ ${fmt(PO_LIMIT)} 以內直接送出，超過才問你。</div></div>
+    ${ap ? `<div class="warn-card"><b>${ap.title}</b><span>${ap.impact}</span><button class="btn primary" id="stAp">去決定</button></div>` : ''}
+    <div class="flow3">${steps.map((x,i)=>`<div class="f3 ${stockOp===x[0]?'on':''}" data-op="${x[0]}">
+      <div class="f3-n">${i+1}</div><div class="f3-bd"><div class="f3-t">${x[1]}<span>${x[2]}</span></div><div class="f3-d">${x[3]}</div><div class="f3-r">${CHECK}<span>${x[4]}</span></div></div></div>`).join('')}</div>
+    <div class="stage-head"><div class="sec-title" style="margin:0">看 Dora 怎麼做${cur==='A'?'':'（以示範 A 店為例）'}</div><button class="btn primary" id="opPlay">播放</button></div>
+    <div id="opBox">${opStage(stockOp)}</div>
+    <div class="scene-bar" style="margin-top:12px">${FLOOR_NOTE}</div>
+    <div class="sec-title">${s.name} · 目前庫存<span class="hq-sec-sub">資料來源：現有 ERP</span></div>
+    <table class="mtable"><tr><th>原料</th><th>目前庫存</th><th>安全量</th><th>Dora 的處理</th></tr>
+      ${stockOf(cur).map(r=>{ const low = r[2] < r[3]; return `<tr><td class="it-name">${r[0]}</td><td>${r[2]} ${r[1]}</td><td>${r[3]} ${r[1]}</td><td>${low?'<span class="tag warn">偏低</span> 已暫停相關預訂，並加進今天的叫貨單':'<span class="tag ok">充足</span>'}</td></tr>`; }).join('')}</table>
+    <div class="act-more static">接下來：今天 13:40 收店後 Dora 帶${n3}點貨，14:00 前送出明天的叫貨單</div>`;
 }
-function setupStores(){
-  bindActs($('wbBody'));
-  document.querySelectorAll('#wbBody [data-sw]').forEach(b=>{ b.onclick = ()=>setStore(b.dataset.sw); });
-  $('seeSum').onclick = ()=>showDrawer('老闆收到的摘要', lineMock());
+function setupStock(){
+  const play = ()=>playOp($('opBox'));
+  $('opPlay').onclick = play;
+  document.querySelectorAll('#wbBody .f3').forEach(f=>{ f.onclick = ()=>{ stockOp = f.dataset.op; document.querySelectorAll('#wbBody .f3').forEach(x=>x.classList.toggle('on', x===f)); $('opBox').innerHTML = opStage(stockOp); play(); }; });
+  $('opBox').querySelector('.op-stage').classList.add('done','foot');
+  $('opBox').querySelectorAll('.ow-row').forEach(r=>r.classList.add('in'));
+  const a = $('stAp'); if(a) a.onclick = toApprovals;
 }
 
 /* ---------- 訂單 ---------- */
@@ -2045,26 +2397,24 @@ function orderBody(){
 function setupOrder(){
   document.querySelectorAll('#wbBody .ord-chips .chip').forEach(c=>{ c.onclick = ()=>{ ordFilter = c.dataset.f; refresh(); }; });
   document.querySelectorAll('#wbBody .oticket [data-act]').forEach(b=>{
-    b.onclick = ()=>{ const o = ORDERS[cur].find(x=>x.id===b.closest('.oticket').dataset.id); if(o.done) return; o.done = true; toast(`${o.id} 已出餐，狀態已回寫現有 POS`); refresh(); syncBadges(); };
+    b.onclick = ()=>{ const o = ORDERS[cur].find(x=>x.id===b.closest('.oticket').dataset.id); if(o.done) return; o.done = true; toast(`${o.id} 已出餐，Dora 已在現有 POS 更新狀態`); refresh(); syncBadges(); };
   });
 }
 
 /* ---------- 推薦加購（總部設定） ---------- */
 function upsellBody(){
-  const a = STORES.A, b = STORES.B;
+  const n = SKEYS.length;
   return `
     <div class="ctx"><div class="c-ava">${avaImg}</div><div class="c-body"><span class="c-lbl">總部視角</span> · 推薦話術和本月主推由總部設定一次，各門市的 Dora 立刻照做，電話和 Kiosk 的說法都一致。</div></div>
     <div class="rgrid">
       <div class="rcard">
         <div class="rc-title">本月主推品項<span class="rc-tag">從菜單內挑選</span></div>
-        <div class="feat-row"><select id="featSel">${MENU.map(m=>`<option ${m.n===UPSELL.featured?'selected':''}>${m.n}</option>`).join('')}</select><span class="tag ok" id="featSt">已同步到 2 家示範門市</span></div>
+        <div class="feat-row"><select id="featSel">${MENU.map(m=>`<option ${m.n===UPSELL.featured?'selected':''}>${m.n}</option>`).join('')}</select><span class="tag ok" id="featSt">已同步到 ${n} 家示範門市</span></div>
         <div class="mt-why">改了之後，各門市的 Dora 從下一位顧客開始改口，店員群組也會收到通知。</div>
       </div>
       <div class="rcard">
         <div class="rc-title">今天的加購成果<span class="rc-tag">示範資料</span></div>
-        <div class="pay-row"><span>${a.name}</span><b>${a.upsell} 單含加購 · ${Math.round(a.upsell/a.orders*100)}%</b></div>
-        <div class="pay-row"><span>${b.name}</span><b>${b.upsell} 單含加購 · ${Math.round(b.upsell/b.orders*100)}%</b></div>
-        <div class="pay-row"><span>最常成功的推薦</span><b>蛋餅加蛋</b></div>
+        <div class="up-grid">${SKEYS.map(k=>`<div class="up-i"><span>${STORES[k].name}</span><b>${Math.round(STORES[k].upsell/STORES[k].orders*100)}%</b><em>${STORES[k].upsell} 單</em></div>`).join('')}</div>
       </div>
     </div>
     <div class="sec-title">推薦話術</div>
@@ -2076,8 +2426,8 @@ function upsellBody(){
 function setupUpsell(){
   $('featSel').onchange = e=>{
     UPSELL.featured = e.target.value;
-    ['A','B'].forEach(k=>IM[k].push({t:NOW, who:'Dora', text:`總部更新：本月主推改為${UPSELL.featured}，我從下一位顧客開始推薦。`}));
-    toast(`已同步：2 家示範門市的 Dora 開始主推${UPSELL.featured}`); refresh();
+    SKEYS.forEach(k=>IM[k].push({t:NOW, who:'Dora', text:`總部更新：本月主推改為${UPSELL.featured}，我從下一位顧客開始推薦。`}));
+    toast(`已同步：${SKEYS.length} 家示範門市的 Dora 開始主推${UPSELL.featured}`); refresh();
   };
 }
 
@@ -2099,28 +2449,37 @@ function pilotBody(){
       ${PILOT.map(p=>`<tr><td class="it-name">${p.n}</td><td>${p.how}</td><td>${p.w[0]} ${p.unit}</td><td><b>${p.w[11]} ${p.unit}</b></td></tr>`).join('')}</table>`;
 }
 
-/* ---------- 現有系統資料 ---------- */
+/* ---------- Dora 操作的系統 ---------- */
 let sysTab = 'layer';
 function systemsBody(){
-  const s = STORES[cur], col = cur==='A' ? 2 : 3;
-  const tabs = [['layer','串接方式'],['menu','菜單'],['stock','庫存'],['sales','營業概況']];
+  const s = STORES[cur];
+  const tabs = [['layer','Dora 怎麼操作'],['menu','菜單'],['sales','營業概況']];
   let html = `<div class="ztabs">${tabs.map(t=>`<div class="ztab ${sysTab===t[0]?'on':''}" data-st="${t[0]}">${t[1]}</div>`).join('')}</div>`;
-  if(sysTab==='layer') html += `
+  if(sysTab==='layer'){
+    const phoneOrders = SKEYS.reduce((a,k)=>a+STORES[k].chan[2][1],0), n = SKEYS.length;
+    html += `
     <div class="layer">
-      <div class="ly-dora"><span class="ly-ava">${avaImg}</span><div><b>Dora · 主動做事的 AI 智慧體</b><div class="ly-caps"><span>電話接單</span><span>現場盯場</span><span>推薦加購</span><span>給老闆的摘要</span></div></div></div>
-      <div class="ly-arrow">讀取需要的資料 ↓　　↑ 只把電話訂單寫回去</div>
-      <div class="ly-sys">${SYSTEMS.map(x=>`<div class="ly-box"><b>${x.n}</b><div><i>Dora 讀</i>${x.read}</div><div><i>Dora 寫</i>${x.write}</div></div>`).join('')}</div>
+      <div class="ly-dora"><span class="ly-ava">${avaImg}</span><div><b>Dora · 主動做事的 AI 智慧體</b><div class="ly-caps"><span>電話接單</span><span>現場盯場</span><span>叫貨、點貨、收貨</span><span>推薦加購</span></div></div></div>
+      <div class="ly-arrow">像店長一樣登入、操作你們原本的系統：看資料，也動手做 ↓</div>
+      <div class="ly-sys">${SYSTEMS.map(x=>`<div class="ly-box"><b>${x.n}</b><div><i>Dora 會看</i>${x.read}</div><div><i class="w">Dora 會做</i>${x.write}</div></div>`).join('')}</div>
     </div>
-    <div class="ztip"><div class="c-ava">${avaImg}</div><div class="zt-bd"><b>不換系統：</b>收銀、叫貨、排班、會員都留在原本的系統，店員的操作習慣不變。Dora 是加在上面的一層，負責接電話、盯現場、開口推薦。實際可以做到的範圍，依串接深度而定。</div></div>`;
+    <div class="ztip"><div class="c-ava">${avaImg}</div><div class="zt-bd"><b>不換系統：</b>收銀、叫貨、排班、會員都留在原本的系統，店員的操作習慣不變。Dora 做的是原本要店長自己動手的那些操作，授權內直接做，超過授權先問老闆。${FLOOR_NOTE}。</div></div>
+    <div class="kpis" style="margin-top:14px">
+      <div class="kpi"><div class="k-l">現有 POS</div><div class="k-v">${phoneOrders} 筆</div><div class="k-d">今天建立的電話訂單，${n} 家合計</div></div>
+      <div class="kpi"><div class="k-l">現有 ERP</div><div class="k-v">${n} 張</div><div class="k-d">叫貨單；另有 ${n} 筆到貨驗收</div></div>
+      <div class="kpi"><div class="k-l">現有 APP</div><div class="k-v">1 次</div><div class="k-d">暫停品項預訂</div></div>
+      <div class="kpi"><div class="k-l">現有店長管理 APP</div><div class="k-v">${n + 1} 份</div><div class="k-d">開店檢查表 ${n} 份、報修單 1 張</div></div>
+    </div>
+    <div class="sec-title">Dora 最近的系統操作<span class="hq-sec-sub">節錄 · 可重播的會示範操作過程</span></div>
+    <table class="mtable"><tr><th>時間</th><th>門市</th><th>系統</th><th>Dora 做了什麼</th><th>授權</th><th></th></tr>
+      ${OPSLOG.map(r=>{ const wait = r[5] && !APPROVALS.find(a=>a.id===r[5]).decided; return `<tr><td>${r[0]}</td><td>${STORES[r[1]].name}</td><td><span class="tag plain">${r[2]}</span></td><td class="it-name">${r[3]}</td><td><span class="tag ${wait?'warn':'ok'}">${wait?'等你決定':r[5]?'老闆已決定':'授權內'}</span></td><td>${r[4]?`<button class="btn sm" data-opid="${r[4]}">重播</button>`:''}</td></tr>`; }).join('')}
+    </table>`;
+  }
   if(sysTab==='menu') html += `
     <div class="mt-why" style="margin-bottom:10px">資料來源：現有 POS。Dora 和 Kiosk 用的是同一份菜單，共 ${MENU.length} 項。</div>
     <table class="mtable"><tr><th>分類</th><th>品名</th><th>價格</th><th>規格</th></tr>
       ${MENU.map(m=>`<tr><td><span class="tag plain">${m.c}</span></td><td class="it-name">${m.n}</td><td>NT$ ${m.p}</td><td>${m.d?'熱／冰':'—'}</td></tr>`).join('')}</table>
     <div class="act-more static">加料（只適用蛋餅）：${Object.entries(ADDONS).map(([k,v])=>`${k} +${v}`).join('、')}</div>`;
-  if(sysTab==='stock') html += `
-    <div class="mt-why" style="margin-bottom:10px">資料來源：現有 ERP（${s.name}）。補貨建議照原本的系統走；Dora 只在品項快售完時提醒現場改推薦。</div>
-    <table class="mtable"><tr><th>原料</th><th>目前庫存</th><th>狀態</th></tr>
-      ${STOCK.map(r=>{ const q = r[col], low = q < r[4]; return `<tr><td class="it-name">${r[0]}</td><td>${q} ${r[1]}</td><td>${low?'<span class="tag warn">偏低 · Dora 已請櫃檯改推薦</span>':'<span class="tag ok">充足</span>'}</td></tr>`; }).join('')}</table>`;
   if(sysTab==='sales'){
     const mh = Math.max(...s.hours.map(h=>h[1]));
     html += `
@@ -2140,12 +2499,15 @@ function systemsBody(){
   }
   return html;
 }
-function setupSystems(){ document.querySelectorAll('#wbBody [data-st]').forEach(t=>{ t.onclick = ()=>{ sysTab = t.dataset.st; refresh(); }; }); }
+function setupSystems(){
+  document.querySelectorAll('#wbBody [data-st]').forEach(t=>{ t.onclick = ()=>{ sysTab = t.dataset.st; refresh(); }; });
+  document.querySelectorAll('#wbBody [data-opid]').forEach(b=>{ b.onclick = ()=>openOp(b.dataset.opid); });
+}
 
 /* ---------- 店員群組 ---------- */
 function renderIM(){
   const s = STORES[cur];
-  $('imTitle').textContent = `麥味登 ${s.name} · 店員群組`;
+  $('imTitle').innerHTML = `店員群組${storeChip(cur)}`; bindChips($('imTitle'));
   const colorOf = n => (s.staff.find(x=>x[0]===n)||[0,0,'#E74700'])[2];
   $('imMsgs').innerHTML = `<div class="im-day">今天</div>` + IM[cur].map(m=>{
     const d = m.who==='Dora';
@@ -2155,55 +2517,57 @@ function renderIM(){
   }).join('');
   $('imSide').innerHTML = `<div class="is-title">成員 <b>${s.staff.length + 2}</b></div>
     <div class="im-member"><div class="mm-ava" style="background:#E74700"><img src="${AVA}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block"><span class="on"></span></div><div class="mm-bd"><div class="mm-nm">Dora</div><div class="mm-st on">AI 店長</div></div></div>
-    <div class="im-member"><div class="mm-ava" style="background:#E74700">林<span class="${s.here?'on':'off'}"></span></div><div class="mm-bd"><div class="mm-nm">林老闆</div><div class="mm-st">${s.here?'在店內':'不在這家店'}</div></div></div>
+    <div class="im-member"><div class="mm-ava" style="background:#E74700">林<span class="on"></span></div><div class="mm-bd"><div class="mm-nm">林老闆</div><div class="mm-st">加盟主</div></div></div>
     ${s.staff.map(m=>`<div class="im-member"><div class="mm-ava" style="background:${m[2]}">${m[0][0]}<span class="on"></span></div><div class="mm-bd"><div class="mm-nm">${m[0]}</div><div class="mm-st on">${m[1]} · 耳機連線</div></div></div>`).join('')}`;
   $('imMsgs').scrollTop = 1e6;
 }
 
 /* ---------- 導覽 ---------- */
 const ZONES = {
-  phone:{title:'電話接單', sub:()=>'早餐尖峰，電話響了由 Dora 接；訂單直接寫入現有 POS', body:phoneBody, setup:setupPhone},
-  floor:{title:'現場盯場', sub:()=>'老闆不在場，Dora 在現場盯', body:floorBody, setup:setupFloor},
-  stores:{title:'兩店總覽', sub:()=>'人在 A 店，B 店照常運作', body:storesBody, setup:setupStores},
-  order:{title:'訂單', sub:()=>`${STORES[cur].name} · 待出餐 ${ORDERS[cur].filter(o=>!o.done).length} 單 · 同步自現有 POS`, body:orderBody, setup:setupOrder},
+  phone:{title:'電話接單', chip:1, sub:()=>'早餐尖峰，電話響了由 Dora 接；訂單直接建在現有 POS', body:phoneBody, setup:setupPhone},
+  floor:{title:'現場盯場', chip:'B', sub:()=>'老闆不在場，Dora 在現場盯', body:floorBody, setup:setupFloor},
+  stock:{title:'叫貨與收貨', chip:1, sub:()=>'Dora 自己叫貨，帶店員點貨、收貨', body:stockBody, setup:setupStock},
+  order:{title:'訂單', chip:1, sub:()=>`待出餐 ${ORDERS[cur].filter(o=>!o.done).length} 單 · 同步自現有 POS`, body:orderBody, setup:setupOrder},
   upsell:{title:'推薦加購', sub:()=>'Dora 開口推薦，總部統一設定', body:upsellBody, setup:setupUpsell},
   pilot:{title:'試點指標', sub:()=>'單店試點三個月，四項指標', body:pilotBody},
-  systems:{title:'現有系統資料', sub:()=>'Dora 疊在現有系統上面，這些資料都來自原本的系統', body:systemsBody, setup:setupSystems},
+  systems:{title:'Dora 操作的系統', chip:1, sub:()=>'不換系統：Dora 像人一樣操作你們原本的 POS、ERP、APP', body:systemsBody, setup:setupSystems},
 };
+function drawZone(){
+  const z = ZONES[page];
+  $('wbTitle').innerHTML = z.title + (z.chip ? storeChip(z.chip===1 ? cur : z.chip, z.chip!==1) : '');
+  $('wbSub').textContent = z.sub(); $('wbBody').innerHTML = z.body(); if(z.setup) z.setup(); bindChips($('wbTitle'));
+}
 function go(k){
-  page = k; moRun++; callRun++;
+  page = k; moRun++; callRun++; opRun++;
   document.body.classList.remove('menu-open');
   ['view-dora','view-workbench','view-im'].forEach(id=>$(id).classList.remove('show'));
-  if(k==='home'){ $('view-dora').classList.add('show'); renderHome(); $('view-dora').scrollTop = 0; }
+  if(k==='home' || k==='store'){ $('view-dora').classList.add('show'); k==='home' ? renderHome() : renderStore(); $('view-dora').scrollTop = 0; }
   else if(k==='im'){ $('view-im').classList.add('show'); renderIM(); }
-  else { const z = ZONES[k]; $('view-workbench').classList.add('show'); $('wbTitle').textContent = z.title; $('wbSub').textContent = z.sub(); $('wbBody').innerHTML = z.body(); if(z.setup) z.setup(); $('view-workbench').scrollTop = 0; }
-  document.querySelectorAll('.sidebar [data-go]').forEach(n=>{ const on = n.dataset.go===k; n.classList.toggle('active', on && n.classList.contains('nav')); if(n.classList.contains('cta')) n.classList.toggle('on', on); });
-  document.querySelectorAll('#tabbar .tab').forEach(t=>t.classList.toggle('on', t.dataset.tab===(['home','phone','floor','stores'].includes(k) ? k : 'more')));
+  else { $('view-workbench').classList.add('show'); drawZone(); $('view-workbench').scrollTop = 0; }
+  const navKey = k==='store' ? 'home' : k;
+  document.querySelectorAll('.sidebar [data-go]').forEach(n=>{ const on = n.dataset.go===navKey; n.classList.toggle('active', on && n.classList.contains('nav')); if(n.classList.contains('cta')) n.classList.toggle('on', on); });
+  document.querySelectorAll('#tabbar .tab').forEach(t=>t.classList.toggle('on', t.dataset.tab===(['home','phone','floor','stock'].includes(navKey) ? navKey : 'more')));
+  syncBadges();
 }
 function refresh(){
-  const v = page==='home' ? $('view-dora') : $('view-workbench'), top = v.scrollTop;
-  if(page==='home') renderHome(); else if(page==='im') renderIM();
-  else { const z = ZONES[page]; $('wbSub').textContent = z.sub(); $('wbBody').innerHTML = z.body(); if(z.setup) z.setup(); }
+  const v = (page==='home'||page==='store') ? $('view-dora') : $('view-workbench'), top = v.scrollTop;
+  if(page==='home') renderHome(); else if(page==='store') renderStore(); else if(page==='im') renderIM(); else drawZone();
   v.scrollTop = top;
 }
 function syncBadges(){
+  const all = page==='home', s = STORES[cur];
+  $('stBadge').textContent = all ? SKEYS.length : cur; $('stName').textContent = all ? '全部門市' : s.name;
+  $('stSub').textContent = all ? `${SKEYS.length} 家營業中 · Dora 都在顧` : '營業中 · 07:00–13:30';
   const n = ORDERS[cur].filter(o=>!o.done).length; $('orderBdg').textContent = n; $('orderBdg').style.display = n ? '' : 'none';
   const p = pending(); $('tabApBdg').textContent = p; $('tabApBdg').style.display = p ? '' : 'none';
 }
-function setStore(k, quiet){
-  cur = k; const s = STORES[k];
-  $('stBadge').textContent = k; $('stName').textContent = s.name;
-  $('stSub').textContent = (s.here ? '你在這家店' : '你不在場，Dora 在盯') + ' · 07:00–13:30';
-  ordFilter = 'all'; syncBadges();
-  if(!quiet){ toast(`已切換到${s.name}${s.here?'':'：你不在場，Dora 照常顧店'}`); go(['phone','floor','upsell','pilot'].includes(page) ? 'home' : page); }
-}
-$('storeSw').onclick = ()=>setStore(other());
+$('storeSw').onclick = ()=>{ document.body.classList.remove('menu-open'); openPicker(); };
 document.querySelectorAll('.sidebar [data-go]').forEach(n=>{ n.onclick = ()=>go(n.dataset.go); });
 document.querySelectorAll('#tabbar .tab').forEach(t=>{ t.onclick = ()=>{ if(t.dataset.tab==='more'){ document.body.classList.toggle('menu-open'); return; } go(t.dataset.tab); }; });
 $('sideClose').onclick = ()=>document.body.classList.remove('menu-open');
-$('demoTry').onclick = ()=>{ if(cur!=='A') setStore('A', true); go('phone'); playCall(CALL1); };
+$('demoTry').onclick = ()=>{ cur = 'A'; go('phone'); playCall(CALL1); };
 
-setStore('A', true); go('home');
+go('home');
 
 </script>
 </body>
