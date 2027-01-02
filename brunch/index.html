@@ -1380,7 +1380,7 @@ body{
   .oth-acts .btn{flex:1;text-align:center}
 }
 @media(max-width:760px){ #liveLog{max-height:230px} }
-@media(min-width:761px){ #liveLog{max-height:455px} }
+@media(min-width:761px){ #liveLog{max-height:none;overflow:visible} }
 /* ===== 第二版：多店總覽、系統串接 ===== */
 .st-badge.sm{width:28px;height:28px;font-size:13px;border-radius:8px}
 .st-badge.xs{width:20px;height:20px;font-size:11px;border-radius:6px;display:inline-flex}
@@ -1473,6 +1473,10 @@ body{
 .pl-goal{margin-top:8px;font-size:15px;font-weight:700;color:var(--brand-deep);line-height:1.4}
 .pl-goal i{font-style:normal;font-size:11px;font-weight:700;color:var(--brand-deep);background:var(--brand-soft);border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
 #brandNm{white-space:nowrap}
+
+.store.sw .store-sub{white-space:nowrap;word-break:normal}
+.store.sw .store-nm{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.store.sw .store-nm .store-tag{white-space:nowrap;margin-left:0}
 </style>
 </head>
 <body>
@@ -1488,7 +1492,7 @@ body{
         <div class="store-nm"><span id="brandNm">朵拉早午餐</span><span class="store-tag" id="stName">全部門市</span></div>
         <div class="store-sub" id="stSub"></div>
       </div>
-      <span class="sw-btn">選門市</span>
+      <span class="sw-btn">切換</span>
     </div>
 
     <div class="cta" data-go="home">
@@ -1825,6 +1829,23 @@ const GEN = {
   I:[183,89,22000,21,0,29,52,['淑惠','承恩','郁婷']], J:[142,87,18000,15,0,21,39,['月娥','家豪','品妤']],
 };
 const CUSTS = ['洪小姐','郭先生','曾太太','謝先生','賴小姐','徐先生','葉小姐','方先生'];
+/* C–J 店各自的電話訂單：品項都來自菜單，金額一律由 orderAmt 依菜單計算 */
+const PHONE_ORDERS = [
+  [{n:'原味蛋餅', q:2},{n:'無糖豆漿', q:2, t:'熱'}],
+  [{n:'培根蛋餅', q:2, add:['加蛋'], rec:['加蛋']},{n:'紅茶拿鐵', q:1, t:'冰', recItem:true}],
+  [{n:'鮪魚蛋餅', q:1},{n:'鮮蔬玉米蛋餅', q:1, add:['加起司']},{n:'拿鐵咖啡', q:2, t:'熱'}],
+  [{n:'豬里肌蛋餅', q:2, add:['加蛋'], rec:['加蛋']},{n:'豆漿紅茶', q:2, t:'冰'}],
+  [{n:'薯餅蛋餅', q:1},{n:'原味蛋餅', q:1, add:['加菜脯']},{n:'美式咖啡', q:1, t:'熱'}],
+  [{n:'培根蛋餅', q:1, add:['加泡菜']},{n:'奶茶', q:1, t:'冰'}],
+  [{n:'鮮蔬玉米蛋餅', q:2},{n:'紅茶拿鐵', q:2, t:'冰', recItem:true}],
+  [{n:'原味蛋餅', q:3, add:['加玉米']},{n:'無糖豆漿', q:1, t:'熱'}],
+];
+const EARLY_ORDERS = [
+  [{n:'薯餅蛋餅', q:1},{n:'奶茶', q:1, t:'冰'}], [{n:'原味蛋餅', q:2},{n:'美式咖啡', q:1, t:'熱'}],
+  [{n:'鮪魚蛋餅', q:1},{n:'錫蘭紅茶', q:1, t:'熱'}], [{n:'培根蛋餅', q:1},{n:'拿鐵咖啡', q:1, t:'熱'}],
+  [{n:'豬里肌蛋餅', q:1},{n:'豆漿紅茶', q:1, t:'冰'}], [{n:'鮮蔬玉米蛋餅', q:1},{n:'奶茶', q:1, t:'冰'}],
+  [{n:'原味蛋餅', q:1},{n:'無糖豆漿', q:1, t:'熱'}], [{n:'薯餅蛋餅', q:2},{n:'紅茶拿鐵', q:1, t:'冰'}],
+];
 const itemsTxt = items => items.map(it=>`${it.t||''}${it.n} ×${it.q}`).join('、');
 Object.keys(GEN).forEach((k, i)=>{
   const [orders, asp, goal, calls, esc, handled, upsell, nm] = GEN[k];
@@ -1835,7 +1856,7 @@ Object.keys(GEN).forEach((k, i)=>{
     hours:[['07–08',h1],['08–09',h2],['09–10',h3],['10–10:45',orders-h1-h2-h3]],
     calls, callsAi:calls-esc, callsEsc:esc, handled, upsell, stat3:{v:calls, l:'通電話 Dora 接了'} };
   const odd = i%2, cust = CUSTS[i], pid = `T-${11+i}`, pt = `10:${['31','14','26','09','36','18','23','12'][i]}`;
-  const phoneItems = odd ? [{n:'培根蛋餅', q:2, add:['加蛋'], rec:['加蛋']},{n:'紅茶拿鐵', q:1, t:'冰', recItem:true}] : [{n:'原味蛋餅', q:2},{n:'無糖豆漿', q:2, t:'熱'}];
+  const phoneItems = PHONE_ORDERS[i];
   ORDERS[k] = odd ? [
     {id:`${k}-0521`, ch:'app', src:'APP', time:'10:24', due:'10:50 取餐', items:[{n:'鮮蔬玉米蛋餅', q:1},{n:'美式咖啡', q:1, t:'熱'}]},
     {id:`${k}-0522`, ch:'app', src:'APP', time:'10:31', due:'11:00 取餐', items:[{n:'鮪魚蛋餅', q:2},{n:'奶茶', q:2, t:'冰'}]},
@@ -1847,7 +1868,7 @@ Object.keys(GEN).forEach((k, i)=>{
     {id:pid, ch:'phone', src:'Dora 接聽', time:pt, due:'11:00 取餐', items:phoneItems},
     {id:`D-0${i+2}`, ch:'delivery', src:'外送平台', time:'10:35', due:'外送員 10:50 到', items:[{n:'薯餅蛋餅', q:2},{n:'錫蘭紅茶', q:2, t:'冰'}]},
   ];
-  const pAmt = orderAmt({items:phoneItems}), e2 = [{n:'薯餅蛋餅', q:1},{n:'奶茶', q:1, t:'冰'}];
+  const pAmt = orderAmt({items:phoneItems}), e2 = EARLY_ORDERS[i];
   CALLS[k] = [
     {t:pt, who:cust, type:'點單', res:`${pid} · ${itemsTxt(phoneItems)} · NT$ ${pAmt}`, st:'AI 完成'},
     {t:'09:10', who:'未顯示號碼', type:'詢問', res:'今天營業到幾點', st:'AI 完成'},
@@ -1898,13 +1919,16 @@ APPROVALS.push({id:'ap2', store:'E', kind:'stock', title:'連假備貨的叫貨�
         ['降到上限內','','已決定：降到 NT$ 15,000。Dora 已調整數量並送出，連假第二天會提早盯庫存'],
         ['照平常的量','ghost','已決定：照平常的量叫貨。Dora 已送出一般叫貨單']]});
 
-ACTIVITY.A.splice(5, 0, {t:'06:10', kind:'stock', status:'已完成', title:'到貨 5 項已帶志豪點收，鮮乳少 2 瓶已開補送單', result:'驗收已寫入現有 ERP', op:'recv',
+ACTIVITY.A.push({t:'06:10', kind:'stock', status:'已完成', title:'到貨 5 項已帶志豪點收，鮮乳少 2 瓶已開補送單', result:'驗收已寫入現有 ERP', op:'recv',
   find:'物流到貨，共 5 項。', judge:'對照昨天送出的叫貨單逐項點收；短少在授權內直接處理。', acts:['用耳機帶志豪逐項對單','在現有 ERP 登錄驗收與短少','向物流開補送單'], outcome:'庫存已更新，補送的鮮乳明早一起到。'});
 ACTIVITY.A.find(e=>e.call===1).op = 'posorder';
 ACTIVITY.B.splice(2, 0, {t:'09:16', kind:'sys', status:'已完成', title:'鮪魚罐頭只剩 1 罐，已暫停鮪魚蛋餅的 APP 預訂', result:'並加進今天的叫貨單', op:'pause',
   find:'現有 ERP 顯示鮪魚罐頭只剩 1 罐，低於安全量。', judge:'再接預訂會做不出來；暫停預訂和補貨都在授權內。', acts:['在現有 APP 把鮪魚蛋餅設為今日暫停預訂','把鮪魚罐頭加進今天的叫貨單','櫃檯和電話改推薦培根蛋餅'], outcome:'沒有再收到做不出來的單，明天到貨後自動恢復。'});
 ACTIVITY.B.push({t:'06:05', kind:'stock', status:'已完成', title:'到貨已帶家瑋點收，數量都對', result:'驗收已寫入現有 ERP',
   find:'物流到貨。', judge:'對照昨天送出的叫貨單逐項點收。', acts:['用耳機帶家瑋逐項對單','在現有 ERP 登錄驗收'], outcome:'庫存已更新。'});
+
+/* 每家店的時間軸一律由新到舊 */
+SKEYS.forEach(k=>ACTIVITY[k].sort((a,b)=>b.t.localeCompare(a.t)));
 
 /* ---------- 授權範圍 ---------- */
 AUTH.auto = ['接電話：點單、改單、回答詢問','用耳機和群組提醒店員、帶新人','常備品項叫貨（單筆 NT$ 15,000 以內）','帶店員點貨、收貨，結果寫回現有 ERP','品項快售完時，在現有 POS、APP 調整並改推薦','設備異常時送出報修單','依總部設定的話術推薦加購'];
@@ -2563,7 +2587,7 @@ function refresh(){
 function syncBadges(){
   const all = page==='home', s = STORES[cur];
   $('stBadge').textContent = all ? SKEYS.length : cur; $('stName').textContent = all ? '全部門市' : s.name;
-  $('stSub').textContent = all ? `${SKEYS.length} 家營業中 · Dora 都在顧` : '營業中 · 07:00–13:30';
+  $('stSub').textContent = all ? `${SKEYS.length} 家營業中` : '營業中 07:00–13:30';
   const n = ORDERS[cur].filter(o=>!o.done).length; $('orderBdg').textContent = n; $('orderBdg').style.display = n ? '' : 'none';
   const p = pending(); $('tabApBdg').textContent = p; $('tabApBdg').style.display = p ? '' : 'none';
 }
