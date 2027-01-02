@@ -1477,6 +1477,10 @@ body{
 .store.sw .store-sub{white-space:nowrap;word-break:normal}
 .store.sw .store-nm{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
 .store.sw .store-nm .store-tag{white-space:nowrap;margin-left:0}
+
+.srow{grid-template-columns:34px 240px 190px 92px minmax(0,1fr) 12px}
+@media(max-width:1180px){.srow{grid-template-columns:34px 230px 170px minmax(0,1fr) 12px}}
+@media(max-width:760px){.srow{grid-template-columns:30px minmax(0,1fr) 12px}.sr-nm{flex-wrap:wrap;gap:3px 8px}}
 </style>
 </head>
 <body>
@@ -1622,12 +1626,12 @@ const STOCK = [
 
 /* ---------- 兩家門市 ---------- */
 const STORES = {
-  A:{ name:'示範 A 店', here:true, staff:[['怡君','櫃檯','#3370FF'],['志豪','煎台','#29911D'],['佩珊','飲料與包裝','#A06310']],
+  A:{ name:BRAND+'示範A店', here:true, staff:[['怡君','櫃檯','#3370FF'],['志豪','煎台','#29911D'],['佩珊','飲料與包裝','#A06310']],
       orders:212, asp:92, goal:26000, chan:[['現有 APP 預訂',96],['櫃檯與 Kiosk',79],['電話（Dora 接聽）',22],['外送平台',15]],
       hours:[['07–08',58],['08–09',71],['09–10',49],['10–10:45',34]],
       calls:26, callsAi:24, callsEsc:2, handled:37, floor:6, upsell:61,
       stat3:{v:26, l:'通電話 Dora 接了'} },
-  B:{ name:'示範 B 店', here:false, staff:[['雅婷','副店長','#D7336B'],['阿凱','櫃檯','#3370FF'],['家瑋','煎台','#29911D'],['小芸','新人 · 第一天','#58577F']],
+  B:{ name:BRAND+'示範B店', here:false, staff:[['雅婷','副店長','#D7336B'],['阿凱','櫃檯','#3370FF'],['家瑋','煎台','#29911D'],['小芸','新人 · 第一天','#58577F']],
       orders:168, asp:88, goal:21000, chan:[['現有 APP 預訂',82],['櫃檯與 Kiosk',60],['電話（Dora 接聽）',17],['外送平台',9]],
       hours:[['07–08',46],['08–09',57],['09–10',38],['10–10:45',27]],
       calls:19, callsAi:19, callsEsc:0, handled:27, floor:4, upsell:46,
@@ -1851,7 +1855,7 @@ Object.keys(GEN).forEach((k, i)=>{
   const [orders, asp, goal, calls, esc, handled, upsell, nm] = GEN[k];
   const app = Math.round(orders*.47), ph = calls-3, dl = Math.round(orders*.07);
   const h1 = Math.round(orders*.27), h2 = Math.round(orders*.34), h3 = Math.round(orders*.23);
-  STORES[k] = { name:`示範 ${k} 店`, staff:[[nm[0],'櫃檯','#3370FF'],[nm[1],'煎台','#29911D'],[nm[2],'飲料與包裝','#A06310']],
+  STORES[k] = { name:`${BRAND}示範${k}店`, staff:[[nm[0],'櫃檯','#3370FF'],[nm[1],'煎台','#29911D'],[nm[2],'飲料與包裝','#A06310']],
     orders, asp, goal, rev:orders*asp, chan:[['現有 APP 預訂',app],['櫃檯與 Kiosk',orders-app-ph-dl],['電話（Dora 接聽）',ph],['外送平台',dl]],
     hours:[['07–08',h1],['08–09',h2],['09–10',h3],['10–10:45',orders-h1-h2-h3]],
     calls, callsAi:calls-esc, callsEsc:esc, handled, upsell, stat3:{v:calls, l:'通電話 Dora 接了'} };
@@ -2092,7 +2096,7 @@ function openOp(id){
 function openPicker(){
   showDrawer('選擇門市', `
     <div class="pk-row ${page==='home'?'on':''}" data-k="ALL"><span class="st-badge">${SKEYS.length}</span><div class="pk-bd"><b>全部門市</b><span>總覽 · ${pending()} 件等你決定</span></div></div>
-    ${SKEYS.map(k=>{ const st = stStatus(k); return `<div class="pk-row ${page!=='home'&&k===cur?'on':''}" data-k="${k}">${sBadge(k)}<div class="pk-bd"><b>${BRAND} ${STORES[k].name}</b><span>NT$ ${fmt(STORES[k].rev)} · Dora 已處理 ${STORES[k].handled} 件</span></div><span class="tag ${st[1]}">${st[2]}</span></div>`; }).join('')}`);
+    ${SKEYS.map(k=>{ const st = stStatus(k); return `<div class="pk-row ${page!=='home'&&k===cur?'on':''}" data-k="${k}">${sBadge(k)}<div class="pk-bd"><b>${STORES[k].name}</b><span>NT$ ${fmt(STORES[k].rev)} · Dora 已處理 ${STORES[k].handled} 件</span></div><span class="tag ${st[1]}">${st[2]}</span></div>`; }).join('')}`);
   $('drawerBody').querySelectorAll('.pk-row').forEach(r=>{ r.onclick = ()=>{ closeDrawer(); pickStore(r.dataset.k); }; });
 }
 function pickStore(k){
@@ -2209,7 +2213,7 @@ function renderStore(){
   $('doraHome').innerHTML = `
     <div class="crumb"><span id="backAll">‹ 全部門市</span>${storeChip(cur)}<span class="tag ${st[1]}">${st[2]}</span></div>
     <div class="hq-hero">
-      <div class="hq-greet">${BRAND} ${s.name} · 營業中 07:00–13:30</div>
+      <div class="hq-greet">${s.name} · 營業中 07:00–13:30</div>
       <div class="hq-big">
         <div class="hq-num"><b>${s.handled}</b><span>件事 Dora 幫你顧好了</span></div>
         <div class="hq-num ${pending(cur)?'warn':''}"><b>${pending(cur)}</b><span>件等你決定</span></div>
@@ -2251,7 +2255,7 @@ function phoneBody(){
       <div class="rcard live-card">
         <div class="rc-title">通話<span class="rc-tag" id="liveSt">選一通來電重播</span></div>
         <div id="liveBody">
-          <div class="live-idle"><span class="li-ava">${avaImg}</span><div><div class="li-t">早餐尖峰，電話響了，Dora 接</div><div class="li-d">店員不用放下鍋鏟。下面重播示範 A 店今天早上的兩通來電：</div></div></div>
+          <div class="live-idle"><span class="li-ava">${avaImg}</span><div><div class="li-t">早餐尖峰，電話響了，Dora 接</div><div class="li-d">店員不用放下鍋鏟。下面重播${STORES.A.name}今天早上的兩通來電：</div></div></div>
           <div class="live-btns"><button class="btn primary" data-call="1">07:42 外帶自取</button><button class="btn primary" data-call="2">09:05 30 份團訂</button></div>
         </div>
       </div>
@@ -2318,7 +2322,7 @@ function lineMock(){
     <div class="lm-body">
       <div class="lm-time">今天 ${NOW}</div>
       <div class="lm-bubble" id="lmBubble">
-        <b>林老闆，示範 B 店今天早上的摘要</b>
+        <b>林老闆，${STORES.B.name}今天早上的摘要</b>
         <div class="lm-nums"><span><b>4</b> 件狀況現場解決</span><span><b>0</b> 件需要你介入</span></div>
         ${MOMENTS.map(m=>`<div class="lm-li"><i>${m.t}</i>${m.res}</div>`).join('')}
         <div class="lm-foot">截至 ${NOW}：${STORES.B.orders} 單，NT$ ${fmt(STORES.B.rev)}</div>
@@ -2330,7 +2334,7 @@ function lineMock(){
 function floorBody(){
   return `
     <div class="scene-bar">${FLOOR_NOTE}</div>
-    <div class="floor-head"><div class="mt-why">情境：老闆人在示範 A 店，示範 B 店照常運作。這是 B 店今天早上發生的四件事，Dora 用耳機和店員群組直接對店員說話。</div>
+    <div class="floor-head"><div class="mt-why">情境：老闆人在${STORES.A.name}，${STORES.B.name}照常運作。這是 B 店今天早上發生的四件事，Dora 用耳機和店員群組直接對店員說話。</div>
       <button class="btn primary" id="moPlay">播放今天早上</button></div>
     <div class="mo-list">
       <div class="mo-th"><span>時間</span><span>店裡的狀況</span><span>Dora 對店員說</span><span>結果</span></div>
@@ -2388,7 +2392,7 @@ function stockBody(){
     ${ap ? `<div class="warn-card"><b>${ap.title}</b><span>${ap.impact}</span><button class="btn primary" id="stAp">去決定</button></div>` : ''}
     <div class="flow3">${steps.map((x,i)=>`<div class="f3 ${stockOp===x[0]?'on':''}" data-op="${x[0]}">
       <div class="f3-n">${i+1}</div><div class="f3-bd"><div class="f3-t">${x[1]}<span>${x[2]}</span></div><div class="f3-d">${x[3]}</div><div class="f3-r">${CHECK}<span>${x[4]}</span></div></div></div>`).join('')}</div>
-    <div class="stage-head"><div class="sec-title" style="margin:0">看 Dora 怎麼做${cur==='A'?'':'（以示範 A 店為例）'}</div><button class="btn primary" id="opPlay">播放</button></div>
+    <div class="stage-head"><div class="sec-title" style="margin:0">看 Dora 怎麼做${cur==='A'?'':`（以${STORES.A.name}為例）`}</div><button class="btn primary" id="opPlay">播放</button></div>
     <div id="opBox">${opStage(stockOp)}</div>
     <div class="scene-bar" style="margin-top:12px">${FLOOR_NOTE}</div>
     <div class="sec-title">${s.name} · 目前庫存<span class="hq-sec-sub">資料來源：現有 ERP</span></div>
@@ -2586,7 +2590,7 @@ function refresh(){
 }
 function syncBadges(){
   const all = page==='home', s = STORES[cur];
-  $('stBadge').textContent = all ? SKEYS.length : cur; $('stName').textContent = all ? '全部門市' : s.name;
+  $('stBadge').textContent = all ? SKEYS.length : cur; $('stName').textContent = all ? '全部門市' : `示範${cur}店`;
   $('stSub').textContent = all ? `${SKEYS.length} 家營業中` : '營業中 07:00–13:30';
   const n = ORDERS[cur].filter(o=>!o.done).length; $('orderBdg').textContent = n; $('orderBdg').style.display = n ? '' : 'none';
   const p = pending(); $('tabApBdg').textContent = p; $('tabApBdg').style.display = p ? '' : 'none';
