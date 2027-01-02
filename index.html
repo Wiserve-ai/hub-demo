@@ -2146,7 +2146,7 @@ let playing = false;
 const scrollChat = ()=>{ chatEl.scrollTop = chatEl.scrollHeight; };
 function enterChat(){
   homeEl.style.display = 'none'; chatEl.style.display = 'block'; document.querySelector('.mascot').style.display = '';
-  headAct.innerHTML = `<div class="btn" id="backHome" style="padding:5px 13px">← 回到顧店首頁</div>`;
+  headAct.innerHTML = `<div class="btn" id="backHome" style="padding:5px 13px">← 回到店長看板</div>`;
   $('backHome').onclick = showHome;
 }
 function showHome(){
